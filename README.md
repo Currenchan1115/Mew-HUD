@@ -2,6 +2,16 @@
 
 CS2 观赛 HUD。
 
+## 预览
+
+### HUD 预览
+
+![Mew HUD](./HUD/HUD1.png)
+
+### 主题色模式预览
+
+![Mew HUD 主题色模式](./HUD/HUD2.png)
+
 ## 使用
 
 1. 从 [Releases](../../releases) 下载最新的 Windows x64 安装包并安装。
