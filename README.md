@@ -26,3 +26,12 @@ CS2 观赛 HUD。
 ## 说明
 
 本项目由 ~~Yuno5.6Sol~~ 和 ~~Yunoseek v4 pro~~ 生成。
+
+## 小地图来源与鸣谢
+
+雷达地图元数据、部分实现逻辑与地图图层参考或衍生自
+[Boltobserv](https://github.com/boltgolt/boltobserv)，其采用 GPL-3.0 许可证。
+
+地图图像包含 Boltobserv 保留的 Simple Radar 资源。
+烟雾与燃烧区域图标衍生自 Google Material Symbols Rounded，
+采用 Apache License 2.0。
