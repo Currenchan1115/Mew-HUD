@@ -1,36 +1,6 @@
 # Mew HUD
 
-<table align="center">
-  <tr>
-    <td align="center" width="320">
-      <sub>CREATOR</sub><br><br>
-      <a href="[你的哔哩哔哩个人主页链接](https://space.bilibili.com/351008262?spm_id_from=333.1007.0.0)">
-        <strong>哔哩哔哩个人主页</strong>
-      </a><br><br>
-      <a href="[你的哔哩哔哩个人主页链接](https://space.bilibili.com/351008262?spm_id_from=333.1007.0.0)">
-        <img src="https://img.shields.io/badge/BILIBILI-关注作者-fb7299?style=flat-square&logo=bilibili&logoColor=white" alt="哔哩哔哩个人主页">
-      </a>
-    </td>
-
-    <td align="center" width="150">
-      <img src="./docs/app-icon.png" width="88" alt="Mew HUD"><br>
-      <strong>Mew HUD</strong><br>
-      <sub>1&nbsp;&nbsp;:&nbsp;&nbsp;1</sub>
-    </td>
-
-    <td align="center" width="320">
-      <sub>SHOWCASE</sub><br><br>
-      <a href="[你的宣传视频链接](https://www.bilibili.com/video/BV13PgK6cE6k/?spm_id_from=333.1387.homepage.video_card.click)">
-        <strong>Mew HUD 宣传视频</strong>
-      </a><br><br>
-      <a href="[你的宣传视频链接](https://www.bilibili.com/video/BV13PgK6cE6k/?spm_id_from=333.1387.homepage.video_card.click)">
-        <img src="https://img.shields.io/badge/WATCH-播放宣传片-7c8df5?style=flat-square&logo=bilibili&logoColor=white" alt="Mew HUD 宣传视频">
-      </a>
-    </td>
-  </tr>
-</table>
-
-<br>
+### HUD预览
 
 ![Mew HUD](./HUD/HUD1.png)
 
