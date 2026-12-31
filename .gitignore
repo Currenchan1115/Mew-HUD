@@ -26,8 +26,6 @@ release/
 /music/
 /data/
 /local/
-/cs-hud-config/src/md3/studio/
-/cs-hud-config/src/i18n/studio*.json
 /cs-hud-config/src/assets/about/
 /cs-hud-config/src/assets/map-backgrounds/
 /counter-strike-icons-main/
