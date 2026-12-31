@@ -1,0 +1,69 @@
+.ar-dialog:has(.ap-shell){width:min(630px,100vw - 36px)}
+.ar-dialog:has(.ap-shell)>div{gap:9px}
+.ap-shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px 16px;height:min(562px,100dvh - 117px);min-height:0;animation:ar-appear .23s ease-out}
+.ap-shell *{min-width:0;box-sizing:border-box}
+.ap-rail,.ap-list{display:flex;flex-direction:column;gap:4px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--high) transparent;border-radius:19px;min-height:0}
+.ap-shell :is(.ap-rail,.ap-list) button{display:flex;justify-content:flex-start;padding:5px 13px 5px 8px;text-align:left;flex:none;background:var(--plate);border-radius:8px;gap:12px}
+.ap-shell button:focus-visible{outline:2px solid var(--key);outline-offset:-2px}
+.ap-shell .ap-rail button{height:calc((100% - 36px)/10);min-height:46px}
+.ap-shell :is(.ap-rail,.ap-list) button:hover{border-radius:17px;background:var(--raised)}
+.ap-shell .ap-rail button[aria-current]{background:var(--hue,var(--key));color:#19213a;border-radius:21px}
+.ap-shell .ap-rail button[aria-current] small{color:inherit}
+.ap-shell .ap-rail button:disabled{opacity:.72}
+.ap-shell :is(.ap-rail,.ap-list) button>span:nth-child(2){flex:1}
+.ap-shell :is(small,strong,em,.ap-club){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.ap-shell strong{font-size:16px;line-height:1.28}
+.ap-shell small{color:var(--sub);font-size:12px;margin-top:2px;line-height:1.25}
+.ap-shell b{background:var(--hue,var(--key));color:#19213a;font-size:14px;width:37px;height:32px;display:grid;place-items:center;flex:none;border-radius:12px}
+.ap-rail [aria-current] b{background:#1e2739;color:var(--hue)}
+.ap-shell .ar-disc{width:37px;height:37px;flex:none;border-radius:14px}
+.ap-shell .material-symbols-rounded{font-size:20px;flex:none}
+.ap-library{display:flex;flex-direction:column;min-height:0;gap:10px}
+.ap-who,.ap-controls,.ap-controls label,.ap-actions{display:flex;align-items:center;gap:8px}
+.ap-who{padding:0 6px;gap:13px;min-height:41px}
+.ap-who strong{font-size:23px}
+.ap-who small{margin-left:auto;font-size:14px;flex:none}
+.ap-controls label{height:46px;border-radius:22px 10px 10px 22px;padding:0 14px;background:var(--raised);flex:1;gap:10px;color:var(--sub)}
+.ap-controls label:focus-within{box-shadow:inset 0 0 0 2px var(--key)}
+.ap-controls .ap-teams{flex:0 0 35%;border-radius:10px 22px 22px 10px;padding-right:12px}
+.ap-controls :is(input,select){flex:1;color:var(--text);background:transparent;border:0;outline:none!important;font:inherit;width:100%}
+.ap-controls option{background:var(--raised);color:var(--text)}
+.ap-controls select{cursor:pointer;text-overflow:ellipsis}
+.ap-controls button{width:28px;height:28px;padding:0;border-radius:50%;flex:none}
+.ap-shell .ap-list button{height:64px;padding-inline:11px 15px}
+.ap-list .ar-disc{width:48px;height:48px;border-radius:17px;transition:border-radius .3s}
+.ap-list button:hover .ar-disc{border-radius:50%}
+.ap-list strong{font-size:17px}
+.ap-shell .ap-list em{display:inline;font-style:normal;margin-left:8px;font-size:12px;color:var(--sub)}
+.ap-shell .ap-controls input:focus{outline:0!important;box-shadow:none!important}
+.ap-shell small:empty{display:none}
+.ap-list .ap-club{max-width:31%;font-size:13px;color:var(--sub)}
+.ap-list button>.material-symbols-rounded:last-child{color:var(--key);opacity:0;transition:opacity .18s}
+.ap-list button:hover>.material-symbols-rounded:last-child,.ap-list button:focus-visible>.material-symbols-rounded:last-child,.ap-list button[aria-pressed=true]>.material-symbols-rounded:last-child{opacity:1}
+.ap-shell .ap-list button[aria-pressed=true]{color:var(--ink);background:var(--accent);border-radius:19px}
+.ap-list button[aria-pressed=true] :is(small,em,.ap-club,.material-symbols-rounded){color:inherit}
+.ap-shell .pt-crest{width:31px;height:31px}
+.ap-actions{grid-column:1/-1}
+.ap-actions button:first-child{margin-right:auto}
+.ap-actions button:nth-child(3){background:var(--accent);color:var(--ink)}
+.ap-list .ar-none{min-height:120px;color:var(--sub)}
+.ar-dialog .mx-bind>button{display:grid;grid-template-columns:1fr 24px 36px minmax(0,32%);padding-inline:14px;gap:10px}
+.ar-dialog .mx-bind>button b{max-width:100%;text-align:left}
+.ar-dialog .mx-bind>button>.ar-disc{inline-size:36px;block-size:36px;max-width:none;aspect-ratio:1;justify-self:center}
+.ar-dialog .mx-bind>button>.material-symbols-rounded{justify-self:center}
+.ar-dialog .mx-bind>button strong small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-dialog .mx-clubs>button{min-height:56px;border-radius:14px}
+@media(max-width:810px),(max-height:630px){
+ .ap-shell{gap:9px}
+ .ap-shell .ap-rail button{gap:7px;padding-inline:7px}
+ .ap-rail strong,.ap-list strong{font-size:14px}
+ .ap-shell small{font-size:11px}
+ .ap-shell .ap-list button{height:52px;gap:8px;padding:5px 8px}
+ .ap-list .ar-disc{width:39px;height:39px}
+ .ap-club,.ap-list em{display:none!important}
+ .ap-controls label{padding-inline:10px;gap:5px;height:39px}
+ .ap-controls .ap-teams{flex-basis:36%}
+ .ap-controls .pt-crest{display:none}
+ .ap-who strong{font-size:18px}
+ .ap-library{gap:6px}
+}

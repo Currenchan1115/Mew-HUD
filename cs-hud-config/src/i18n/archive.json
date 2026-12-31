@@ -1,0 +1,1436 @@
+{
+ "机械坐标": [
+  "Exact coordinates",
+  "座標の数値指定",
+  "Точные координаты",
+  "Coordonnées précises"
+ ],
+ "X 偏移": [
+  "X offset",
+  "X オフセット",
+  "Смещение по X",
+  "Décalage X"
+ ],
+ "Y 偏移": [
+  "Y offset",
+  "Y オフセット",
+  "Смещение по Y",
+  "Décalage Y"
+ ],
+ "宽度": [
+  "Width",
+  "幅",
+  "Ширина",
+  "Largeur"
+ ],
+ "高度": [
+  "Height",
+  "高さ",
+  "Высота",
+  "Hauteur"
+ ],
+ "图像尺寸": [
+  "Image size",
+  "画像サイズ",
+  "Размер изображения",
+  "Taille de l’image"
+ ],
+ "解除宽高比锁定": [
+  "Unlock aspect ratio",
+  "縦横比の固定を解除",
+  "Снять фиксацию пропорций",
+  "Déverrouiller les proportions"
+ ],
+ "锁定宽高比": [
+  "Lock aspect ratio",
+  "縦横比を固定",
+  "Сохранять пропорции",
+  "Verrouiller les proportions"
+ ],
+ "复位": [
+  "Reset",
+  "リセット",
+  "Сбросить",
+  "Réinitialiser"
+ ],
+ "写入构图": [
+  "Save framing",
+  "構図を保存",
+  "Сохранить кадрирование",
+  "Enregistrer le cadrage"
+ ],
+ "请选择 JSON 档案文件": [
+  "Choose a JSON profile file",
+  "プロフィールの JSON ファイルを選択してください",
+  "Выберите JSON-файл с профилями",
+  "Choisissez un fichier de profils JSON"
+ ],
+ "文件中没有可导入的档案": [
+  "No profiles to import in this file",
+  "インポートできるプロフィールがありません",
+  "В файле нет профилей для импорта",
+  "Aucun profil à importer dans ce fichier"
+ ],
+ "HUD 卡片预览": [
+  "HUD card preview",
+  "HUD カードのプレビュー",
+  "Предпросмотр карточки HUD",
+  "Aperçu de la carte HUD"
+ ],
+ "与游戏内侧边卡片使用相同的 138 × 230 坐标系": [
+  "Uses the same 138 × 230 coordinates as the in-game side card",
+  "ゲーム内のサイドカードと同じ 138 × 230 の座標系を使用",
+  "Та же сетка 138 × 230, что и у боковой карточки в игре",
+  "Même grille de 138 × 230 que la carte latérale en jeu"
+ ],
+ "预览阵营": [
+  "Preview side",
+  "プレビューする陣営",
+  "Сторона для предпросмотра",
+  "Camp à prévisualiser"
+ ],
+ "上传照片后可校准": [
+  "Upload a photo to adjust its position",
+  "写真をアップロードすると位置を調整できます",
+  "Загрузите фото, чтобы настроить положение",
+  "Importez une photo pour ajuster sa position"
+ ],
+ "图像坐标": [
+  "Image coordinates",
+  "画像の座標",
+  "Координаты изображения",
+  "Coordonnées de l’image"
+ ],
+ "图片尺寸": [
+  "Image dimensions",
+  "画像の寸法",
+  "Размер изображения",
+  "Dimensions de l’image"
+ ],
+ "恢复默认构图": [
+  "Reset framing",
+  "構図を初期設定に戻す",
+  "Сбросить кадрирование",
+  "Réinitialiser le cadrage"
+ ],
+ "竖版侧卡定妆照预览": [
+  "Portrait on vertical card",
+  "縦型カードの宣材写真プレビュー",
+  "Портрет на вертикальной карточке",
+  "Portrait sur la carte verticale"
+ ],
+ "使用 362 × 98 直播侧卡与左右锚点": [
+  "Uses the 362 × 98 broadcast card with left and right anchors",
+  "配信用の 362 × 98 カードと左右の基準点を使用",
+  "Карточка трансляции 362 × 98 с привязкой слева и справа",
+  "Carte de diffusion de 362 × 98 avec ancrages à gauche et à droite"
+ ],
+ "竖版侧卡预览位置": [
+  "Vertical card position",
+  "縦型カードのプレビュー位置",
+  "Положение вертикальной карточки",
+  "Position de la carte verticale"
+ ],
+ "左侧": [
+  "Left",
+  "左",
+  "Слева",
+  "Gauche"
+ ],
+ "右侧": [
+  "Right",
+  "右",
+  "Справа",
+  "Droite"
+ ],
+ "竖版侧卡实际效果预览": [
+  "Live vertical card preview",
+  "配信時の縦型カードをプレビュー",
+  "Вид вертикальной карточки в эфире",
+  "Aperçu de la carte verticale à l’antenne"
+ ],
+ "上传照片后可校准竖版侧卡": [
+  "Upload a photo to adjust the vertical card",
+  "写真をアップロードすると縦型カードを調整できます",
+  "Загрузите фото для настройки вертикальной карточки",
+  "Importez une photo pour ajuster la carte verticale"
+ ],
+ "左侧 X": [
+  "Left X",
+  "左 X",
+  "X слева",
+  "X gauche"
+ ],
+ "右侧 X": [
+  "Right X",
+  "右 X",
+  "X справа",
+  "X droite"
+ ],
+ "恢复竖版默认构图": [
+  "Reset vertical framing",
+  "縦型の構図を初期設定に戻す",
+  "Сбросить кадрирование вертикальной карточки",
+  "Réinitialiser le cadrage vertical"
+ ],
+ "搜索选手档案": [
+  "Search player profiles",
+  "選手プロフィールを検索",
+  "Поиск профилей игроков",
+  "Rechercher un profil de joueur"
+ ],
+ "选手、战队、SteamID": [
+  "Player, team or SteamID",
+  "選手、チーム、SteamID",
+  "Игрок, команда или SteamID",
+  "Joueur, équipe ou SteamID"
+ ],
+ "清空搜索": [
+  "Clear search",
+  "検索をクリア",
+  "Очистить поиск",
+  "Effacer la recherche"
+ ],
+ "筛选队伍": [
+  "Filter by team",
+  "チームで絞り込む",
+  "Фильтр по команде",
+  "Filtrer par équipe"
+ ],
+ "全部战队": [
+  "All teams",
+  "すべてのチーム",
+  "Все команды",
+  "Toutes les équipes"
+ ],
+ "没有可用档案": [
+  "No profiles available",
+  "利用できるプロフィールがありません",
+  "Нет доступных профилей",
+  "Aucun profil disponible"
+ ],
+ "清除筛选": [
+  "Clear filters",
+  "絞り込みを解除",
+  "Сбросить фильтры",
+  "Effacer les filtres"
+ ],
+ "取消关联": [
+  "Unlink",
+  "リンクを解除",
+  "Отвязать",
+  "Dissocier"
+ ],
+ "定妆照": [
+  "Portrait",
+  "宣材写真",
+  "Портрет",
+  "Portrait"
+ ],
+ "头像": [
+  "Avatar",
+  "アバター",
+  "Аватар",
+  "Avatar"
+ ],
+ "· 构图": [
+  "· Framing",
+  "· 構図",
+  "· Кадрирование",
+  "· Cadrage"
+ ],
+ "新选手": [
+  "New player",
+  "新規選手",
+  "Новый игрок",
+  "Nouveau joueur"
+ ],
+ "复制当前构图": [
+  "Copy framing",
+  "現在の構図をコピー",
+  "Скопировать кадрирование",
+  "Copier le cadrage"
+ ],
+ "· HUD 预览": [
+  "· HUD preview",
+  "· HUD プレビュー",
+  "· Предпросмотр HUD",
+  "· Aperçu du HUD"
+ ],
+ "选手全屏预览": [
+  "Full-screen player preview",
+  "選手を全画面でプレビュー",
+  "Игрок на весь экран",
+  "Aperçu du joueur en plein écran"
+ ],
+ "简单中卡": [
+  "Simple center card",
+  "簡易センターカード",
+  "Простая центральная карточка",
+  "Carte centrale simplifiée"
+ ],
+ "未分配": [
+  "Unassigned",
+  "未所属",
+  "Без команды",
+  "Sans équipe"
+ ],
+ "批量选择": [
+  "Multi-select",
+  "複数選択",
+  "Множественный выбор",
+  "Sélection multiple"
+ ],
+ "搜索选手或队伍": [
+  "Search players or teams",
+  "選手またはチームを検索",
+  "Поиск игрока или команды",
+  "Rechercher un joueur ou une équipe"
+ ],
+ "选手或队伍": [
+  "Player or team",
+  "選手またはチーム",
+  "Игрок или команда",
+  "Joueur ou équipe"
+ ],
+ "退出批量处理": [
+  "Exit bulk edit",
+  "一括編集を終了",
+  "Выйти из группового режима",
+  "Quitter le mode groupé"
+ ],
+ "取消当前": [
+  "Deselect visible",
+  "表示中の選択を解除",
+  "Снять выбор с видимых",
+  "Désélectionner les éléments visibles"
+ ],
+ "全选当前": [
+  "Select all shown",
+  "表示中を全選択",
+  "Выбрать все",
+  "Tout sélectionner"
+ ],
+ "只看已选": [
+  "Selected only",
+  "選択中のみ",
+  "Только выбранные",
+  "Sélection"
+ ],
+ "反选当前": [
+  "Invert selection",
+  "表示中の選択を反転",
+  "Инвертировать выбор",
+  "Inverser la sélection"
+ ],
+ "导入档案": [
+  "Import profiles",
+  "プロフィールをインポート",
+  "Импорт профилей",
+  "Importer des profils"
+ ],
+ "清空选择": [
+  "Clear selection",
+  "選択を解除",
+  "Снять выделение",
+  "Tout désélectionner"
+ ],
+ "无匹配选手": [
+  "No matching players",
+  "該当する選手がいません",
+  "Игроки не найдены",
+  "Aucun joueur trouvé"
+ ],
+ "连续构图": [
+  "Frame in sequence",
+  "連続で構図を調整",
+  "Кадрировать по очереди",
+  "Cadrage en série"
+ ],
+ "导出所选": [
+  "Export selected",
+  "選択項目をエクスポート",
+  "Экспортировать выбранные",
+  "Exporter la sélection"
+ ],
+ "删除所选": [
+  "Delete selected",
+  "選択項目を削除",
+  "Удалить выбранные",
+  "Supprimer la sélection"
+ ],
+ "分配队伍": [
+  "Assign team",
+  "チームを割り当て",
+  "Назначить команду",
+  "Affecter à une équipe"
+ ],
+ "转入": [
+  "Move to",
+  "移籍",
+  "Перевести",
+  "Transférer"
+ ],
+ "移出": [
+  "Remove",
+  "外す",
+  "Исключить",
+  "Retirer"
+ ],
+ "移出当前队伍？": [
+  "Remove from current team?",
+  "現在のチームから外しますか？",
+  "Убрать из текущей команды?",
+  "Retirer de l’équipe actuelle ?"
+ ],
+ "位选手 ·": [
+  "players ·",
+  "名 ·",
+  "игр. ·",
+  "joueurs ·"
+ ],
+ "确认": [
+  "Confirm",
+  "確定",
+  "Подтвердить",
+  "Confirmer"
+ ],
+ "收藏战队": [
+  "Favorite teams",
+  "お気に入りのチーム",
+  "Избранные команды",
+  "Équipes favorites"
+ ],
+ "最近使用": [
+  "Recent",
+  "最近使用した項目",
+  "Недавние",
+  "Récents"
+ ],
+ "本场战队": [
+  "Match teams",
+  "対戦チーム",
+  "Команды матча",
+  "Équipes du match"
+ ],
+ "选手资料加载失败": [
+  "Couldn’t load player profiles",
+  "選手プロフィールを読み込めませんでした",
+  "Не удалось загрузить профили игроков",
+  "Impossible de charger les profils des joueurs"
+ ],
+ "请拖入 PNG、JPEG 或 WebP 图片": [
+  "Drop a PNG, JPEG or WebP image here",
+  "PNG、JPEG、WebP 画像をドロップしてください",
+  "Перетащите изображение PNG, JPEG или WebP",
+  "Déposez une image PNG, JPEG ou WebP"
+ ],
+ "照片无法解码": [
+  "Couldn’t decode the photo",
+  "写真をデコードできませんでした",
+  "Не удалось декодировать фото",
+  "Impossible de décoder la photo"
+ ],
+ "图片读取失败，请重新选择": [
+  "Couldn’t read the image. Choose another one.",
+  "画像を読み込めません。選び直してください",
+  "Не удалось прочитать изображение. Выберите другое.",
+  "Impossible de lire l’image. Choisissez-en une autre."
+ ],
+ "SteamID 已被其他档案使用": [
+  "Another profile already uses this SteamID",
+  "この SteamID は別のプロフィールで使用中です",
+  "Этот SteamID уже привязан к другому профилю",
+  "Ce SteamID est déjà associé à un autre profil"
+ ],
+ "SteamID 不能为空": [
+  "SteamID is required",
+  "SteamID を入力してください",
+  "Укажите SteamID",
+  "Le SteamID est obligatoire"
+ ],
+ "选手资料已保存": [
+  "Player profile saved",
+  "選手プロフィールを保存しました",
+  "Профиль игрока сохранён",
+  "Profil du joueur enregistré"
+ ],
+ "选手资料已删除": [
+  "Player profile deleted",
+  "選手プロフィールを削除しました",
+  "Профиль игрока удалён",
+  "Profil du joueur supprimé"
+ ],
+ "删除失败": [
+  "Couldn’t delete",
+  "削除できませんでした",
+  "Не удалось удалить",
+  "Échec de la suppression"
+ ],
+ "请先选择要同步的其他选手": [
+  "Select other players to sync first",
+  "同期先の選手を選択してください",
+  "Сначала выберите других игроков для синхронизации",
+  "Sélectionnez les autres joueurs à synchroniser"
+ ],
+ "已同步到 {0} 名选手": [
+  "Players synced · {0}",
+  "{0} 名の選手に同期しました",
+  "Синхронизировано игроков · {0}",
+  "Joueurs synchronisés · {0}"
+ ],
+ "同步失败，请检查服务状态": [
+  "Sync failed. Check the service status.",
+  "同期できません。サービスの状態を確認してください",
+  "Сбой синхронизации. Проверьте состояние службы.",
+  "Échec de la synchronisation. Vérifiez l’état du service."
+ ],
+ "排序保存失败": [
+  "Couldn’t save the order",
+  "並び順を保存できませんでした",
+  "Не удалось сохранить порядок",
+  "Impossible d’enregistrer l’ordre"
+ ],
+ "请先选择选手": [
+  "Select players first",
+  "選手を選択してください",
+  "Сначала выберите игроков",
+  "Sélectionnez d’abord les joueurs"
+ ],
+ "已更新 {0} 位选手的所属队伍": [
+  "Team assignments updated · {0}",
+  "{0} 名の所属チームを更新しました",
+  "Изменена команда у игроков · {0}",
+  "Affectations mises à jour · {0}"
+ ],
+ "批量更新失败，请检查服务状态": [
+  "Bulk update failed. Check the service status.",
+  "一括更新できません。サービスの状態を確認してください",
+  "Сбой группового обновления. Проверьте состояние службы.",
+  "Échec de la mise à jour groupée. Vérifiez l’état du service."
+ ],
+ "已导出 {0} 份选手档案": [
+  "Player profiles exported · {0}",
+  "選手プロフィールを {0} 件エクスポートしました",
+  "Экспортировано профилей игроков · {0}",
+  "Profils de joueurs exportés · {0}"
+ ],
+ "已导入 {0} 份选手档案": [
+  "Player profiles imported · {0}",
+  "選手プロフィールを {0} 件インポートしました",
+  "Импортировано профилей игроков · {0}",
+  "Profils de joueurs importés · {0}"
+ ],
+ "选手档案导入失败": [
+  "Couldn’t import player profiles",
+  "選手プロフィールをインポートできませんでした",
+  "Не удалось импортировать профили игроков",
+  "Impossible d’importer les profils des joueurs"
+ ],
+ "已删除 {0} 份选手档案": [
+  "Player profiles deleted · {0}",
+  "選手プロフィールを {0} 件削除しました",
+  "Удалено профилей игроков · {0}",
+  "Profils de joueurs supprimés · {0}"
+ ],
+ "批量删除失败，请检查服务状态": [
+  "Bulk delete failed. Check the service status.",
+  "一括削除できません。サービスの状態を確認してください",
+  "Сбой группового удаления. Проверьте состояние службы.",
+  "Échec de la suppression groupée. Vérifiez l’état du service."
+ ],
+ "正在载入档案": [
+  "Loading profiles",
+  "プロフィールを読み込み中",
+  "Загрузка профилей",
+  "Chargement des profils"
+ ],
+ "档案目录": [
+  "Profile directory",
+  "プロフィール一覧",
+  "Каталог профилей",
+  "Répertoire des profils"
+ ],
+ "选手、战队或 SteamID · Ctrl F": [
+  "Player, team or SteamID · Ctrl F",
+  "選手、チーム、SteamID · Ctrl F",
+  "Игрок, команда или SteamID · Ctrl F",
+  "Joueur, équipe ou SteamID · Ctrl F"
+ ],
+ "新建档案": [
+  "New profile",
+  "プロフィールを作成",
+  "Новый профиль",
+  "Nouveau profil"
+ ],
+ "新增选手": [
+  "Add player",
+  "選手を追加",
+  "Добавить игрока",
+  "Ajouter un joueur"
+ ],
+ "新增队伍": [
+  "Add team",
+  "チームを追加",
+  "Добавить команду",
+  "Ajouter une équipe"
+ ],
+ "管理队伍": [
+  "Manage teams",
+  "チームを管理",
+  "Управление командами",
+  "Gérer les équipes"
+ ],
+ "全部收起": [
+  "Collapse all",
+  "すべて折りたたむ",
+  "Свернуть всё",
+  "Tout réduire"
+ ],
+ "全部展开": [
+  "Expand all",
+  "すべて展開",
+  "Развернуть всё",
+  "Tout développer"
+ ],
+ "显示全部档案": [
+  "Show all profiles",
+  "全プロフィールを表示",
+  "Показать все профили",
+  "Afficher tous les profils"
+ ],
+ "按队伍分组": [
+  "Group by team",
+  "チーム別に表示",
+  "По командам",
+  "Grouper par équipe"
+ ],
+ "手动排序": [
+  "Manual order",
+  "手動で並べ替え",
+  "Ручная сортировка",
+  "Tri manuel"
+ ],
+ "批量处理": [
+  "Bulk edit",
+  "一括編集",
+  "Групповое редактирование",
+  "Modification groupée"
+ ],
+ "战队范围": [
+  "Team filter",
+  "チームの表示範囲",
+  "Фильтр команд",
+  "Filtre d’équipes"
+ ],
+ "上一位": [
+  "Previous",
+  "前へ",
+  "Назад",
+  "Précédent"
+ ],
+ "下一位": [
+  "Next",
+  "次へ",
+  "Далее",
+  "Suivant"
+ ],
+ "退出连续构图": [
+  "Exit sequential framing",
+  "連続調整を終了",
+  "Завершить кадрирование серии",
+  "Quitter le cadrage en série"
+ ],
+ "保存并下一位": [
+  "Save & next",
+  "保存して次へ",
+  "Сохранить и далее",
+  "Enregistrer et continuer"
+ ],
+ "波浪头像": [
+  "Wave avatar",
+  "ウェーブのアバター",
+  "Аватар «Волна»",
+  "Avatar Vague"
+ ],
+ "竖版头像": [
+  "Vertical avatar",
+  "縦型アバター",
+  "Аватар по вертикали",
+  "Avatar vertical"
+ ],
+ "构图": [
+  "Framing",
+  "構図",
+  "Кадрирование",
+  "Cadrage"
+ ],
+ "同队": [
+  "Teammates",
+  "チーム内",
+  "Свои",
+  "Coéquipiers"
+ ],
+ "退出同步": [
+  "Exit sync",
+  "同期を終了",
+  "Завершить синхронизацию",
+  "Quitter la synchronisation"
+ ],
+ "应用到": [
+  "Apply to",
+  "適用先",
+  "Применить к",
+  "Appliquer à"
+ ],
+ "新建选手": [
+  "Create player",
+  "選手を作成",
+  "Создать игрока",
+  "Créer un joueur"
+ ],
+ "尚未保存": [
+  "Not saved",
+  "未保存",
+  "Не сохранено",
+  "Non enregistré"
+ ],
+ "· 保存后生效": [
+  "· Takes effect on save",
+  "· 保存後に反映",
+  "· После сохранения",
+  "· Après enregistrement"
+ ],
+ "打开": [
+  "Open",
+  "開く",
+  "Открыть",
+  "Ouvrir"
+ ],
+ "展开": [
+  "Expand",
+  "展開",
+  "Развернуть",
+  "Développer"
+ ],
+ "收起": [
+  "Collapse",
+  "折りたたむ",
+  "Свернуть",
+  "Réduire"
+ ],
+ "拖到目标战队，保存后生效": [
+  "Drag to a team and save to confirm",
+  "移籍先のチームにドラッグして保存",
+  "Перетащите в нужную команду и сохраните",
+  "Glissez vers l’équipe cible et enregistrez"
+ ],
+ "拖动整行 · Alt + ↑ / ↓": [
+  "Drag the row · Alt + ↑ / ↓",
+  "行をドラッグ · Alt + ↑ / ↓",
+  "Перетащите строку · Alt + ↑ / ↓",
+  "Glisser la ligne · Alt + ↑ / ↓"
+ ],
+ "没有匹配的选手": [
+  "No matching players",
+  "該当する選手がいません",
+  "Игроки не найдены",
+  "Aucun joueur trouvé"
+ ],
+ "本场未选战队": [
+  "No teams selected for this match",
+  "この試合のチームが未選択です",
+  "Команды матча не выбраны",
+  "Aucune équipe sélectionnée pour ce match"
+ ],
+ "点星标收藏战队": [
+  "Star a team to add it to favorites",
+  "星を押してチームをお気に入りに追加",
+  "Нажмите на звезду, чтобы добавить команду в избранное",
+  "Cliquez sur l’étoile pour ajouter une équipe aux favoris"
+ ],
+ "暂无记录": [
+  "No recent activity",
+  "履歴はありません",
+  "История пуста",
+  "Aucun élément récent"
+ ],
+ "还没有选手资料": [
+  "No player profiles yet",
+  "選手プロフィールはまだありません",
+  "Профилей игроков пока нет",
+  "Aucun profil de joueur"
+ ],
+ "添加第一位选手": [
+  "Add your first player",
+  "最初の選手を追加",
+  "Добавить первого игрока",
+  "Ajouter un premier joueur"
+ ],
+ "资料": [
+  "Profile",
+  "プロフィール",
+  "Профиль",
+  "Profil"
+ ],
+ "保存档案": [
+  "Save profile",
+  "プロフィールを保存",
+  "Сохранить профиль",
+  "Enregistrer le profil"
+ ],
+ "更换照片": [
+  "Change photo",
+  "写真を変更",
+  "Заменить фото",
+  "Changer la photo"
+ ],
+ "上传照片": [
+  "Upload photo",
+  "写真をアップロード",
+  "Загрузить фото",
+  "Importer une photo"
+ ],
+ "选择选手照片": [
+  "Choose player photo",
+  "選手の写真を選択",
+  "Выбрать фото игрока",
+  "Choisir la photo du joueur"
+ ],
+ "删除选手": [
+  "Delete player",
+  "選手を削除",
+  "Удалить игрока",
+  "Supprimer le joueur"
+ ],
+ "上一位选手": [
+  "Previous player",
+  "前の選手",
+  "Предыдущий игрок",
+  "Joueur précédent"
+ ],
+ "上一位 · Alt ←": [
+  "Previous · Alt ←",
+  "前へ · Alt ←",
+  "Назад · Alt ←",
+  "Précédent · Alt ←"
+ ],
+ "下一位选手": [
+  "Next player",
+  "次の選手",
+  "Следующий игрок",
+  "Joueur suivant"
+ ],
+ "下一位 · Alt →": [
+  "Next · Alt →",
+  "次へ · Alt →",
+  "Далее · Alt →",
+  "Suivant · Alt →"
+ ],
+ "显示名称": [
+  "Display name",
+  "表示名",
+  "Отображаемое имя",
+  "Nom affiché"
+ ],
+ "选手名称": [
+  "Player name",
+  "選手名",
+  "Ник игрока",
+  "Pseudo du joueur"
+ ],
+ "所属队伍": [
+  "Team",
+  "所属チーム",
+  "Команда",
+  "Équipe"
+ ],
+ "职责": [
+  "Role",
+  "役割",
+  "Роль",
+  "Rôle"
+ ],
+ "Demo 名称": [
+  "Demo name",
+  "デモ内の名前",
+  "Ник в демо",
+  "Pseudo dans la démo"
+ ],
+ "游戏内名称": [
+  "In-game name",
+  "ゲーム内の名前",
+  "Ник в игре",
+  "Pseudo en jeu"
+ ],
+ "OBS 摄像头": [
+  "OBS camera",
+  "OBS カメラ",
+  "Камера OBS",
+  "Caméra OBS"
+ ],
+ "来源名称": [
+  "Source name",
+  "ソース名",
+  "Имя источника",
+  "Nom de la source"
+ ],
+ "构图剪贴板": [
+  "Framing clipboard",
+  "構図クリップボード",
+  "Буфер кадрирования",
+  "Presse-papiers de cadrage"
+ ],
+ "HUD 全景预览": [
+  "Full HUD preview",
+  "HUD 全体のプレビュー",
+  "Полный предпросмотр HUD",
+  "Aperçu complet du HUD"
+ ],
+ "同步": [
+  "Sync",
+  "同期",
+  "Синхр.",
+  "Synchro"
+ ],
+ "新队伍": [
+  "New team",
+  "新規チーム",
+  "Новая команда",
+  "Nouvelle équipe"
+ ],
+ "删除选手档案？": [
+  "Delete player profile?",
+  "選手プロフィールを削除しますか？",
+  "Удалить профиль игрока?",
+  "Supprimer le profil du joueur ?"
+ ],
+ "”的档案和照片关联将永久删除。": [
+  "” — this profile and its photo link will be deleted permanently.",
+  "” のプロフィールと写真の関連付けを完全に削除します。",
+  "» — профиль и привязка к фото будут удалены навсегда.",
+  " » — le profil et le lien vers la photo seront définitivement supprimés."
+ ],
+ "删除 {0} 份选手档案？": [
+  "Delete player profiles ({0})?",
+  "選手プロフィールを {0} 件削除しますか？",
+  "Удалить профили игроков ({0})?",
+  "Supprimer les profils de joueurs ({0}) ?"
+ ],
+ "将删除所选档案和照片文件，无法撤销。": [
+  "The selected profiles and photo files will be deleted permanently.",
+  "選択したプロフィールと写真ファイルを削除します。元に戻せません。",
+  "Выбранные профили и файлы фотографий будут удалены безвозвратно.",
+  "Les profils sélectionnés et leurs fichiers photo seront définitivement supprimés."
+ ],
+ "确认转入": [
+  "Confirm transfer",
+  "移籍を確定",
+  "Подтвердить переход",
+  "Confirmer le transfert"
+ ],
+ "调整阵容": [
+  "Edit roster",
+  "ロスターを編集",
+  "Изменить состав",
+  "Modifier l’effectif"
+ ],
+ "选手、队伍或 SteamID": [
+  "Player, team or SteamID",
+  "選手、チーム、SteamID",
+  "Игрок, команда или SteamID",
+  "Joueur, équipe ou SteamID"
+ ],
+ "搜索阵容": [
+  "Search roster",
+  "ロスターを検索",
+  "Поиск по составу",
+  "Rechercher dans l’effectif"
+ ],
+ "全部": [
+  "All",
+  "すべて",
+  "Все",
+  "Tout"
+ ],
+ "选择成员": [
+  "Select players",
+  "メンバーを選択",
+  "Выбрать игроков",
+  "Choisir les joueurs"
+ ],
+ "查看转队": [
+  "Review transfers",
+  "移籍を確認",
+  "Проверить переходы",
+  "Vérifier les transferts"
+ ],
+ "请使用 PNG、WebP 或 JPEG": [
+  "Use PNG, WebP or JPEG",
+  "PNG、WebP、JPEG を使用してください",
+  "Выберите PNG, WebP или JPEG",
+  "Utilisez une image PNG, WebP ou JPEG"
+ ],
+ "队标读取失败": [
+  "Couldn’t load team logo",
+  "チームロゴを読み込めませんでした",
+  "Не удалось загрузить логотип",
+  "Impossible de charger le logo de l’équipe"
+ ],
+ "请填写队名": [
+  "Enter a team name",
+  "チーム名を入力してください",
+  "Введите название команды",
+  "Saisissez le nom de l’équipe"
+ ],
+ "请输入 6 位色值，如 #3366FF": [
+  "Enter a 6-digit hex color, e.g. #3366FF",
+  "6 桁のカラーコードを入力してください（例 #3366FF）",
+  "Введите шестизначный HEX-код, например #3366FF",
+  "Saisissez une couleur hexadécimale à 6 chiffres, par ex. #3366FF"
+ ],
+ "队伍已保存": [
+  "Team saved",
+  "チームを保存しました",
+  "Команда сохранена",
+  "Équipe enregistrée"
+ ],
+ "部分资料可能已写入，请检查后重试": [
+  "Some changes may have been saved. Check before retrying.",
+  "一部の変更は保存済みの可能性があります。確認してから再試行してください",
+  "Часть изменений могла сохраниться. Проверьте данные и повторите попытку.",
+  "Certaines modifications ont pu être enregistrées. Vérifiez avant de réessayer."
+ ],
+ "队伍已删除，成员已保留": [
+  "Team deleted. Players kept.",
+  "チームを削除しました。選手は保持されます",
+  "Команда удалена. Игроки сохранены.",
+  "Équipe supprimée. Joueurs conservés."
+ ],
+ "切换为卡片": [
+  "Switch to cards",
+  "カード表示に切り替え",
+  "Показать карточки",
+  "Afficher les cartes"
+ ],
+ "切换为紧凑列表": [
+  "Switch to compact list",
+  "コンパクト一覧に切り替え",
+  "Показать компактный список",
+  "Afficher la liste compacte"
+ ],
+ "上一组": [
+  "Previous group",
+  "前のグループ",
+  "Предыдущая группа",
+  "Groupe précédent"
+ ],
+ "下一组": [
+  "Next group",
+  "次のグループ",
+  "Следующая группа",
+  "Groupe suivant"
+ ],
+ "阵容": [
+  "Roster",
+  "ロスター",
+  "Состав",
+  "Effectif"
+ ],
+ "· 拖动排序": [
+  "· Drag to reorder",
+  "· ドラッグで並べ替え",
+  "· Перетащите для сортировки",
+  "· Glisser pour réordonner"
+ ],
+ "取消 IGL": [
+  "Remove IGL",
+  "IGL を解除",
+  "Снять роль IGL",
+  "Retirer le rôle d’IGL"
+ ],
+ "设为 IGL": [
+  "Set as IGL",
+  "IGL に設定",
+  "Назначить IGL",
+  "Définir comme IGL"
+ ],
+ "拖动排序，方向键移动": [
+  "Drag or use arrow keys to reorder",
+  "ドラッグまたは矢印キーで並べ替え",
+  "Меняйте порядок мышью или стрелками",
+  "Réordonner par glisser-déposer ou avec les flèches"
+ ],
+ "添加成员": [
+  "Add player",
+  "メンバーを追加",
+  "Добавить игрока",
+  "Ajouter un joueur"
+ ],
+ "替换队标 · 拖入或粘贴图片": [
+  "Replace logo · Drop or paste an image",
+  "ロゴを変更 · 画像をドロップまたは貼り付け",
+  "Заменить логотип · Перетащите или вставьте изображение",
+  "Changer le logo · Déposez ou collez une image"
+ ],
+ "上传队标": [
+  "Upload team logo",
+  "チームロゴをアップロード",
+  "Загрузить логотип",
+  "Importer le logo"
+ ],
+ "深色背景": [
+  "Dark background",
+  "暗い背景",
+  "Тёмный фон",
+  "Fond sombre"
+ ],
+ "浅色背景": [
+  "Light background",
+  "明るい背景",
+  "Светлый фон",
+  "Fond clair"
+ ],
+ "透明网格": [
+  "Transparency grid",
+  "透明グリッド",
+  "Сетка прозрачности",
+  "Damier de transparence"
+ ],
+ "更换队标": [
+  "Change team logo",
+  "チームロゴを変更",
+  "Заменить логотип",
+  "Changer le logo"
+ ],
+ "队伍名称": [
+  "Team name",
+  "チーム名",
+  "Название команды",
+  "Nom de l’équipe"
+ ],
+ "游戏内队名": [
+  "In-game team name",
+  "ゲーム内のチーム名",
+  "Название в игре",
+  "Nom en jeu"
+ ],
+ "同队名": [
+  "Same as team name",
+  "チーム名と同じ",
+  "Как у команды",
+  "Identique au nom de l’équipe"
+ ],
+ "选择代表色": [
+  "Choose team color",
+  "チームカラーを選択",
+  "Выбрать цвет команды",
+  "Choisir la couleur de l’équipe"
+ ],
+ "代表色": [
+  "Team color",
+  "チームカラー",
+  "Цвет команды",
+  "Couleur d’équipe"
+ ],
+ "代表色色值": [
+  "Team color hex code",
+  "チームカラーのコード",
+  "HEX-код цвета команды",
+  "Code hexadécimal de l’équipe"
+ ],
+ "取自队标": [
+  "From logo",
+  "ロゴから抽出",
+  "Из логотипа",
+  "Issu du logo"
+ ],
+ "同色调": [
+  "Same hue",
+  "同系色",
+  "Тот же тон",
+  "Même teinte"
+ ],
+ "使用队标色": [
+  "Use logo color",
+  "ロゴの色を使用",
+  "Использовать цвет логотипа",
+  "Utiliser la couleur du logo"
+ ],
+ "删除队伍": [
+  "Delete team",
+  "チームを削除",
+  "Удалить команду",
+  "Supprimer l’équipe"
+ ],
+ "创建队伍": [
+  "Create team",
+  "チームを作成",
+  "Создать команду",
+  "Créer l’équipe"
+ ],
+ "将删除队标，选手移至「未分配」。": [
+  "The logo will be deleted and the players moved to Unassigned.",
+  "ロゴを削除し、選手を「未所属」に移します。",
+  "Логотип будет удалён, а игроки перейдут в раздел «Без команды».",
+  "Le logo sera supprimé et les joueurs passeront dans « Sans équipe »."
+ ],
+ "经典": [
+  "Classic",
+  "クラシック",
+  "Классика",
+  "Classique"
+ ],
+ "雷达": [
+  "Radar",
+  "レーダー",
+  "Радар",
+  "Radar"
+ ],
+ "侧卡预览": [
+  "Side card preview",
+  "サイドカードのプレビュー",
+  "Предпросмотр боковой карточки",
+  "Aperçu de la carte latérale"
+ ],
+ "预览样式": [
+  "Preview style",
+  "プレビュー形式",
+  "Вид предпросмотра",
+  "Style de l’aperçu"
+ ],
+ "拖动调整位置，滚轮缩放，方向键微调": [
+  "Drag to move, scroll to zoom, use arrows to fine-tune",
+  "ドラッグで移動、ホイールで拡大縮小、矢印キーで微調整",
+  "Перетаскивайте мышью, меняйте масштаб колесом, уточняйте положение стрелками",
+  "Glissez pour déplacer, utilisez la molette pour zoomer et les flèches pour ajuster"
+ ],
+ "头像模式": [
+  "Avatar mode",
+  "アバターモード",
+  "Режим аватара",
+  "Mode avatar"
+ ],
+ "切换为定妆照": [
+  "Switch to portrait",
+  "宣材写真に切り替え",
+  "Перейти к портрету",
+  "Passer au portrait"
+ ],
+ "切换为头像": [
+  "Switch to avatar",
+  "アバターに切り替え",
+  "Перейти à аватару",
+  "Passer à l’avatar"
+ ],
+ "切换左右位置": [
+  "Swap left and right",
+  "左右を入れ替え",
+  "Поменять стороны",
+  "Inverser gauche et droite"
+ ],
+ "构图辅助线": [
+  "Framing guides",
+  "構図ガイド",
+  "Направляющие кадра",
+  "Repères de cadrage"
+ ],
+ "切换背景": [
+  "Switch background",
+  "背景を切り替え",
+  "Сменить фон",
+  "Changer de fond"
+ ],
+ "预览血量": [
+  "Preview HP",
+  "プレビューの HP",
+  "Здоровье в предпросмотре",
+  "PV de l’aperçu"
+ ],
+ "撤销构图": [
+  "Undo framing",
+  "構図を元に戻す",
+  "Отменить кадрирование",
+  "Annuler le cadrage"
+ ],
+ "重做构图": [
+  "Redo framing",
+  "構図をやり直す",
+  "Повторить кадрирование",
+  "Rétablir le cadrage"
+ ],
+ "读取定位": [
+  "Load framing",
+  "構図を読込",
+  "Загрузить",
+  "Charger"
+ ],
+ "读取已有档案在当前版式的定位": [
+  "Load framing for this layout from an existing profile",
+  "既存プロフィールからこのレイアウトの構図を読み込む",
+  "Загрузить кадрирование для этого макета из другого профиля",
+  "Charger le cadrage de cette disposition depuis un profil existant"
+ ],
+ "缩小": [
+  "Zoom out",
+  "縮小",
+  "Уменьшить",
+  "Zoom arrière"
+ ],
+ "照片尺寸": [
+  "Photo size",
+  "写真サイズ",
+  "Размер фото",
+  "Taille de la photo"
+ ],
+ "放大": [
+  "Zoom in",
+  "拡大",
+  "Увеличить",
+  "Zoom avant"
+ ],
+ "宽": [
+  "W",
+  "幅",
+  "Ш",
+  "L"
+ ],
+ "高": [
+  "H",
+  "高",
+  "В",
+  "H"
+ ],
+ "读取定位 ·": [
+  "Load framing ·",
+  "構図を読込 ·",
+  "Загрузить кадрирование ·",
+  "Charger le cadrage ·"
+ ],
+ "操作失败": [
+  "Action failed",
+  "操作に失敗しました",
+  "Не удалось выполнить действие",
+  "Échec de l’opération"
+ ],
+ "排序失败": [
+  "Couldn’t reorder",
+  "並べ替えできませんでした",
+  "Не удалось изменить порядок",
+  "Échec du tri"
+ ],
+ "无匹配队伍": [
+  "No matching teams",
+  "該当するチームがありません",
+  "Команды не найдены",
+  "Aucune équipe trouvée"
+ ],
+ "批量代表色": [
+  "Bulk team colors",
+  "チームカラーを一括設定",
+  "Групповая смена цвета",
+  "Couleurs en série"
+ ],
+ "应用至": [
+  "Apply to",
+  "適用先",
+  "Применить к",
+  "Appliquer à"
+ ],
+ "队": [
+  "teams",
+  "チーム",
+  "ком.",
+  "équipes"
+ ],
+ "删除队标，保留选手": [
+  "Delete logos, keep players",
+  "ロゴを削除し、選手を保持",
+  "Удалить логотипы, сохранить игроков",
+  "Supprimer les logos et conserver les joueurs"
+ ],
+ "导入队伍": [
+  "Import teams",
+  "チームをインポート",
+  "Импорт команд",
+  "Importer des équipes"
+ ],
+ "导出队伍": [
+  "Export teams",
+  "チームをエクスポート",
+  "Экспорт команд",
+  "Exporter les équipes"
+ ],
+ "删除所选队伍": [
+  "Delete selected teams",
+  "選択したチームを削除",
+  "Удалить выбранные команды",
+  "Supprimer les équipes sélectionnées"
+ ],
+ "使用战队档案代表色": [
+  "Use the team profile color",
+  "チームプロフィールのカラーを使用",
+  "Использовать цвет из профиля команды",
+  "Utiliser la couleur du profil d’équipe"
+ ],
+ "从队标提取主色，辅色用于底板和波峰": [
+  "Use the main logo color, with the secondary color for panels and wave crests",
+  "ロゴの主色を抽出し、背景と波頭には補助色を使用",
+  "Основной цвет берётся из логотипа, дополнительный — для фона и гребней волн",
+  "Couleur principale du logo, couleur secondaire pour les fonds et les crêtes des vagues"
+ ],
+ "同色系浅亮高光，降低底板彩度": [
+  "Bright highlights in the same hue with muted panels",
+  "同系色の明るいハイライトと彩度を抑えた背景",
+  "Светлые блики того же тона и приглушённый фон",
+  "Reflets clairs de même teinte sur des fonds désaturés"
+ ],
+ "高彩度血条与深色底板": [
+  "Vivid health bars on dark panels",
+  "鮮やかな HP バーと暗い背景",
+  "Яркие полосы здоровья на тёмном фоне",
+  "Barres de vie vives sur fond sombre"
+ ],
+ "队标主色搭配对比色底板": [
+  "Main logo color with contrasting panels",
+  "ロゴの主色と対照的な背景",
+  "Основной цвет логотипа и контрастный фон",
+  "Couleur principale du logo sur fond contrasté"
+ ],
+ "邻近色底板，血条保留队标色相": [
+  "Related panel hues with health bars in the logo hue",
+  "背景は類似色、HP バーはロゴの色相を維持",
+  "Фон близкого оттенка, полосы здоровья в цвет логотипа",
+  "Fonds de teintes voisines et barres de vie de la teinte du logo"
+ ],
+ "战队调色盘": [
+  "Team palette",
+  "チームパレット",
+  "Палитра команды",
+  "Palette d’équipe"
+ ],
+ "阵营示例": [
+  "Side preview",
+  "陣営プレビュー",
+  "Пример сторон",
+  "Aperçu des camps"
+ ],
+ "未提取到辅色，使用同色系明暗层次": [
+  "No secondary color found. Using lighter and darker shades of the main color.",
+  "補助色が見つからないため、主色の明暗で表現します",
+  "Дополнительный цвет не найден. Используются светлые и тёмные оттенки основного.",
+  "Aucune couleur secondaire détectée. Des nuances claires et foncées de la couleur principale sont utilisées."
+ ],
+ "全部档案": [
+  "All",
+  "すべて",
+  "Все",
+  "Tous"
+ ],
+ "移出当前队伍": [
+  "Remove from current team",
+  "現在のチームから外す",
+  "Убрать из текущей команды",
+  "Retirer de l’équipe actuelle"
+ ]
+}

@@ -1,0 +1,111 @@
+/* Wave daylight. Keep the broadcast palette intact for masks, game events
+   and the radar. Derive surfaces from each side after team colours resolve. */
+body.hud-light {
+  --day-ct:var(--mew-ct-water,#3681ff);
+  --day-t:var(--mew-t-water,#ff6360);
+  --day-blue:color-mix(in oklab,var(--day-ct) 23%,#f7fbff);
+  --day-coral:color-mix(in oklab,var(--day-t) 23%,#fff9f5);
+  --day-ct-ink:color-mix(in oklab,var(--day-ct) 28%,#07152f);
+  --day-t-ink:color-mix(in oklab,var(--day-t) 28%,#30111e);
+  --day-cash:#006047;
+}
+body.hud-light :is(.card,.cc,.camera-cc).is-ct {
+  --seed:var(--day-ct); --paper:var(--day-blue); --print:var(--day-ct-ink);
+}
+body.hud-light :is(.card,.cc,.camera-cc).is-t {
+  --seed:var(--day-t); --paper:var(--day-coral); --print:var(--day-t-ink);
+}
+body.hud-light .side-row .card, body.hud-light .cc, body.hud-light .camera-cc {
+  --mist:color-mix(in oklab,var(--paper) 41%,#fff);
+  --accent:color-mix(in oklab,var(--seed) 54%,var(--print));
+  --wash:color-mix(in oklab,var(--seed) 42%,var(--paper));
+}
+body.hud-light.wave-cards .side-row .card:is(.is-ct,.is-t) {
+  --water-top:color-mix(in oklab,var(--paper) 72%,var(--seed));
+  --water-mid:color-mix(in oklab,var(--seed) 79%,var(--paper));
+  --water-low:var(--seed);
+  --foam:var(--seed); --pool:var(--mist); --foot:var(--mist);
+  --shore:var(--paper); --dim:var(--accent); --ink:#fff;
+}
+body.hud-light.wave-cards .side-row .card:not(.is-dead) .card__hp-bar {opacity:.93}
+/* Low waterlines run behind the weapon row. Let the crest remain visible. */
+body.hud-light.wave-cards .side-row .card:not([data-full]) .card__hp-bar::after {
+  background:linear-gradient(var(--water-mid),var(--water-low) 55%);
+}
+body.hud-light.wave-cards .side-row .card .card__plate {
+  opacity:.94;
+  background:linear-gradient(to top,var(--foot) 29px,transparent 35px);
+}
+body.hud-light.wave-cards .side-row .card:not(.is-dead) .card__shadow {
+  opacity:.87;
+  background:linear-gradient(transparent 33%,var(--paper) 69%,color-mix(in oklab,var(--mist) 58%,transparent));
+}
+body.hud-light.wave-cards .side-row .card :is(.card__hp,.card__name,.card__armor,.card__kd-val),
+body.hud-light.wave-cards .side-row .card.is-dead .card__round-dmg span {
+  color:var(--print);text-shadow:none;
+}
+body.hud-light.wave-cards .side-row .card .card__stats .card__money {color:var(--day-cash)}
+body.hud-light.wave-cards .side-row .card .card__weapon img {filter:brightness(.14) saturate(0)!important}
+body.hud-light.wave-cards .side-row .card .card__equip-icon:not(.is-held)::before {background:var(--print)}
+body.hud-light.wave-cards .side-row .card .card__equip-icon.is-held {filter:none}
+body.hud-light.wave-cards .side-row .card .card__equip-icon.is-held::before {background:var(--accent)}
+body.hud-light.wave-cards .side-row .card.is-dead .card__plate {background:var(--paper);opacity:.85}
+body.hud-light.wave-cards .side-row .card.is-dead .card__stats {opacity:.87}
+body.hud-light.wave-cards .side-row .card .card__dmg-float {text-shadow:0 1px 3px var(--print)}
+
+/* Classic sides. The live health field stays saturated under white names. */
+body.hud-light:not(.wave-cards) .side-row .card {
+  --side-bg:var(--mist);--side-primary:var(--seed);--side-dark:var(--accent);
+  --side-shadow-end:var(--accent);--side-light:var(--paper);
+}
+body.hud-light:not(.wave-cards) .side-row .card .card__plate {background:linear-gradient(var(--print) 73px,var(--mist) 73px)}
+body.hud-light:not(.wave-cards) .side-row .card .card__stats-bg {background:var(--paper)}
+body.hud-light:not(.wave-cards) .side-row .card .card__stats :is(.card__kd,.card__money) {
+  background:var(--mist); color:var(--day-cash)
+}
+body.hud-light:not(.wave-cards) .side-row .card .card__kd-val {color:var(--print)}
+body.hud-light:not(.wave-cards) .side-row .card .card__kd-icon {color:var(--accent)}
+body.hud-light:not(.wave-cards) .side-row .card .card__weapon img {filter:brightness(.14) saturate(0)!important}
+body.hud-light:not(.wave-cards) .side-row .card .card__equip-icon::before {background:var(--print)}
+body.hud-light:not(.wave-cards) .side-row .card .card__round-kills span {color:var(--print)}
+body.hud-light:not(.wave-cards) .side-row .card .card__hp-bar {background:linear-gradient(var(--seed),var(--accent))}
+body.hud-light:not(.wave-cards) .side-row .card.is-dead .card__plate {background:var(--paper)!important}
+body.hud-light:not(.wave-cards) .side-row .card.is-dead :is(.card__round-dmg,.card__round-dmg span) {color:var(--print)}
+body.hud-light:not(.wave-cards) .side-row .card.is-dead .card__name {color:#fff;text-shadow:0 1px 3px var(--print)}
+body.hud-light .cc:is(.is-ct,.is-t) {
+  --cc-plate:var(--mist);--cc-primary:var(--accent);--cc-dark:var(--print);--cc-dark-alt:var(--print);
+  --cc-on-plate:var(--print);--cc-on-primary:#fff;--cc-bright:#fff;
+}
+body.hud-light .cc.is-t .cc__hp-fill {background:var(--accent)}
+body.hud-light #cameraCenterCard:is(.is-ct,.is-t) {
+  --camera-plate:var(--mist);--camera-ink:var(--print);--camera-accent:var(--seed);
+  --camera-health-fill:var(--accent);--camera-health-ink:white;
+}
+body.hud-light.simple-center-card-mode #cameraCenterCard .camera-cc__weapon {background:var(--paper)}
+
+/* The weapon lane anchors the two pale, opposing nameplates. */
+body.hud-light .kf__entry {
+  --attack:var(--day-blue);--target:var(--day-coral);--tint:var(--day-ct-ink);
+  --badge:color-mix(in oklab,var(--day-ct) 61%,#141d34);--lane:#272b40;
+}
+body.hud-light .kf__entry--t {
+  --attack:var(--day-coral);--tint:var(--day-t-ink);
+  --badge:color-mix(in oklab,var(--day-t) 61%,#35152c)
+}
+body.hud-light .kf__entry[data-victim=ct] {--target:var(--day-blue)}
+body.hud-light .kf__participants {background:linear-gradient(104deg,color-mix(in oklab,var(--attack) 60%,#fff),var(--attack))}
+body.hud-light .kf__victim {background:linear-gradient(106deg,#fff,var(--target))}
+body.hud-light .kf__surface .kf__name--ct {color:var(--day-ct-ink)}
+body.hud-light .kf__surface .kf__name--t {color:var(--day-t-ink)}
+body.hud-light .kf__assist .kf__name {color:var(--tint);text-shadow:none}
+
+body.hud-light .md3-ai-insight {
+  --tint:#65428c;background:linear-gradient(135deg,#fffbfff7,#eae1fff7);color:#28213b;box-shadow:none
+}
+body.hud-light .md3-ai-insight i {background:#36284e20}
+body.hud-light .event-package__content {background:color-mix(in oklab,var(--event-tone) 18%,#fffcff)}
+body.hud-light .event-package__name {color:#1d2034}
+body.hud-light :is(.event-package__stage,.event-package__day) {color:color-mix(in oklab,var(--event-tone) 30%,#15142c)}
+body.hud-light .side-row .card .card__defuser.visible::before {
+  filter:drop-shadow(0 0 .65px var(--print)) drop-shadow(0 .6px .65px var(--print));
+}

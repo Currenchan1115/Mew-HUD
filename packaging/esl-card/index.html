@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mew HUD · Group 19 本地预览</title>
+<style>
+  :root {
+    --card-w: 330px;
+    --card-h: 95px;
+    --scale: 2;
+    --selection-glow: 48%;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #1b2030 0%, #0d1017 55%, #07090d 100%);
+    color: #cfd6ea;
+    font-family: 'Dosis', -apple-system, 'Segoe UI', sans-serif;
+    padding: 40px 16px;
+  }
+
+  .title {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8b93ad;
+  }
+  .title b { color: #b7c1e8; font-weight: 700; }
+
+  .workspace { display: flex; align-items: center; gap: 40px; padding: 28px 32px; border: 1px solid #34394d; border-radius: 24px; background: #171a25; }
+  /* 预览放大只作用于卡片本身，避免放大层覆盖控制面板的点击区域 */
+  .workspace .scaler { position: relative; transform: none; justify-content: flex-start; }
+  .workspace .card { position: absolute; left: 0; top: 50%; transform: translateY(-50%) scale(var(--scale)); transform-origin: left center; }
+  .workspace .card.right-side { left: auto; right: 0; transform-origin: right center; }
+  .controls { position: relative; z-index: 10; width: 190px; display: grid; gap: 18px; color: #cfd6ea; }
+  .damage-controls { position: relative; z-index: 10; }
+  .control-label { display: block; margin-bottom: 8px; color: #9ca5c2; font-size: 12px; letter-spacing: .5px; }
+  .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: #25293a; }
+  .segmented button, .toggle { border: 0; color: #cfd6ea; background: transparent; font: 700 13px 'Quicksand', sans-serif; cursor: pointer; }
+  .segmented button { min-height: 34px; border-radius: 10px; }
+  .segmented button[aria-pressed="true"] { color: #202331; background: #c2c9ff; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+  .toggle { position: relative; width: 44px; height: 26px; border: 2px solid #7d86a4; border-radius: 999px; transition: background 160ms ease, border-color 160ms ease; }
+  .toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #7d86a4; transition: transform 160ms ease, background 160ms ease; }
+  .toggle[aria-pressed="true"] { border-color: #c2c9ff; background: #626ca9; }
+  .toggle[aria-pressed="true"]::after { background: #f2f3ff; transform: translateX(17px); }
+  .glow-range { width: 100%; accent-color: #aeb9ff; }
+  .hp-range { width: 100%; accent-color: #8fd7ac; }
+  .death-toggle { width: 100%; min-height: 34px; border: 1px solid #565d75; border-radius: 12px; color: #dfe2f4; background: #25293a; font: 700 12px 'Quicksand', sans-serif; cursor: pointer; }
+  .death-toggle[aria-pressed="true"] { border-color: #aeb9d9; background: #3b3f50; }
+  .side-toggle { width: 100%; min-height: 34px; border: 1px solid #565d75; border-radius: 12px; color: #dfe2f4; background: #25293a; font: 700 12px 'Quicksand', sans-serif; cursor: pointer; }
+  .side-toggle[aria-pressed="true"] { border-color: #aeb9d9; background: #3b3f50; }
+  @media (max-width: 700px) { .workspace { flex-direction: column; gap: 16px; padding: 20px 16px; } .controls { width: min(330px, 80vw); } }
+
+  html.embed-mode,
+  html.embed-mode body {
+    width: 430px;
+    height: 99px;
+    min-height: 99px;
+    overflow: hidden;
+    padding: 0;
+    background: transparent;
+  }
+  html.embed-mode body { display: block; }
+  html.embed-mode .title,
+  html.embed-mode .hint,
+  html.embed-mode .workspace > :not(.scaler) { display: none !important; }
+  html.embed-mode .workspace {
+    display: block;
+    width: 430px;
+    height: 99px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  html.embed-mode .workspace .scaler {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 330px;
+    height: 95px;
+    transform: none;
+  }
+  html.embed-mode .workspace .card {
+    left: 0;
+    right: auto;
+    top: 0;
+    transform: none;
+    transform-origin: center;
+  }
+  html.embed-mode .workspace .card.right-side { left: 96px; right: auto; }
+
+  .scaler {
+    transform: scale(var(--scale));
+    transform-origin: center center;
+    /* reserve scaled space so centering works */
+    width: calc(var(--card-w) * var(--scale));
+    height: calc(var(--card-h) * var(--scale));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ============ 卡片本体（330 × 95，与 Figma Group 17 一致） ============ */
+  .card {
+    position: relative;
+    width: var(--card-w);
+    height: var(--card-h);
+    font-family: 'Quicksand', 'Dosis', -apple-system, 'Segoe UI', sans-serif;
+    --lineup-color: #7280D5;
+    --card-base: #1F2131;
+    --big2-color: #3C415B;
+    --hp-bg-color: #0D1115;
+    --hp-fill-color: #7280D5;
+    --hp-trail-color: #62687b;
+    --hp-text-color: #A3ABDE;
+    --armor-color: #A3ABDE;
+    --score-color: #B0BFFF;
+    --economy-icon-color: #5E6EA3;
+    --round-kills-bg: #C6CDF5;
+    --round-kills-ink: #1D2139;
+    --asset-tint: none;
+    --asset-filter: brightness(0) saturate(100%) invert(84%) sepia(15%) saturate(620%) hue-rotate(198deg) brightness(102%) contrast(96%);
+    --kit-filter: brightness(0) saturate(100%) invert(47%) sepia(33%) saturate(1108%) hue-rotate(197deg) brightness(91%) contrast(92%);
+    --dead-saturation: .38;
+  }
+
+  /* 卡片内部视觉层负责裁剪，卡片本体保持可显示外溢的扣血飘字。 */
+  .card-visual {
+    position: absolute;
+    inset: 0;
+    width: var(--card-w);
+    height: var(--card-h);
+    clip-path: inset(-2px -2px -2px -2px round 16px);
+    transition: clip-path 500ms cubic-bezier(.2, 0, 0, 1);
+  }
+
+  /* 死亡态只收缩到人物照片边缘：左卡到照片右侧，右卡到照片左侧。 */
+  .card.dead .card-visual,
+  .card.dead-dissolving .card-visual,
+  .card.dead-dissolved .card-visual {
+    width: var(--card-w);
+    /* 保留人物照片右侧的回合击杀标识可见区域。 */
+    clip-path: inset(0 calc(100% - var(--dead-base-width, 205px)) 0 0 round 14px);
+  }
+  .card.right-side.dead .card-visual,
+  .card.right-side.dead-dissolving .card-visual,
+  .card.right-side.dead-dissolved .card-visual {
+    width: var(--card-w);
+    /* 右侧卡片镜像保留人物照片左侧的标识区域。 */
+    clip-path: inset(0 0 0 calc(100% - var(--dead-base-width, 205px)) round 14px);
+  }
+  /* 死亡态的去饱和只作用于卡片内容，不作用于消散画布；这样消散粒子保留人物原本颜色。 */
+  .card.dead .base,
+  .card.dead-dissolving .base,
+  .card.dead-dissolved .base,
+  .card.dead .name,
+  .card.dead-dissolving .name,
+  .card.dead-dissolved .name,
+  .card.dead .score-row,
+  .card.dead-dissolving .score-row,
+  .card.dead-dissolved .score-row,
+  .card.dead .money-row,
+  .card.dead-dissolving .money-row,
+  .card.dead-dissolved .money-row,
+  .card.dead .defuser,
+  .card.dead-dissolving .defuser,
+  .card.dead-dissolved .defuser {
+    filter: saturate(var(--dead-saturation)) brightness(.9);
+  }
+  .card.dead-dissolving .character-dissolve { filter: none; }
+  .card.dead-dissolving .base,
+  .card.dead-dissolved .base { width: var(--dead-base-width, 205px); }
+  .card.dead-dissolving .big2,
+  .card.dead-dissolving .hp-bars,
+  .card.dead-dissolving .hp-group,
+  .card.dead-dissolving .grenades,
+  .card.dead-dissolving .weapon,
+  .card.dead-dissolving .defuser,
+  .card.dead-dissolving .damage-float { pointer-events: none; transition: opacity 300ms cubic-bezier(.2, 0, 0, 1); }
+  .card.dead-dissolving .big2,
+  .card.dead-dissolved .big2 { opacity: 0; transition: opacity 520ms cubic-bezier(.2, 0, 0, 1); }
+  .card.dead-dissolving .hp-bars,
+  .card.dead-dissolved .hp-bars { opacity: 0; transition: opacity 520ms cubic-bezier(.2, 0, 0, 1); }
+  .card.dead .base { width: var(--dead-base-width, 205px); border-radius: 14px; }
+  .card.right-side.dead-dissolving .base,
+  .card.right-side.dead-dissolved .base,
+  .card.right-side.dead .base { left: auto; right: 0; }
+  .card.dead .big2,
+  .card.dead .hp-bars,
+  .card.dead .hp-group,
+  .card.dead .grenades,
+  .card.dead .weapon,
+  .card.dead .defuser { opacity: 0; pointer-events: none; }
+  /* 颜色先褪成灰色，消散画布擦除彩色快照后仍保留灰色人物。 */
+  .card.dead-dissolving .character,
+  .card.dead-dissolved .character {
+    opacity: 1;
+    filter: grayscale(1) saturate(0) brightness(.74) contrast(.96);
+  }
+  .card.dead-dissolving .character-dissolve { opacity: 1; }
+  .card.dead-dissolved .character-dissolve { opacity: 0; }
+  .card.dead-dissolved .character-clip { opacity: 1; transform: none; }
+  .card.dead-dissolved .character-dissolve { filter: none; }
+  .card.dead .name,
+  .card.dead-dissolving .name,
+  .card.dead-dissolved .name {
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    white-space: nowrap;
+    color: color-mix(in srgb, #fff 72%, var(--lineup-color));
+  }
+  /* 右侧卡片收缩时保持名称宽度与右边缘不变，避免 max-width 随卡片变窄导致文字向右跳动。 */
+  .card.right-side.dead-dissolving .name,
+  .card.right-side.dead .name,
+  .card.right-side.dead-dissolved .name {
+    width: 201px;
+    max-width: 201px;
+    right: 15px;
+    left: auto;
+    text-overflow: ellipsis;
+  }
+  /* 右侧死亡态收缩时，信息层保持原来的屏幕坐标，避免宽度动画触发重排抖动。 */
+  .card.right-side.dead-dissolving .name,
+  .card.right-side.dead-dissolving .score-row,
+  .card.right-side.dead-dissolving .money-row,
+  .card.right-side.dead-dissolving .character,
+  .card.right-side.dead-dissolving .character-clip,
+  .card.right-side.dead-dissolved .name,
+  .card.right-side.dead-dissolved .score-row,
+  .card.right-side.dead-dissolved .money-row,
+  .card.right-side.dead-dissolved .character,
+  .card.right-side.dead-dissolved .character-clip {
+    transition: none !important;
+    animation: none !important;
+    will-change: auto;
+  }
+  .card.dead .base,
+  .card.dead-dissolving .base,
+  .card.dead-dissolved .base { background: color-mix(in srgb, var(--lineup-color) 14%, var(--card-base)); }
+  .card[data-lineup="t"].dead .base,
+  .card[data-lineup="t"].dead-dissolving .base,
+  .card[data-lineup="t"].dead-dissolved .base { background: #3A2025; }
+  .card.right-side.dead,
+  .card.right-side.dead-dissolving { left: auto; right: 0; }
+
+  /* 选中态：边框与阵容颜色一致，并保留尺寸不变 */
+  /* Match the dead plate's single rounded crop so the photo cannot leave a
+     visible inset at the shortened edge. */
+  .card.dead .character-clip,
+  .card.dead-dissolving .character-clip,
+  .card.dead-dissolved .character-clip {
+    border-radius: 14px;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 3px solid transparent;
+    border-radius: 16px;
+    pointer-events: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .card.selected::after {
+    border-color: #f8f9ff;
+    box-shadow: none;
+  }
+
+  /* 死亡态按 10cardMD3 规则隐藏选中边框与微光。 */
+  .card.dead::after,
+  .card.dead-dissolving::after,
+  .card.dead-dissolved::after {
+    opacity: 0;
+    box-shadow: none;
+  }
+
+  /* 可按阵容覆写颜色，例如 data-lineup="t" */
+  .card[data-lineup="t"] {
+    --lineup-color: #E36C81;
+    --card-base: #351213;
+    --big2-color: #5A2A36;
+    --hp-bg-color: #1F0D14;
+    --hp-fill-color: #E36C81;
+    --hp-trail-color: #F0A0B0;
+    --hp-text-color: #F0A0B0;
+    --armor-color: #F0A0B0;
+    --round-kills-bg: #F5C6CF;
+    --round-kills-ink: #351213;
+    /* 将外部 SVG 统一染成 T 方的浅粉色系，同时保留原始透明轮廓。 */
+    /* T 方资产沿用 CT 基准，只改变色相；不改明度、饱和度和经济数字。 */
+    --asset-tint: hue-rotate(116deg);
+    --asset-filter: brightness(0) saturate(100%) invert(83%) sepia(16%) saturate(720%) hue-rotate(304deg) brightness(105%) contrast(96%);
+    --kit-filter: brightness(0) saturate(100%) invert(47%) sepia(47%) saturate(1600%) hue-rotate(306deg) brightness(95%) contrast(90%);
+  }
+  .card[data-lineup="ct"] { --lineup-color: #7280D5; }
+  .card[data-lineup="t"] .grenades,
+  .card[data-lineup="t"] .weapon,
+  .card[data-lineup="t"] .defuser,
+  .card[data-lineup="t"] .score-icon-kill,
+  .card[data-lineup="t"] .score-icon-death,
+  .card[data-lineup="t"] .score-num-kill,
+  .card[data-lineup="t"] .score-num-death,
+  .card[data-lineup="t"] .dollar { filter: var(--asset-tint); }
+  .card[data-lineup="t"] .grenades,
+  .card[data-lineup="t"] .weapon,
+  .card[data-lineup="t"] .defuser,
+  .card[data-lineup="t"] .grenades img { filter: var(--asset-filter); }
+  .card[data-lineup="t"] .defuser { filter: var(--kit-filter); }
+  .card.has-team-theme .weapon,
+  .card.has-team-theme .grenades img,
+  .card.has-team-theme .score-icon-kill,
+  .card.has-team-theme .score-icon-death { filter: var(--asset-filter) !important; }
+  .card.has-team-theme .defuser { filter: var(--kit-filter) !important; }
+  .card.right-side .name { left: auto; right: 15px; text-align: right; }
+  /* 始终把右侧卡片底板锚定在右边缘；复活时宽度只向左恢复。 */
+  .card.right-side .base { left: auto; right: 0; }
+  .card.right-side .score-icon-kill { left: auto; right: 53px; }
+  .card.right-side .score-num-kill { left: auto; right: 9px; text-align: left; }
+  .card.right-side .score-icon-death { left: auto; right: 104px; }
+  .card.right-side .score-num-death { left: auto; right: 59px; text-align: left; }
+  .card.right-side .money { left: auto; right: 12px; text-align: left; }
+  .card.right-side .dollar { left: auto; right: 78px; }
+  .card.right-side .grenades { left: auto; right: 240px; justify-content: flex-start; }
+  .card.right-side .weapon { left: auto; right: 240px; }
+  .card.right-side .defuser { left: auto; right: 209px; }
+  .card.right-side .big2 { left: auto; right: 0; }
+  .card.right-side .big2 span { left: auto; right: 201px; }
+  .card.right-side .hp-bars { left: auto; right: 0; }
+  .card.right-side .hp-group { left: auto; right: 0; }
+  .card.right-side .character-clip { left: auto; right: 0; }
+  .card.right-side .hp-fill,
+  .card.right-side .hp-damage { left: auto; right: 0; }
+  .card.right-side .damage-float { left: auto; right: calc(100% + 10px); }
+  .card.right-side .damage-float.is-entering { animation-name: damage-float-in-right; }
+  .card.right-side .damage-float.is-exiting { animation-name: damage-float-out-right; }
+  .card.right-side .hp-num { left: auto; right: 249px; text-align: left; }
+  .card.right-side .armor { left: auto; right: 234px; }
+  .card.right-side .hp-group[data-digits="2"] .armor { left: auto; right: 250px; }
+  .card.right-side .hp-group[data-digits="1"] .armor { left: auto; right: 268px; }
+  .card.right-side .character { left: auto; right: 102px; transform: none; }
+  .card.right-side { --right-content-shift: 9px; }
+
+  .score-row {
+    position: absolute;
+    left: 9px; top: 35px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    z-index: 8;
+  }
+  .score-pair { display: flex; align-items: center; height: 25px; }
+  .score-pair + .score-pair { margin-left: -4px; }
+  .score-pair-kill .score-num-kill { margin-left: -6px; }
+  .score-pair-death .score-num-death { margin-left: -5px; }
+  .card .score-row .score-icon-kill,
+  .card .score-row .score-num-kill,
+  .card .score-row .score-icon-death,
+  .card .score-row .score-num-death { position: static; left: auto; right: auto; flex: 0 0 auto; }
+  .card .score-row .score-num-kill,
+  .card .score-row .score-num-death { text-align: center; }
+  .card.right-side .score-row { left: auto; right: calc(15px - var(--right-content-shift)); }
+  .card.right-side .score-row .score-num-kill,
+  .card.right-side .score-row .score-num-death { text-align: center; }
+
+  .money-row {
+    position: absolute;
+    left: 12px; top: 61px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    z-index: 8;
+  }
+  .card .money-row .dollar,
+  .card .money-row .money { position: static; left: auto; right: auto; flex: 0 0 auto; }
+  .money-row .money { text-align: center; }
+  .card.right-side .money-row { left: auto; right: calc(15px - var(--right-content-shift)); }
+  .card.right-side .money-row .money { text-align: center; }
+  .round-kills {
+    position: absolute;
+    /* 左侧卡片：标识贴在人物照片右边。 */
+    left: 210px;
+    top: 39px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--round-kills-bg);
+    color: var(--round-kills-ink);
+    font: 700 13px/1 'Quicksand', sans-serif;
+    z-index: 60;
+    opacity: 0;
+    transform: scale(.82);
+    pointer-events: none;
+    transition: opacity 200ms cubic-bezier(.2, 0, 0, 1),
+                background 300ms cubic-bezier(.2, 0, 0, 1),
+                color 300ms cubic-bezier(.2, 0, 0, 1);
+  }
+  .round-kills.is-visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .round-kills.bounce { animation: round-kills-bounce 350ms cubic-bezier(.05, .7, .1, 1); }
+  @keyframes round-kills-bounce {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.3); }
+    60% { transform: scale(.9); }
+    100% { transform: scale(1); }
+  }
+  .card.right-side .round-kills {
+    left: auto;
+    /* 右侧卡片：镜像贴在人物照片左边。 */
+    right: 210px;
+  }
+  .card.dead .round-kills,
+  .card.dead-dissolving .round-kills,
+  .card.dead-dissolved .round-kills {
+    background: color-mix(in srgb, var(--round-kills-ink) 78%, var(--card-base));
+    color: #fff;
+  }
+  .damage-controls { display: flex; gap: 4px; }
+  .damage-controls button { flex: 1; min-height: 32px; border: 0; border-radius: 10px; color: #dfe2f4; background: #25293a; font: 700 12px 'Quicksand', sans-serif; cursor: pointer; }
+  .damage-controls button:hover { background: #34394d; }
+
+  .effect-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .effect-controls button {
+    min-height: 32px;
+    border: 1px solid #565d75;
+    border-radius: 10px;
+    color: #dfe2f4;
+    background: #25293a;
+    font: 700 11px 'Quicksand', sans-serif;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .effect-controls button:hover { background: #34394d; }
+  .effect-controls button[aria-pressed="true"] {
+    border-color: #d9def8;
+    color: #f6f7ff;
+    background: #41465b;
+  }
+
+  /* 1. 底板 */
+  .base {
+    position: absolute;
+    left: 0; top: 0;
+    width: 330px; height: 95px;
+    background: var(--card-base);
+    opacity: 0.9;
+    border-radius: 14px;
+    transition: width 500ms cubic-bezier(.2, 0, 0, 1), background 500ms cubic-bezier(.2, 0, 0, 1);
+  }
+
+  /* 2. 背景大号 "2" 水印（被遮罩裁剪到卡片内） */
+  .big2 {
+    position: absolute;
+    left: 0; top: 0;
+    width: 330px; height: 95px;
+    overflow: hidden;
+    opacity: 0.81;
+    transition: opacity 520ms cubic-bezier(.2, 0, 0, 1);
+  }
+  .big2 span {
+    position: absolute;
+    left: 201px; top: -10px;
+    width: 57px; height: 122px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 114px;
+    line-height: 142.5px;
+    text-align: center;
+    color: var(--big2-color);
+  }
+
+  /* 3. 血条底 */
+  .hp-bg {
+    position: absolute;
+    left: 0; top: 0;
+    width: 330px; height: 30px;
+    background: var(--hp-bg-color);
+    border-radius: 14px 14px 0 0;
+  }
+
+  /* 4. 血条（满血） */
+  .hp-fill {
+    position: absolute;
+    left: 0; top: 0;
+    width: 330px; height: 30px;
+    background: var(--hp-fill-color);
+    border-radius: 14px 0 0 0;
+    transition: width 300ms cubic-bezier(.2, 0, 0, 1);
+  }
+
+  .hp-bars {
+    position: absolute;
+    left: 0; top: 0;
+    width: 330px; height: 30px;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .hp-damage {
+    position: absolute;
+    left: 0; top: 0;
+    width: 330px; height: 30px;
+    background: var(--hp-trail-color);
+    opacity: .55;
+    border-radius: 14px 0 0 0;
+    transition: width 300ms cubic-bezier(.2, 0, 0, 1);
+  }
+  .card.right-side .hp-fill,
+  .card.right-side .hp-damage { border-radius: 0 14px 0 0; }
+
+  .damage-callout {
+    position: absolute;
+    left: 267px; top: 34px;
+    min-width: 51px; height: 20px;
+    padding: 2px 6px;
+    border: 1px solid #565d75;
+    border-radius: 10px;
+    color: #e4e6f2;
+    background: #292d3d;
+    font: 700 12px/14px 'Dosis', sans-serif;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity 160ms ease, transform 160ms ease;
+    pointer-events: none;
+  }
+
+  .damage-callout.visible { opacity: 1; transform: translateY(0); }
+
+  .damage-float {
+    position: absolute;
+    left: calc(100% + 10px); top: 31px;
+    color: #f1f0f7;
+    font: 700 32px/34px 'Dosis', sans-serif;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-8px) scale(.92);
+    pointer-events: none;
+  }
+
+  .damage-float.is-entering { animation: damage-float-in 140ms cubic-bezier(0, 0, 0, 1) forwards; }
+  .damage-float.is-holding { opacity: .9; transform: translateX(0) scale(1); }
+  .damage-float.is-exiting { animation: damage-float-out 320ms cubic-bezier(.3, 0, 1, 1) forwards; }
+
+  @keyframes damage-float-in {
+    from { opacity: 0; transform: translateX(-8px) scale(.92); }
+    to { opacity: .9; transform: translateX(0) scale(1); }
+  }
+  @keyframes damage-float-out {
+    from { opacity: .9; transform: translateX(0) scale(1); }
+    to { opacity: 0; transform: translateX(34px) scale(.96); }
+  }
+  @keyframes damage-float-in-right {
+    from { opacity: 0; transform: translateX(8px) scale(.92); }
+    to { opacity: .9; transform: translateX(0) scale(1); }
+  }
+  @keyframes damage-float-out-right {
+    from { opacity: .9; transform: translateX(0) scale(1); }
+    to { opacity: 0; transform: translateX(-34px) scale(.96); }
+  }
+
+  /* 5. 血条区文字与护甲图标（遮罩裁剪到顶部 30px） */
+  .hp-group {
+    position: absolute;
+    left: 0; top: 0;
+    width: 330px; height: 30px;
+    overflow: hidden;
+    border-radius: 14px 14px 0 0;
+  }
+  .hp-num {
+    position: absolute;
+    left: 249px; top: -6px;
+    width: 73px; height: 41px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 50px;
+    text-align: right;
+    color: var(--hp-text-color);
+  }
+  .armor {
+    position: absolute;
+    left: 234px; top: 3px;
+    width: 18px; height: 26px;
+    transition: left 180ms cubic-bezier(.2, 0, 0, 1), right 180ms cubic-bezier(.2, 0, 0, 1);
+  }
+  .armor path { fill: var(--armor-color); }
+  .hp-group[data-digits="2"] .armor { left: 250px; }
+  .hp-group[data-digits="1"] .armor { left: 268px; }
+
+  /* 6. 道具（投掷物） */
+  .grenades {
+    position: absolute;
+    left: 240px; top: 61px;
+    width: 78px; height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .grenades img { width: 18px; height: 18px; object-fit: contain; flex: 0 0 18px; opacity: .74; transition: opacity 180ms cubic-bezier(.2, 0, 0, 1); }
+  .grenades img.is-active { opacity: 1; }
+
+  /* 7. 武器 */
+  .weapon {
+    position: absolute;
+    left: 240px; top: 36px;
+    width: 83px; height: 24px;
+    filter: var(--asset-filter);
+  }
+  .grenades img { filter: var(--asset-filter); }
+  .defuser { filter: var(--kit-filter); opacity: .74; transition: opacity 180ms cubic-bezier(.2, 0, 0, 1); }
+  .defuser.is-active { opacity: 1; }
+
+  /* 8. 人物蒙版 */
+  .character-clip {
+    position: absolute;
+    left: 0; top: 0;
+    width: 330px; height: 95px;
+    overflow: hidden;
+    border-radius: 20px;
+    transition: width 500ms cubic-bezier(.2, 0, 0, 1);
+  }
+  .character-dissolve {
+    position: absolute;
+    inset: 0;
+    width: 330px;
+    height: 95px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+  .character {
+    position: absolute;
+    left: 102px; top: -9px;
+    width: 103px; height: 146px;
+    object-fit: cover;
+    object-position: center top;
+    transition: left 260ms cubic-bezier(.2, 0, 0, 1), right 260ms cubic-bezier(.2, 0, 0, 1);
+  }
+
+  /* 人物效果层：中心跟随人物照片，左右卡片只改变中心锚点，不改变图形朝向 */
+  .character-clip {
+    --photo-center: 153.5px;
+    --effect-width: 136px;
+    --effect-shift-x: 16px;
+    --effect-shift-y: 24px;
+    /* 特效仍可在人物区域内自由定位，但必须被卡片边界裁切，避免烟雾/火焰溢出卡片。 */
+    overflow: hidden;
+  }
+  .card.right-side .character-clip { --photo-center: 176.5px; }
+  .flash-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    background-color: transparent;
+    filter: brightness(0) invert(1);
+    mix-blend-mode: normal;
+    background-repeat: no-repeat;
+    background-position: center top;
+    transition: opacity 400ms cubic-bezier(.3, 0, .8, .15);
+    will-change: opacity;
+    clip-path: inset(0 0 42px 0);
+  }
+  .flash-overlay.is-active { opacity: .78 !important; }
+
+  .card__smoke,
+  .card__fire {
+    position: absolute;
+    left: calc(var(--photo-center) - (var(--effect-width) / 2) + var(--effect-shift-x));
+    top: 2px;
+    width: var(--effect-width);
+    pointer-events: none;
+    overflow: visible;
+    z-index: 6;
+    opacity: 0;
+  }
+  .card__smoke {
+    /* 与 10cardMD3 侧卡一致的 CT 中性烟雾基准。 */
+    --smoke-back: rgba(71, 76, 91, .84);
+    --smoke-mid: rgba(139, 147, 164, .88);
+    --smoke-front: rgba(220, 225, 234, .92);
+    top: calc(23px + var(--effect-shift-y));
+    width: 110px;
+    height: 66px;
+    transition: opacity 200ms ease;
+  }
+  .card__smoke-blob {
+    position: absolute;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: transform 220ms cubic-bezier(.2, 0, .8, .15), opacity 160ms linear;
+  }
+  .card__smoke-blob svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .card__smoke-blob--left-back { width: 62px; height: 43px; left: -8px; top: 14px; transform: translateX(-60px) translateY(5px) scale(.78); }
+  .card__smoke-blob--left-front { width: 70px; height: 48px; left: -3px; top: 25px; transform: translateX(-74px) translateY(3px) scale(.82); }
+  .card__smoke-blob--right-back { width: 60px; height: 42px; right: -8px; top: 9px; transform: translateX(64px) translateY(5px) scale(.76); }
+  .card__smoke-blob--right-front { width: 70px; height: 49px; right: -4px; top: 23px; transform: translateX(76px) translateY(2px) scale(.82); }
+  .card.is-smoked .card__smoke { opacity: 1; transition-duration: 300ms; }
+  .card.is-smoked .card__smoke-blob {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+    transition: transform 520ms cubic-bezier(.2, .9, .2, 1), opacity 260ms ease;
+  }
+  .card.is-smoked .card__smoke-blob--right-back { transition-delay: 35ms; }
+  .card.is-smoked .card__smoke-blob--left-front { transition-delay: 70ms; }
+  .card.is-smoked .card__smoke-blob--right-front { transition-delay: 105ms; }
+  .card.is-smoked .card__smoke-blob svg { animation: smoke-cloud-breathe 3.8s ease-in-out infinite; }
+  .card.is-smoked .card__smoke-blob--right-back svg,
+  .card.is-smoked .card__smoke-blob--left-front svg { animation-delay: -1.9s; animation-duration: 4.4s; }
+  @keyframes smoke-cloud-breathe {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-2px) scale(1.025, .98); }
+  }
+
+  /* T 方沿用同一组扁平烟雾轮廓，只把色相转为 10cardMD3 的暖灰粉。 */
+  .card[data-lineup="t"] .card__smoke {
+    --smoke-back: rgba(73, 52, 61, .84);
+    --smoke-mid: rgba(162, 132, 144, .88);
+    --smoke-front: rgba(241, 215, 222, .92);
+  }
+
+  .card__fire {
+    --fire-outer: #d96a4e;
+    --fire-side: #e77f50;
+    --fire-middle: #f2a34d;
+    --fire-core: #ffe2a6;
+    top: calc(31px + var(--effect-shift-y) + 2px);
+    width: 100px;
+    height: 64px;
+    transition: opacity 180ms ease;
+  }
+  .card__fire-blob {
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    display: block;
+    opacity: 0;
+    transform: translateX(-50%) translateY(52px) scale(.78);
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+  }
+  .card__fire-blob svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .card__fire-blob--outer { width: 68px; height: 63px; z-index: 0; }
+  /* 两侧小火苗稍微抬高，只在卡片内部露出一小段。 */
+  .card__fire-blob--side-left { width: 26px; height: 37px; left: 24%; bottom: 6px; z-index: 1; }
+  .card__fire-blob--side-right { width: 23px; height: 34px; left: 76%; bottom: 6px; z-index: 1; }
+  .card__fire-blob--middle { width: 44px; height: 51px; z-index: 2; }
+  .card__fire-blob--core { width: 24px; height: 33px; left: 51%; z-index: 3; }
+  .card.is-burning .card__fire { opacity: 1; }
+  .card.is-burning .card__fire-blob,
+  .card.is-fire-exiting .card__fire-blob {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(.78);
+    transition: transform 520ms cubic-bezier(.2, .9, .2, 1), opacity 220ms ease;
+  }
+  .card.is-burning .card__fire-blob--side-left { transition-delay: 35ms; animation: fire-icon-side-left 1.3s ease-in-out 465ms infinite; }
+  .card.is-burning .card__fire-blob--side-right { transition-delay: 65ms; animation: fire-icon-side-right 1.45s ease-in-out 495ms infinite; }
+  .card.is-burning .card__fire-blob--middle { transition-delay: 90ms; animation: fire-icon-inner 1.4s ease-in-out 520ms infinite; }
+  .card.is-burning .card__fire-blob--core { transition-delay: 125ms; animation: fire-icon-inner 1.15s ease-in-out 555ms infinite reverse; }
+  .card.is-burning .card__fire-blob--outer { animation: fire-icon-main 1.7s ease-in-out 430ms infinite; }
+  .card.is-fire-exiting .card__fire-blob {
+    opacity: 0;
+    transform: translateX(-50%) translateY(14px) scale(.78);
+    transition-duration: 260ms, 260ms;
+    animation-play-state: paused;
+  }
+  /* 入场过渡结束时是 scale(.78)，关键帧也从同一基准开始，避免突然放大。 */
+  @keyframes fire-icon-main { 0%,100% { transform: translateX(-50%) translateY(0) scale(.78) rotate(-1deg); } 50% { transform: translateX(-50%) translateY(-2px) scale(.765,.807) rotate(1deg); } }
+  @keyframes fire-icon-inner { 0%,100% { transform: translateX(-50%) translateY(0) scale(.78); } 50% { transform: translateX(-50%) translateY(-3px) scale(.733,.827); } }
+  @keyframes fire-icon-side-left { 0%,100% { transform: translateX(-50%) translateY(0) scale(.78) rotate(-7deg); } 50% { transform: translateX(-50%) translateY(-3px) scale(.718,.842) rotate(2deg); } }
+  @keyframes fire-icon-side-right { 0%,100% { transform: translateX(-50%) translateY(0) scale(.78) rotate(8deg); } 50% { transform: translateX(-50%) translateY(-3px) scale(.811,.749) rotate(-2deg); } }
+
+  .card.dead .flash-overlay,
+  .card.dead .card__smoke,
+  .card.dead .card__fire,
+  .card.dead-dissolving .flash-overlay,
+  .card.dead-dissolving .card__smoke,
+  .card.dead-dissolving .card__fire { opacity: 0 !important; }
+
+  /* 9. 战绩栏 */
+  .score-icon-kill {
+    position: absolute;
+    left: 9px; top: 35px;
+    width: 22px; height: 22px;
+  }
+  .score-num-kill {
+    position: absolute;
+    left: 25px; top: 34px;
+    width: 38px; height: 25px;
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+    text-align: center;
+    color: var(--score-color);
+  }
+  .score-icon-death {
+    position: absolute;
+    left: 59px; top: 37px;
+    width: 19px; height: 19px;
+  }
+  .score-num-death {
+    position: absolute;
+    left: 73px; top: 34px;
+    width: 38px; height: 25px;
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 25px;
+    text-align: center;
+    color: var(--score-color);
+  }
+
+  /* 10. 昵称 */
+  .name {
+    position: absolute;
+    left: 15px; top: 1px;
+    width: 201px; height: 29px;
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 30px;
+    text-align: left;
+    color: #FFFFFF;
+  }
+
+  /* 11. 金钱数字 */
+  .money {
+    position: absolute;
+    left: 25px; top: 61px;
+    width: 66px; height: 30px;
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 30px;
+    text-align: left;
+    color: #65D993;
+  }
+
+  /* 12. 金钱符号 $ */
+  .dollar {
+    position: absolute;
+    left: 12px; top: 61px;
+    width: 13px; height: 30px;
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 30px;
+    text-align: left;
+    color: var(--economy-icon-color);
+  }
+
+  /* 13. 拆弹钳 */
+  .defuser {
+    position: absolute;
+    left: 209px; top: 62px;
+    width: 26px; height: 24px;
+  }
+
+  .hint {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #5c6579;
+    text-align: center;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+</style>
+<link rel="stylesheet" href="group19.css">
+</head>
+<body>
+  <div class="title">Mew <b>HUD</b> · Figma <b>Group 19</b> · 279 × 91</div>
+
+  <div class="workspace">
+    <div class="controls" aria-label="HUD 预览控制">
+      <div><span class="control-label">阵容颜色</span><div class="segmented" role="group" aria-label="选择阵容"><button type="button" data-lineup-button="ct" aria-pressed="true">CT</button><button type="button" data-lineup-button="t" aria-pressed="false">T</button></div></div>
+      <div class="toggle-row"><span class="control-label">选中态</span><button class="toggle" type="button" aria-label="切换选中态" aria-pressed="true"></button></div>
+      <label><span class="control-label">微光强度</span><input class="glow-range" type="range" min="0" max="80" value="48"></label>
+      <button class="death-toggle" type="button" aria-pressed="false">死亡态</button>
+      <button class="side-toggle" type="button" aria-pressed="false">右侧样式</button>
+      <div>
+        <span class="control-label">人物效果</span>
+        <div class="effect-controls" role="group" aria-label="人物效果测试">
+          <button class="flash-toggle" type="button" aria-pressed="false">闪白</button>
+          <button class="smoke-toggle" type="button" aria-pressed="false">烟雾</button>
+          <button class="fire-toggle" type="button" aria-pressed="false">火焰</button>
+        </div>
+      </div>
+    </div>
+      <label><span class="control-label">血量 <output class="hp-value">100</output></span><input class="hp-range" type="range" min="0" max="100" value="100"></label>
+      <div><span class="control-label">快捷状态</span><div class="segmented" role="group" aria-label="选择血量"><button type="button" data-hp="100">满血</button><button type="button" data-hp="35">受伤</button></div></div>
+    <div class="damage-controls" aria-label="Damage test"><button type="button" data-damage="10">-10</button><button type="button" data-damage="25">-25</button><button type="button" data-damage="50">-50</button></div>
+    <div><span class="control-label">回合击杀</span><div class="segmented" role="group" aria-label="选择回合击杀"><button type="button" data-round-kills="0">0</button><button type="button" data-round-kills="1">1</button><button type="button" data-round-kills="2" aria-pressed="true">2</button></div></div>
+    <div class="scaler">
+      <div class="card selected" data-lineup="ct" data-health-level="full">
+      <div class="damage-float" aria-hidden="true">-0</div>
+      <div class="card-visual">
+      <div class="base"></div>
+
+      <div class="big2"><span>2</span></div>
+
+      <div class="hp-bars">
+        <div class="hp-bg"></div>
+        <div class="hp-damage"></div>
+        <div class="hp-fill"></div>
+      </div>
+
+      <div class="hp-group" data-digits="3">
+        <span class="hp-num">100</span>
+        <svg class="armor" viewBox="0 0 18 26" role="img" aria-label="护甲" width="18" height="26"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.81425 21.6596C4.61542 22.4188 5.71817 23.1213 6.75228 23.6367C7.26336 23.8914 7.73208 24.0877 8.10763 24.2167C8.44452 24.3324 8.62193 24.364 8.66736 24.3724C8.67312 24.3735 8.67679 24.3741 8.67838 24.3745C8.6927 24.373 8.739 24.3678 8.82331 24.3488C8.9357 24.3233 9.08309 24.2809 9.26381 24.2174C9.62575 24.0901 10.0714 23.8956 10.5589 23.6413C11.5413 23.1291 12.6001 22.4239 13.413 21.6572C14.9376 20.2183 15.9129 18.4205 15.9129 16.844V7.73035C15.5796 7.69987 15.187 7.6665 14.7434 7.63314C13.2132 7.51794 11.0812 7.40282 8.67686 7.40282C6.15898 7.40282 4.02693 7.51809 2.52754 7.63299C2.11517 7.66455 1.75094 7.69611 1.44 7.72522V16.8078C1.44 18.512 2.36091 20.2839 3.81425 21.6596ZM0 6.4271C0 6.4271 3.55529 5.95837 8.67686 5.95837C13.5737 5.95837 17.3529 6.4271 17.3529 6.4271V16.844C17.3529 18.9678 16.0839 21.1199 14.3994 22.7097C12.5375 24.4654 9.69869 25.8195 8.67686 25.8195C7.76434 25.8195 4.69889 24.4848 2.82542 22.7097C1.17495 21.1474 0 19.0199 0 16.8078V6.4271Z"/></svg>
+      </div>
+
+      <div class="grenades" aria-label="道具">
+      </div>
+      <img class="weapon" src="images/icon-weapon.svg" alt="武器" width="83" height="24">
+
+      <div class="character-clip">
+        <img class="character" src="images/img-character.png" crossorigin="anonymous" alt="人物" width="103" height="146">
+        <canvas class="character-dissolve" aria-hidden="true"></canvas>
+        <div class="flash-overlay" aria-hidden="true"></div>
+        <div class="card__smoke" aria-hidden="true">
+          <div class="card__smoke-blob card__smoke-blob--left-back"><svg viewBox="0 0 78 50"><path fill="var(--smoke-back)" d="M8 41C2 37 1 30 5 25c3-5 8-7 14-6 2-8 9-13 17-12 7 0 13 5 15 11 7-3 15-1 20 4 5 6 3 15-3 19-6 5-55 5-60 0Z"/></svg></div>
+          <div class="card__smoke-blob card__smoke-blob--left-front"><svg viewBox="0 0 88 55"><path fill="var(--smoke-front)" d="M9 45C2 41 1 33 6 27c4-5 10-7 17-5 2-9 10-15 19-14 8 1 14 6 16 13 8-4 17-1 22 5 5 7 3 16-4 20-7 5-60 5-67-1Z"/></svg></div>
+          <div class="card__smoke-blob card__smoke-blob--right-back"><svg viewBox="0 0 76 49"><path fill="var(--smoke-mid)" d="M8 39C2 35 1 28 5 23c3-5 9-6 15-5 2-7 9-12 16-11 7 0 12 5 14 11 7-3 14-1 19 4 4 6 2 14-4 18-6 4-51 4-57-1Z"/></svg></div>
+          <div class="card__smoke-blob card__smoke-blob--right-front"><svg viewBox="0 0 88 56"><path fill="var(--smoke-mid)" d="M8 45C1 41 1 33 6 27c4-5 10-7 17-5 2-9 10-15 19-14 8 1 14 6 16 13 8-4 17-1 22 5 5 7 3 16-4 20-7 5-61 5-68-1Z"/></svg></div>
+        </div>
+        <div class="card__fire" aria-hidden="true">
+          <svg class="card__fire-blob card__fire-blob--outer" viewBox="0 0 100 90"><path fill="var(--fire-outer)" d="M50 89C29 89 15 77 16 59c1-13 10-20 18-30C41 20 43 10 42 3c15 8 23 20 21 35 7-5 13-13 15-21 10 14 13 29 9 43-5 18-18 29-37 29Z"/></svg>
+          <svg class="card__fire-blob card__fire-blob--side-left" viewBox="0 0 100 90"><path fill="var(--fire-side)" d="M50 89C29 89 15 77 16 59c1-13 10-20 18-30C41 20 43 10 42 3c15 8 23 20 21 35 7-5 13-13 15-21 10 14 13 29 9 43-5 18-18 29-37 29Z"/></svg>
+          <svg class="card__fire-blob card__fire-blob--side-right" viewBox="0 0 100 90"><path fill="var(--fire-side)" d="M50 89C29 89 15 77 16 59c1-13 10-20 18-30C41 20 43 10 42 3c15 8 23 20 21 35 7-5 13-13 15-21 10 14 13 29 9 43-5 18-18 29-37 29Z"/></svg>
+          <svg class="card__fire-blob card__fire-blob--middle" viewBox="0 0 80 82"><path fill="var(--fire-middle)" d="M40 81C24 81 14 71 15 57c1-10 8-16 14-24 5-7 7-15 6-21 12 7 18 16 16 28 6-4 10-10 12-17 8 11 10 23 7 34-4 15-14 24-30 24Z"/></svg>
+          <svg class="card__fire-blob card__fire-blob--core" viewBox="0 0 50 64"><path fill="var(--fire-core)" d="M25 63C15 63 8 57 9 48c1-7 5-11 9-16 4-5 5-11 4-15 8 4 11 11 10 19 4-3 7-7 8-11 5 8 6 15 4 23-3 9-9 15-19 15Z"/></svg>
+        </div>
+      </div>
+
+      <div class="score-row">
+        <div class="score-pair score-pair-kill"><img class="score-icon-kill" src="images/icon-kill.svg" alt="击杀" width="22" height="22"><span class="score-num-kill">99</span></div>
+        <div class="score-pair score-pair-death"><img class="score-icon-death" src="images/icon-death.svg" alt="死亡" width="19" height="19"><span class="score-num-death">99</span></div>
+      </div>
+
+      <div class="name">EVE</div>
+
+      <div class="money-row"><div class="dollar">$</div><div class="money">16000</div></div>
+      <img class="defuser" src="images/icon-defuser.svg" alt="拆弹钳" width="26" height="24">
+      </div>
+      <div class="round-kills is-visible" aria-label="回合击杀">2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">
+    Group 19 · 普通数字 / 被击败玩家头像 · 左右独立布局与动态圆角。<br>
+    字体 Quicksand / Dosis 已保存到本地 <code>fonts/</code> 目录。<br>
+    矢量图标与人物图已保存到 <code>images/</code> 目录。
+  </div>
+
+  <script>
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      document.documentElement.classList.add('embed-mode');
+      const embeddedCard = document.querySelector('.card');
+      if (embeddedCard) embeddedCard.classList.remove('selected');
+    }
+    const card = document.querySelector('.card');
+    const buttons = document.querySelectorAll('[data-lineup-button]');
+    const toggle = document.querySelector('.toggle');
+    const range = document.querySelector('.glow-range');
+    const deathToggle = document.querySelector('.death-toggle');
+    const sideToggle = document.querySelector('.side-toggle');
+    const hpRange = document.querySelector('.hp-range');
+    const hpValue = document.querySelector('.hp-value');
+    const hpNum = document.querySelector('.hp-num');
+    const hpGroup = document.querySelector('.hp-group');
+    const armorIcon = document.querySelector('.armor');
+    const hpFill = document.querySelector('.hp-fill');
+    const hpDamage = document.querySelector('.hp-damage');
+    const big2Number = document.querySelector('.big2 span');
+    const playerName = document.querySelector('.name');
+    const scoreKill = document.querySelector('.score-num-kill');
+    const scoreDeath = document.querySelector('.score-num-death');
+    const moneyRow = document.querySelector('.money-row');
+    const moneyText = document.querySelector('.money');
+    const defuserImage = document.querySelector('.defuser');
+    const grenadesImage = document.querySelector('.grenades');
+    const weaponImage = document.querySelector('.weapon');
+    const hpButtons = document.querySelectorAll('[data-hp]');
+    const damageButtons = document.querySelectorAll('[data-damage]');
+    const roundKillButtons = document.querySelectorAll('[data-round-kills]');
+    const roundKills = document.querySelector('.round-kills');
+    const damageFloat = document.querySelector('.damage-float');
+    const characterImage = document.querySelector('.character');
+    const dissolveCanvas = document.querySelector('.character-dissolve');
+    const flashToggle = document.querySelector('.flash-toggle');
+    const smokeToggle = document.querySelector('.smoke-toggle');
+    const fireToggle = document.querySelector('.fire-toggle');
+    let currentHp = 100;
+    let damageTimer;
+    let damageHoldTimer;
+    let damageExitTimer;
+    let accumulatedDamage = 0;
+    let dissolveFrame = 0;
+    let dissolveToken = 0;
+    let dissolveClearTimer;
+    let flashTimer;
+    let fireExitTimer;
+    let grenadeRenderKey = '';
+    let armorIconState = '';
+    const DAMAGE_HOLD_MS = 1500;
+    const assetDissolves = [];
+
+    // A vertical side-card receives the resolved MD3/HCT palette from its
+    // parent shell.  Keep the mapping local to the card so embedded cards do
+    // not leak theme variables into the surrounding HUD document.
+    const themeProperties = [
+      '--lineup-color', '--card-base', '--big2-color', '--hp-bg-color',
+      '--hp-fill-color', '--hp-trail-color', '--hp-text-color', '--armor-color',
+      '--score-color', '--economy-icon-color', '--round-kills-bg',
+      '--round-kills-ink', '--asset-filter', '--kit-filter', '--asset-tint',
+      '--smoke-back', '--smoke-mid', '--smoke-front'
+    ];
+    function applyPlayerTheme(theme) {
+      const style = card?.style;
+      if (!style) return;
+      const smoke = card.querySelector('.card__smoke');
+      if (!theme || typeof theme !== 'object') {
+        card.classList.remove('has-team-theme');
+        themeProperties.forEach((property) => style.removeProperty(property));
+        ['--smoke-back', '--smoke-mid', '--smoke-front'].forEach((property) => smoke?.style.removeProperty(property));
+        return;
+      }
+      card.classList.add('has-team-theme');
+      const smokeValues = {
+        '--smoke-back': `color-mix(in srgb, ${theme.dark || '#30333f'} 78%, transparent)`,
+        '--smoke-mid': `color-mix(in srgb, ${theme.soft || '#8b91a3'} 78%, transparent)`,
+        '--smoke-front': `color-mix(in srgb, ${theme.bright || '#e5e8f2'} 82%, transparent)`
+      };
+      Object.entries(smokeValues).forEach(([property, value]) => smoke?.style.setProperty(property, value));
+      const values = {
+        '--lineup-color': theme.primary,
+        '--card-base': theme.dark,
+        '--big2-color': theme.shadow || theme.dark,
+        '--hp-bg-color': theme.bg || theme.dark,
+        '--hp-fill-color': theme.primary,
+        '--hp-trail-color': theme.trail || theme.soft,
+        '--hp-text-color': theme.bright || theme.soft,
+        '--armor-color': theme.bright || theme.soft,
+        '--score-color': theme.bright || theme.onSoft || theme.soft,
+        '--economy-icon-color': theme.outline || theme.soft,
+        '--round-kills-bg': theme.bright || theme.soft,
+        '--round-kills-ink': theme.onSoft || theme.dark,
+        '--asset-filter': theme.assetFilter || theme.iconFilter || 'none',
+        '--kit-filter': theme.assetFilter || theme.iconFilter || 'none',
+        // T-side weapon/score/dollar selectors intentionally use the tint
+        // variable at higher specificity; keep it in sync with the palette.
+        '--asset-tint': theme.assetFilter || theme.iconFilter || 'none',
+        '--smoke-back': smokeValues['--smoke-back'],
+        '--smoke-mid': smokeValues['--smoke-mid'],
+        '--smoke-front': smokeValues['--smoke-front']
+      };
+      themeProperties.forEach((property) => {
+        const value = values[property];
+        if (value) style.setProperty(property, value);
+        else style.removeProperty(property);
+      });
+    }
+
+    function dissolveHash(x, y, salt) {
+      const value = Math.sin((x + salt * 0.37) * 12.9898 + (y + salt * 0.61) * 78.233) * 43758.5453;
+      return value - Math.floor(value);
+    }
+
+    function startAssetDissolve(sourceImage, canvas, seed) {
+      if (!sourceImage.complete || !sourceImage.naturalWidth) return;
+      const width = 279;
+      const height = 91;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const styles = getComputedStyle(sourceImage);
+      const box = {
+        left: parseFloat(styles.left) || 0,
+        top: parseFloat(styles.top) || 0,
+        width: parseFloat(styles.width) || sourceImage.clientWidth,
+        height: parseFloat(styles.height) || sourceImage.clientHeight
+      };
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const ctx = canvas.getContext('2d');
+      const snapshot = document.createElement('canvas');
+      snapshot.width = width * dpr;
+      snapshot.height = height * dpr;
+      const snapshotCtx = snapshot.getContext('2d', { willReadFrequently: true });
+      snapshotCtx.scale(dpr, dpr);
+      snapshotCtx.drawImage(sourceImage, box.left, box.top, box.width, box.height);
+      const pixels = snapshotCtx.getImageData(0, 0, snapshot.width, snapshot.height).data;
+      const grid = 4;
+      const cells = [];
+      const particles = [];
+      for (let y = grid * .5; y < height; y += grid) {
+        for (let x = grid * .5; x < width; x += grid) {
+          const px = Math.min(snapshot.width - 1, Math.max(0, Math.round(x * dpr)));
+          const py = Math.min(snapshot.height - 1, Math.max(0, Math.round(y * dpr)));
+          const index = (py * snapshot.width + px) * 4;
+          if (pixels[index + 3] < 24) continue;
+          const noise = dissolveHash(x, y, seed + 1);
+          const threshold = Math.max(0, Math.min(1, (1 - y / height) * .52 + (x / width) * .28 + noise * .38 - .1));
+          cells.push({ x, y, threshold });
+          const chroma = Math.max(pixels[index], pixels[index + 1], pixels[index + 2]) - Math.min(pixels[index], pixels[index + 1], pixels[index + 2]);
+          if (dissolveHash(x, y, seed + 2) > (chroma > 18 ? .66 : .78)) particles.push({
+            x, y, threshold,
+            r: pixels[index], g: pixels[index + 1], b: pixels[index + 2],
+            radius: 1 + dissolveHash(x, y, seed + 3) * 2,
+            vx: (dissolveHash(x, y, seed + 4) - .5) * 28,
+            vy: 5 + dissolveHash(x, y, seed + 5) * 18
+          });
+        }
+      }
+      const startedAt = performance.now();
+      const duration = 820;
+      const record = { canvas, frame: 0 };
+      assetDissolves.push(record);
+      function render(now) {
+        const linear = Math.min(1, (now - startedAt) / duration);
+        const progress = 1 - Math.pow(1 - linear, 3);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(snapshot, 0, 0);
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.globalCompositeOperation = 'destination-out';
+        for (const cell of cells) {
+          if (progress < cell.threshold) continue;
+          ctx.beginPath();
+          ctx.arc(cell.x, cell.y, grid * .82, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        for (const particle of particles) {
+          const age = (progress - particle.threshold) / .34;
+          if (age <= 0 || age >= 1) continue;
+          const eased = 1 - Math.pow(1 - age, 2);
+          ctx.globalAlpha = Math.pow(1 - age, 1.45);
+          ctx.fillStyle = `rgb(${particle.r}, ${particle.g}, ${particle.b})`;
+          ctx.beginPath();
+          ctx.arc(particle.x + particle.vx * eased, particle.y - particle.vy * eased, particle.radius * (1 - eased * .72), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        if (linear < 1) record.frame = requestAnimationFrame(render);
+        else { ctx.clearRect(0, 0, canvas.width, canvas.height); record.frame = 0; }
+      }
+      record.frame = requestAnimationFrame(render);
+    }
+
+    function clearCharacterDissolve() {
+      cancelAnimationFrame(dissolveFrame);
+      dissolveFrame = 0;
+      dissolveToken += 1;
+      window.clearTimeout(dissolveClearTimer);
+      dissolveClearTimer = null;
+      assetDissolves.forEach((item) => {
+        cancelAnimationFrame(item.frame);
+        const ctx = item.canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, item.canvas.width, item.canvas.height);
+      });
+      assetDissolves.length = 0;
+      const ctx = dissolveCanvas.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, dissolveCanvas.width, dissolveCanvas.height);
+      card.classList.remove('dead-dissolving', 'dead-dissolved', 'dead');
+    }
+
+    function startCharacterDissolve() {
+      if (!characterImage.complete || !characterImage.naturalWidth) {
+        card.classList.add('dead', 'dead-dissolved');
+        return;
+      }
+      clearCharacterDissolve();
+      const token = dissolveToken;
+      const width = 279;
+      const height = 91;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      dissolveCanvas.width = width * dpr;
+      dissolveCanvas.height = height * dpr;
+      const ctx = dissolveCanvas.getContext('2d');
+      const snapshot = document.createElement('canvas');
+      snapshot.width = width * dpr;
+      snapshot.height = height * dpr;
+      const snapshotCtx = snapshot.getContext('2d', { willReadFrequently: true });
+      snapshotCtx.scale(dpr, dpr);
+      const characterStyle = getComputedStyle(characterImage);
+      const imageWidth = parseFloat(characterStyle.width) || characterImage.clientWidth;
+      const imageHeight = parseFloat(characterStyle.height) || characterImage.clientHeight;
+      const imageLeft = characterStyle.left !== 'auto'
+        ? (parseFloat(characterStyle.left) || 0)
+        : (width - (parseFloat(characterStyle.right) || 0) - imageWidth);
+      const imageTop = parseFloat(characterStyle.top) || 0;
+      const sourceWidth = characterImage.naturalWidth || imageWidth;
+      const sourceHeight = characterImage.naturalHeight || imageHeight;
+      const coverScale = Math.max(imageWidth / sourceWidth, imageHeight / sourceHeight);
+      const drawnWidth = sourceWidth * coverScale;
+      const drawnHeight = sourceHeight * coverScale;
+      // Match object-fit: cover / object-position: center top so the dissolve
+      // snapshot uses the same crop as the visible archive photograph.
+      snapshotCtx.drawImage(
+        characterImage,
+        imageLeft + (imageWidth - drawnWidth) / 2,
+        imageTop,
+        drawnWidth,
+        drawnHeight
+      );
+      const pixels = snapshotCtx.getImageData(0, 0, snapshot.width, snapshot.height).data;
+      const grid = 5;
+      const cells = [];
+      const particles = [];
+      for (let y = grid * .5; y < height; y += grid) {
+        for (let x = grid * .5; x < width; x += grid) {
+          const px = Math.min(snapshot.width - 1, Math.max(0, Math.round(x * dpr)));
+          const py = Math.min(snapshot.height - 1, Math.max(0, Math.round(y * dpr)));
+          const index = (py * snapshot.width + px) * 4;
+          if (pixels[index + 3] < 24) continue;
+          const noise = dissolveHash(x, y, 1);
+          const threshold = Math.max(0, Math.min(1, (1 - y / height) * .58 + (x / width) * .24 + noise * .34 - .08));
+          cells.push({ x, y, threshold });
+          const chroma = Math.max(pixels[index], pixels[index + 1], pixels[index + 2]) - Math.min(pixels[index], pixels[index + 1], pixels[index + 2]);
+          if (dissolveHash(x, y, 2) > (chroma > 18 ? .68 : .82)) particles.push({
+            x, y, threshold,
+            r: pixels[index], g: pixels[index + 1], b: pixels[index + 2],
+            radius: 1.5 + dissolveHash(x, y, 3) * 2.5,
+            vx: (dissolveHash(x, y, 4) - .5) * 22,
+            vy: 10 + dissolveHash(x, y, 5) * 24
+          });
+        }
+      }
+      const startedAt = performance.now();
+      const duration = 820;
+      card.classList.add('dead-dissolving');
+      function render(now) {
+        if (token !== dissolveToken) return;
+        const linear = Math.min(1, (now - startedAt) / duration);
+        const progress = 1 - Math.pow(1 - linear, 3);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, dissolveCanvas.width, dissolveCanvas.height);
+        ctx.drawImage(snapshot, 0, 0);
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.globalCompositeOperation = 'destination-out';
+        for (const cell of cells) {
+          if (progress < cell.threshold) continue;
+          ctx.beginPath();
+          ctx.arc(cell.x, cell.y, grid * .82, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        for (const particle of particles) {
+          const age = (progress - particle.threshold) / .34;
+          if (age <= 0 || age >= 1) continue;
+          const eased = 1 - Math.pow(1 - age, 2);
+          ctx.globalAlpha = Math.pow(1 - age, 1.45);
+          ctx.fillStyle = `rgb(${particle.r}, ${particle.g}, ${particle.b})`;
+          ctx.beginPath();
+          ctx.arc(particle.x + particle.vx * eased, particle.y - particle.vy * eased, particle.radius * (1 - eased * .72), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        if (linear < 1) dissolveFrame = requestAnimationFrame(render);
+        else {
+          card.classList.remove('dead-dissolving');
+          card.classList.add('dead', 'dead-dissolved');
+          /* 让最后一批粒子随画布淡出，避免右侧卡片出现“残留一下再被清空”的突兀感。 */
+          dissolveClearTimer = window.setTimeout(() => {
+            const clearCtx = dissolveCanvas.getContext('2d');
+            if (clearCtx) clearCtx.clearRect(0, 0, dissolveCanvas.width, dissolveCanvas.height);
+            dissolveClearTimer = null;
+          }, 200);
+          dissolveFrame = 0;
+        }
+      }
+      dissolveFrame = requestAnimationFrame(render);
+    }
+
+    function beginDamageExit() {
+      window.clearTimeout(damageHoldTimer);
+      damageFloat.classList.remove('is-entering', 'is-holding');
+      void damageFloat.offsetWidth;
+      damageFloat.classList.add('is-exiting');
+      window.clearTimeout(damageExitTimer);
+      damageExitTimer = window.setTimeout(() => {
+        damageFloat.classList.remove('is-exiting');
+        damageFloat.textContent = '-0';
+        accumulatedDamage = 0;
+      }, 320);
+    }
+
+    function showDamage(amount) {
+      const active = damageFloat.classList.contains('is-entering') || damageFloat.classList.contains('is-holding');
+      if (active) {
+        accumulatedDamage += amount;
+        damageFloat.textContent = `-${accumulatedDamage}`;
+        window.clearTimeout(damageHoldTimer);
+        damageHoldTimer = window.setTimeout(beginDamageExit, DAMAGE_HOLD_MS);
+        return;
+      }
+      window.clearTimeout(damageExitTimer);
+      accumulatedDamage = amount;
+      damageFloat.textContent = `-${accumulatedDamage}`;
+      damageFloat.classList.remove('is-exiting', 'is-holding', 'is-entering');
+      void damageFloat.offsetWidth;
+      damageFloat.classList.add('is-entering');
+      window.setTimeout(() => {
+        if (!damageFloat.classList.contains('is-entering')) return;
+        damageFloat.classList.remove('is-entering');
+        damageFloat.classList.add('is-holding');
+        damageHoldTimer = window.setTimeout(beginDamageExit, DAMAGE_HOLD_MS);
+      }, 140);
+    }
+    function updateCharacterFlash(active) {
+      const overlay = document.querySelector('.flash-overlay');
+      if (!overlay) return;
+      const wasActive = overlay.dataset.active === '1';
+      const source = characterImage.currentSrc || characterImage.src;
+      const styles = getComputedStyle(characterImage);
+      overlay.style.inset = 'auto';
+      overlay.style.top = styles.top;
+      overlay.style.width = styles.width;
+      overlay.style.height = styles.height;
+      if (styles.left !== 'auto') {
+        overlay.style.left = styles.left;
+        overlay.style.right = 'auto';
+      } else {
+        overlay.style.left = 'auto';
+        overlay.style.right = styles.right;
+      }
+      overlay.style.backgroundImage = `url("${source.replace(/"/g, '\\"')}")`;
+      overlay.style.backgroundSize = styles.objectFit === 'cover' ? 'cover' : '100% 100%';
+      overlay.style.backgroundPosition = styles.objectPosition || 'center top';
+      overlay.style.transition = active && !wasActive
+        ? 'none'
+        : 'opacity 1200ms cubic-bezier(.2, 0, 0, 1)';
+      overlay.style.setProperty('opacity', active ? '.95' : '0', 'important');
+      overlay.classList.toggle('is-active', active);
+      overlay.dataset.active = active ? '1' : '0';
+    }
+    function setEffectPressed(button, pressed) {
+      if (button) button.setAttribute('aria-pressed', String(pressed));
+    }
+    function clearVisualEffects() {
+      window.clearTimeout(flashTimer);
+      window.clearTimeout(fireExitTimer);
+      updateCharacterFlash(false);
+      card.classList.remove('is-flashed', 'is-smoked', 'is-burning', 'is-fire-exiting');
+      setEffectPressed(flashToggle, false);
+      setEffectPressed(smokeToggle, false);
+      setEffectPressed(fireToggle, false);
+    }
+    buttons.forEach((button) => button.addEventListener('click', () => { card.dataset.lineup = button.dataset.lineupButton; buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button))); }));
+    toggle.addEventListener('click', () => { const selected = card.classList.toggle('selected'); toggle.setAttribute('aria-pressed', String(selected)); });
+    deathToggle.addEventListener('click', () => {
+      const dead = card.classList.contains('dead') || card.classList.contains('dead-dissolving');
+      if (dead) {
+        clearCharacterDissolve();
+        characterImage.style.opacity = '';
+        clearVisualEffects();
+        setHealth(100);
+        hpDamage.style.width = '100%';
+      } else {
+        window.clearTimeout(damageTimer);
+        setHealth(0);
+        hpDamage.style.transition = 'none';
+        hpDamage.style.width = '0%';
+        startCharacterDissolve();
+      }
+      deathToggle.setAttribute('aria-pressed', String(!dead));
+    });
+    sideToggle.addEventListener('click', () => {
+      const rightSide = card.classList.toggle('right-side');
+      sideToggle.setAttribute('aria-pressed', String(rightSide));
+      if (card.classList.contains('is-flashed')) updateCharacterFlash(true);
+    });
+    roundKillButtons.forEach((button) => button.addEventListener('click', () => {
+      const value = Math.max(0, Number(button.dataset.roundKills) || 0);
+      roundKills.textContent = value;
+      roundKills.classList.toggle('is-visible', value > 0);
+      roundKills.classList.remove('bounce');
+      if (value > 0) {
+        void roundKills.offsetWidth;
+        roundKills.classList.add('bounce');
+      }
+      roundKillButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+    range.addEventListener('input', () => document.documentElement.style.setProperty('--selection-glow', `${range.value}%`));
+    function setHealth(value) {
+      const hp = Math.max(0, Math.min(100, Number(value)));
+      currentHp = hp;
+      hpRange.value = hp;
+      hpValue.value = hp;
+      hpNum.textContent = hp;
+      hpGroup.dataset.digits = String(hp).length;
+      hpFill.style.width = `${hp}%`;
+      if (!damageTimer) hpDamage.style.width = `${hp}%`;
+      card.dataset.healthLevel = 'neutral';
+    }
+
+    /*
+     * Mew HUD 预接入适配层：
+     * 接受 state-manager 标准玩家对象，也兼容 GSI 风格的 state/match_stats 嵌套对象。
+     * 视觉和手动测试仍走同一套函数，正式接入时只需调用 MewHudAdapter.update(player)。
+     */
+    let adapterSocket = null;
+    let adapterPlayer = null;
+    const MEW_ASSET_BASE = 'http://127.0.0.1:3000/assets';
+    const MEW_EQUIPMENT_BASE = `${MEW_ASSET_BASE}/icons/icons/equipment`;
+
+    // Keep the armor artwork and helmet variant identical to the horizontal
+    // 10card-md3 side card.  The SVG is swapped only when the armor state
+    // changes, so normal state updates do not rebuild the icon every frame.
+    const ARMOR_SVG = '<svg viewBox="0 0 25 36" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.298 29.99c1.112 1.051 2.644 2.024 4.08 2.738.71.353 1.361.624 1.883.803.468.16.714.204.777.216.008.001.013.002.015.003.02-.002.085-.01.202-.036.156-.035.36-.094.611-.182.503-.176 1.122-.446 1.799-.798 1.364-.71 2.835-1.686 3.964-2.747 2.117-1.993 3.472-4.482 3.472-6.665V10.704c-.463-.043-1.008-.09-1.624-.135-2.126-.16-5.087-.319-8.426-.319-3.497 0-6.458.16-8.541.319-.572.043-1.078.087-1.51.127V23.272c0 2.36 1.279 4.813 3.298 6.718ZM0 8.899S4.938 8.25 12.051 8.25c6.801 0 12.05.649 12.05.649v14.423c0 2.941-1.762 5.921-4.102 8.122C17.413 33.875 13.47 35.75 12.051 35.75c-1.267 0-5.525-1.848-8.127-4.306C1.632 29.281 0 26.335 0 23.272V8.899Z"/></svg>';
+    const ARMOR_HELMET_SVG = '<svg viewBox="0 0 25 36" aria-hidden="true"><path d="M4 8.277C1.485 8.454 0 8.649 0 8.649v14.373c0 3.063 1.632 6.009 3.924 8.172C6.526 33.652 10.784 35.5 12.051 35.5c1.419 0 5.362-1.875 7.948-4.306 2.34-2.201 4.102-5.181 4.102-8.122V8.649s-1.568-.194-4.101-.37V10.284c.163.012.322.023.477.035.616.046 1.161.092 1.624.135v12.619c0 2.183-1.355 4.672-3.472 6.664-1.129 1.062-2.6 2.038-3.964 2.747-.677.352-1.296.621-1.799.798-.251.088-.455.147-.611.182-.117.026-.182.034-.202.036l-.015-.003c-.063-.012-.309-.056-.777-.216-.522-.179-1.173-.45-1.883-.803-1.436-.714-2.968-1.687-4.08-2.738C3.279 28.085 2 25.632 2 23.272V10.446c.432-.04.938-.084 1.51-.127.573-.044 1.132-.074 1.673-.092V8.277H4z"/><path d="M19.151 14.5c-.082 0-.183-.007-.296-.015-.09-.006-.185-.013-.286-.017-.003-.024-.005-.045-.006-.057-.025-.321-.025-.456-.025-.886 0-.065-.02-.646-.74-1.062l-.083-.049c-.577-.343-1.23-.733-5.463-.733-4.602 0-5.336.565-5.73.869-.391.3-.835.642-.835 1.115v.821c-.079.006-.195.014-.317.014-.074 0-.15-.002-.218-.012-.074-.037-.331-.405-.331-1.215 0-.869.09-1.093.286-1.582l.077-.192c.095-.245.21-.463.317-.675.177-.343.36-.698.455-1.118.136-.597.793-2.479 1.534-3.373 1.066-1.289 2.623-1.915 4.76-1.915 2.781 0 3.615.881 4.582 1.902l.058.062c.428.452 1.037 1.433 1.51 3.551.122.553.295.878.479 1.22.096.18.198.37.3.613.194.473.224.818.25 1.55.016.495-.057.872-.124 1.045-.04.097-.067.128-.072.134.001.001-.03.004-.082.004z"/><path d="M12.25 4.839c2.6 0 3.304.742 4.278 1.77l.058.063c.32.338.93 1.223 1.41 3.375.13.587.325.953.513 1.306l.28.572c.17.414.196.715.22 1.404.01.31-.017.553-.05.71-.003-.132-.003-.275-.003-.514 0-.146-.046-.903-.95-1.425l-.08-.047c-.752-.448-1.65-.792-5.677-.792-4.379 0-5.386.494-5.985.955-.445.342-1 .768-1 1.448-.016-.11-.025-.24-.025-.39 0-.79.07-.962.256-1.427l.078-.196c.086-.218.19-.42.3-.634.188-.367.383-.746.49-1.217.126-.552.763-2.371 1.45-3.199.982-1.186 2.433-1.762 4.438-1.762zm0-.839c-2.905 0-4.328 1.154-5.084 2.067-.81.977-1.48 2.932-1.62 3.547-.14.615-.503 1.09-.754 1.732-.252.642-.392.867-.392 1.927 0 1.062.392 1.592.698 1.632.086.01.18.015.272.015.238 0 .457-.026.457-.026s.028.012.067.012c.082 0 .21-.051.21-.375 0-.475 0-.614 0-.866 0-.252.309-.503.673-.782.362-.28 1.116-.782 5.474-.782 4.358 0 4.805.419 5.336.726.531.308.531.699.531.699 0 .446 0 .587.027.921.015.17.044.429.286.436.285.008.543.037.72.037.244 0 .408-.057.545-.404.095-.243.171-.684.153-1.214-.026-.72-.056-1.14-.283-1.695-.29-.693-.584-.987-.751-1.74-.112-.498-.587-2.683-1.62-3.772C16.164 5.006 15.27 4 12.25 4z"/></svg>';
+
+    function mewWeaponName(value) {
+      if (typeof value === 'string') return value;
+      if (!value || typeof value !== 'object') return '';
+      return value.name || value.weapon || value.classname || '';
+    }
+
+    function mewWeaponSlots(weapons) {
+      const slots = weapons?.slots;
+      if (Array.isArray(slots)) return slots;
+      if (slots && typeof slots === 'object') return Object.values(slots);
+      return [];
+    }
+
+    // Keep the same shape as 10card-md3's getStableWeaponView().  GSI payloads
+    // may briefly omit the active slot while the player is switching weapons;
+    // retaining the last complete view avoids a one-frame icon disappearing.
+    const stableMewWeaponViews = new Map();
+    function getMewWeaponView(player) {
+      const weapons = player?.weapons || {};
+      const slots = mewWeaponSlots(weapons);
+      let active = mewWeaponName(weapons.active);
+      let primary = mewWeaponName(weapons.primary);
+      let secondary = mewWeaponName(weapons.secondary);
+      let activeSlotFound = false;
+      for (const slot of slots) {
+        if (!slot || slot.state !== 'active') continue;
+        activeSlotFound = true;
+        if (!active) active = mewWeaponName(slot);
+      }
+      if (!active) active = primary;
+      const hasShape = Boolean(active || primary || secondary || activeSlotFound || weapons.activeAmmo || slots.length);
+      const id = String(player?.steamid || player?.playerNumber || player?.name || '');
+      const previous = stableMewWeaponViews.get(id);
+      const now = Date.now();
+      const activeShort = String(active).replace(/^weapon_/, '');
+      const ammoExpected = activeShort && !/^(knife|bayonet|flashbang|hegrenade|smokegrenade|molotov|incgrenade|decoy|firebomb|taser|c4)/.test(activeShort);
+      const missingSnapshot = ammoExpected && !activeSlotFound && !weapons.activeAmmo && !weapons.primaryAmmo;
+      if (previous && now - previous.time < 450 && (!hasShape || (missingSnapshot && previous.value.activeName === active))) {
+        return previous.value;
+      }
+      const value = { activeName: active, primary, secondary };
+      if (id && hasShape) stableMewWeaponViews.set(id, { time: now, value });
+      return value;
+    }
+
+    function mewWeaponIcon(weaponName) {
+      if (!weaponName) return '';
+      return `${MEW_EQUIPMENT_BASE}/${String(weaponName).replace(/^weapon_/, '')}.svg`;
+    }
+
+    function mewGrenadeIcon(type) {
+      const names = {
+        flashbang: 'flashbang.svg',
+        smoke: 'smokegrenade.svg',
+        smokegrenade: 'smokegrenade.svg',
+        hegrenade: 'hegrenade.svg',
+        incgrenade: 'incgrenade.svg',
+        incendiary: 'incgrenade.svg',
+        molotov: 'molotov.svg',
+        decoy: 'decoy.svg',
+        firebomb: 'firebomb.svg',
+      };
+      return `${MEW_EQUIPMENT_BASE}/${names[type] || `${type}.svg`}`;
+    }
+
+    function mewGrenadeType(type) {
+      const normalized = String(type || '').replace(/^weapon_/, '');
+      const aliases = {
+        smokegrenade: 'smoke',
+        flashbang: 'flashbang',
+        hegrenade: 'hegrenade',
+        molotov: 'molotov',
+        incgrenade: 'incgrenade',
+        firebomb: 'incgrenade',
+        incendiary: 'incgrenade',
+        decoy: 'decoy',
+      };
+      return aliases[normalized] || normalized;
+    }
+
+    function mewGrenadeCount(grenade, weapons) {
+      const type = mewGrenadeType(grenade?.type);
+      const slots = mewWeaponSlots(weapons);
+      let entries = 0;
+      let reported = 0;
+      for (const slot of slots) {
+        if (mewGrenadeType(slot?.name) !== type) continue;
+        entries += 1;
+        const quantity = Number(slot.ammoReserve ?? slot.ammo_reserve ?? slot.count ?? 0);
+        if (Number.isFinite(quantity)) reported = Math.max(reported, Math.floor(quantity));
+      }
+      return Math.max(1, Number(grenade?.count) || 0, entries, reported);
+    }
+
+    function renderMewWeapon(weapons, displayName, stowed) {
+      if (!weaponImage) return;
+      const activeWeapon = mewWeaponName(displayName) || mewWeaponName(weapons?.active) || mewWeaponName(weapons?.primary);
+      const src = mewWeaponIcon(activeWeapon);
+      weaponImage.hidden = !src;
+      weaponImage.style.opacity = stowed ? '.75' : '';
+      if (src) weaponImage.src = src;
+    }
+
+    function renderMewGrenades(grenades, weapons, alive, activeName) {
+      if (!grenadesImage) return;
+      if (!alive) {
+        if (grenadeRenderKey !== 'dead') {
+          grenadesImage.replaceChildren();
+          grenadesImage.hidden = true;
+          grenadeRenderKey = 'dead';
+        }
+        return;
+      }
+      const counts = new Map();
+      const order = ['smoke', 'flashbang', 'hegrenade', 'molotov', 'incgrenade', 'decoy'];
+      for (const grenade of Array.isArray(grenades) ? grenades : []) {
+        const type = mewGrenadeType(grenade?.type);
+        if (!type) continue;
+        counts.set(type, Math.max(counts.get(type) || 0, mewGrenadeCount(grenade, weapons)));
+      }
+      for (const slot of mewWeaponSlots(weapons)) {
+        const type = mewGrenadeType(slot?.name);
+        if (!order.includes(type)) continue;
+        const quantity = Number(slot?.ammoReserve ?? slot?.ammo_reserve ?? slot?.count ?? 0);
+        counts.set(type, Math.max(counts.get(type) || 0, 1, Number.isFinite(quantity) ? Math.floor(quantity) : 0));
+      }
+      const activeType = mewGrenadeType(activeName);
+      const renderKey = `${order.map((type) => counts.get(type) || 0).join(',')}|${activeType}`;
+      if (renderKey === grenadeRenderKey) return;
+      grenadeRenderKey = renderKey;
+      let activeMarked = false;
+      const fragment = document.createDocumentFragment();
+      for (const type of order) {
+        const count = counts.get(type) || 0;
+        if (!count) continue;
+        const src = mewGrenadeIcon(type);
+        for (let i = 0; i < count; i += 1) {
+          const image = document.createElement('span');
+          image.className = 'group19-grenade';
+          image.style.setProperty('--group19-equip-icon', `url("${src}")`);
+          image.setAttribute('role', 'img');
+          image.setAttribute('aria-label', type);
+          image.title = `${type}${count > 1 ? ` x${count}` : ''}`;
+          if (!activeMarked && activeType === type) {
+            image.classList.add('is-active');
+            activeMarked = true;
+          }
+          fragment.appendChild(image);
+        }
+      }
+      grenadesImage.replaceChildren(fragment);
+      grenadesImage.hidden = grenadesImage.childElementCount === 0;
+    }
+
+    function normalizeMewPlayer(input) {
+      const raw = input && typeof input === 'object' ? input : {};
+      const state = raw.state && typeof raw.state === 'object' ? raw.state : raw;
+      const match = raw.match_stats && typeof raw.match_stats === 'object' ? raw.match_stats : {};
+      const team = String(raw.team ?? state.team ?? '').toUpperCase();
+      const hp = Number(raw.hp ?? state.health ?? 0);
+      const armor = Number(raw.armor ?? state.armor ?? 0);
+      const parseBooleanFlag = (value) => {
+        if (typeof value === 'string') {
+          const normalized = value.trim().toLowerCase();
+          if (['0', 'false', 'no', 'off', ''].includes(normalized)) return false;
+          if (['1', 'true', 'yes', 'on'].includes(normalized)) return true;
+        }
+        return value === true || value === 1;
+      };
+      // Match 10card-md3: armor presence is determined by the numeric armor
+      // value; helmet is only the icon variant while armor is equipped.
+      const hasArmor = Number.isFinite(armor) && armor > 0;
+      const hasHelmet = parseBooleanFlag(raw.hasHelmet ?? state.hasHelmet ?? raw.helmet ?? state.helmet);
+      const isAlive = raw.isAlive ?? (hp > 0);
+      const sideValue = raw.side ?? raw.layout ?? raw.isRight ?? false;
+      const isRight = sideValue === true || sideValue === 'right' || sideValue === 'RIGHT';
+      return {
+        name: raw.name ?? raw.playerName ?? 'PLAYER',
+        team: team === 'T' ? 't' : 'ct',
+        playerNumber: raw.playerNumber ?? raw.number ?? raw.observer_slot ?? '',
+        hp: isAlive ? hp : 0,
+        armor,
+        hasArmor,
+        hasHelmet,
+        isAlive: Boolean(isAlive && hp > 0),
+        isRight,
+        isObserved: Boolean(raw.isObserved ?? state.isObserved ?? raw.observed ?? false),
+        photo: raw.photo ?? raw.photoUrl ?? state.photo ?? state.photoUrl ?? '',
+        photoStyle: raw.photoStyle ?? state.photoStyle ?? null,
+        kills: raw.kills ?? match.kills ?? 0,
+        deaths: raw.deaths ?? match.deaths ?? 0,
+        money: raw.money ?? state.money ?? 0,
+        roundKills: raw.roundKills ?? state.round_kills ?? 0,
+        hasDefuser: raw.hasDefuser ?? state.defusekit ?? false,
+        hasC4: raw.hasC4 ?? state.hasC4 ?? state.has_c4 ?? Boolean(
+          raw.weapons?.slots?.some((slot) => slot && /^(weapon_)?c4$/.test(String(slot.name || '')))
+        ),
+        showAvatars: raw.showAvatars ?? state.showAvatars ?? true,
+        showWeaponIcons: raw.showWeaponIcons ?? state.showWeaponIcons ?? true,
+        showGrenadeIcons: raw.showGrenadeIcons ?? state.showGrenadeIcons ?? true,
+        showCash: raw.showCash ?? state.showCash ?? true,
+        weapon: raw.weapon ?? state.weapon ?? null,
+        weapons: raw.weapons ?? state.weapons ?? null,
+        grenades: raw.grenades ?? state.grenades ?? null,
+        isFlashed: raw.isFlashed ?? ((state.flashed ?? 0) > 0),
+        isSmoked: raw.isSmoked ?? ((state.smoked ?? 0) > 0),
+        isBurning: raw.isBurning ?? ((state.burning ?? 0) > 0),
+        flashDuration: Number(raw.flashDuration ?? 520),
+        teamTheme: raw.teamTheme && typeof raw.teamTheme === 'object' ? raw.teamTheme : null
+      };
+    }
+
+    function setAdapterEffect(button, active) {
+      if (button) button.setAttribute('aria-pressed', String(Boolean(active)));
+    }
+
+    function applyMewPlayer(input) {
+      const player = normalizeMewPlayer(input);
+      const previous = adapterPlayer;
+      adapterPlayer = player;
+
+      applyPlayerTheme(player.teamTheme);
+
+      card.dataset.lineup = player.team;
+      card.classList.toggle('right-side', player.isRight);
+      card.classList.toggle('selected', player.isObserved);
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.lineupButton === player.team)));
+      sideToggle.setAttribute('aria-pressed', String(player.isRight));
+
+      const showAvatars = player.showAvatars !== false;
+      const showWeaponIcons = player.showWeaponIcons !== false;
+      const showGrenadeIcons = player.showGrenadeIcons !== false;
+      const showCash = player.showCash !== false;
+      const showCharacter = showAvatars && Boolean(player.photo);
+      if (characterImage) characterImage.hidden = !showCharacter;
+      if (dissolveCanvas) dissolveCanvas.hidden = !showCharacter;
+      if (weaponImage) weaponImage.hidden = !showWeaponIcons;
+      if (grenadesImage) grenadesImage.hidden = !showGrenadeIcons;
+      if (moneyRow) moneyRow.hidden = !showCash;
+
+      if (playerName) playerName.textContent = player.name;
+      if (characterImage && player.photo && characterImage.getAttribute('src') !== player.photo) {
+        characterImage.src = player.photo;
+      } else if (characterImage && !player.photo) {
+        characterImage.removeAttribute('src');
+      }
+      if (characterImage) {
+        ['left', 'right', 'top', 'width', 'height'].forEach((property) => {
+          characterImage.style[property] = '';
+        });
+        const rawStyle = player.photoStyle;
+        const photoStyle = typeof rawStyle === 'string'
+          ? Object.fromEntries(Array.from(rawStyle.matchAll(/(left|right|top|width|height)\s*:\s*([^;]+)/g), (match) => [match[1], match[2].trim()]))
+          : rawStyle && typeof rawStyle === 'object' ? rawStyle : null;
+        if (photoStyle) {
+          ['left', 'right', 'top', 'width', 'height'].forEach((property) => {
+            const value = photoStyle[property];
+            if (value == null || value === '') return;
+            characterImage.style[property] = typeof value === 'number' ? `${value}px` : String(value);
+          });
+        }
+      }
+      if (big2Number && player.playerNumber !== '') big2Number.textContent = Number(player.playerNumber) === 10 ? 0 : player.playerNumber;
+      if (scoreKill) scoreKill.textContent = player.kills;
+      if (scoreDeath) scoreDeath.textContent = player.deaths;
+      if (moneyText) moneyText.textContent = player.money;
+      if (armorIcon) {
+        const armorState = player.hasArmor ? (player.hasHelmet ? 'helmet' : 'armor') : 'none';
+        armorIcon.hidden = armorState === 'none';
+        armorIcon.style.display = armorState === 'none' ? 'none' : 'block';
+        armorIcon.setAttribute('aria-label', armorState === 'helmet' ? '护甲与头盔' : '护甲');
+        if (armorState !== armorIconState) {
+          armorIconState = armorState;
+          armorIcon.innerHTML = armorState === 'helmet' ? ARMOR_HELMET_SVG : ARMOR_SVG;
+        }
+      }
+      if (roundKills) {
+        roundKills.textContent = Math.max(0, Number(player.roundKills) || 0);
+        roundKills.classList.toggle('is-visible', Number(player.roundKills) > 0);
+      }
+
+      const nextHp = player.isAlive ? player.hp : 0;
+      const previousHp = previous && previous.isAlive ? Number(previous.hp) : null;
+      const tookDamage = previousHp != null && nextHp < previousHp;
+      setHealth(nextHp);
+      if (tookDamage) {
+        hpDamage.style.transition = 'none';
+        hpDamage.style.width = `${previousHp}%`;
+        window.clearTimeout(damageTimer);
+        damageTimer = window.setTimeout(() => {
+          hpDamage.style.transition = 'width 300ms cubic-bezier(.2, 0, 0, 1)';
+          hpDamage.style.width = `${nextHp}%`;
+          damageTimer = null;
+        }, 900);
+        showDamage(Math.max(1, Math.round(previousHp - nextHp)));
+      } else {
+        window.clearTimeout(damageTimer);
+        damageTimer = null;
+        hpDamage.style.transition = 'none';
+        hpDamage.style.width = `${nextHp}%`;
+      }
+      const bombState = input?.bomb?.state ?? input?.state?.bomb?.state ?? '';
+      const bombCanBeCarried = !['planted', 'defusing', 'defused', 'exploded'].includes(bombState);
+      const isC4Carrier = player.team === 't' && player.hasC4 && bombCanBeCarried;
+      const hasDefuserIcon = player.team === 'ct' && player.hasDefuser;
+      if (defuserImage) {
+        defuserImage.src = isC4Carrier ? `${MEW_EQUIPMENT_BASE}/c4.svg` : `${MEW_EQUIPMENT_BASE}/defuser.svg`;
+        defuserImage.hidden = !(hasDefuserIcon || isC4Carrier);
+        defuserImage.classList.toggle('is-active', isC4Carrier && /^(c4|weapon_c4)$/.test(String(player.weapons?.active?.name || player.weapons?.active || player.weapon || '')));
+        defuserImage.style.opacity = defuserImage.classList.contains('is-active') ? '1' : '.74';
+        defuserImage.alt = isC4Carrier ? 'C4' : '拆弹器';
+      }
+      const weapons = player.weapons || (player.weapon ? { active: player.weapon } : null);
+      const weaponView = getMewWeaponView({ ...player, weapons });
+      const activeWeapon = weaponView.activeName;
+      const activeShortName = String(activeWeapon || '').replace(/^weapon_/, '');
+      const activeIsKnife = /^(knife|bayonet)/.test(activeShortName);
+      const activeEquipment = /^(flashbang|smokegrenade|hegrenade|molotov|incgrenade|firebomb|decoy|c4)$/.test(activeShortName);
+      const primaryWeapon = weaponView.primary;
+      const secondaryWeapon = weaponView.secondary;
+      const showingStowedGun = (activeIsKnife || activeEquipment) && Boolean(primaryWeapon || secondaryWeapon);
+      const sideCardWeapon = showingStowedGun ? (primaryWeapon || secondaryWeapon) : activeWeapon;
+      if (showWeaponIcons) renderMewWeapon(weapons, sideCardWeapon, showingStowedGun);
+      if (showGrenadeIcons) renderMewGrenades(player.grenades, player.weapons, player.isAlive, activeShortName);
+
+      if (!player.isAlive) {
+        const dissolveActive = card.classList.contains('dead-dissolving') || card.classList.contains('dead-dissolved');
+        if (previous?.isAlive !== false && !dissolveActive) startCharacterDissolve();
+      } else if (previous?.isAlive === false || card.classList.contains('dead')) {
+        clearCharacterDissolve();
+        characterImage.style.opacity = '';
+      }
+
+      card.classList.toggle('is-smoked', player.isSmoked && player.isAlive);
+      card.classList.toggle('is-burning', player.isBurning && player.isAlive);
+      setAdapterEffect(smokeToggle, player.isSmoked && player.isAlive);
+      setAdapterEffect(fireToggle, player.isBurning && player.isAlive);
+
+      const shouldFlash = player.isFlashed && player.isAlive;
+      if (shouldFlash) {
+        // GSI owns the effect lifetime. Clear only the local preview timer.
+        window.clearTimeout(flashTimer);
+        card.classList.add('is-flashed');
+        updateCharacterFlash(true);
+        setAdapterEffect(flashToggle, true);
+      } else {
+        window.clearTimeout(flashTimer);
+        card.classList.remove('is-flashed');
+        updateCharacterFlash(false);
+        setAdapterEffect(flashToggle, false);
+      }
+      return player;
+    }
+
+    function selectMewPlayer(payload) {
+      if (!payload) return null;
+      if (Array.isArray(payload)) return payload.find((item) => item?.isObserved) || payload[0] || null;
+      if (Array.isArray(payload.players)) return payload.players.find((item) => item?.isObserved) || payload.players[0] || null;
+      if (payload.state && Array.isArray(payload.state.players)) return selectMewPlayer(payload.state.players);
+      return payload.player || payload;
+    }
+
+    window.MewHudAdapter = {
+      normalize: normalizeMewPlayer,
+      update: applyMewPlayer,
+      updateFromState: (payload) => {
+        const player = selectMewPlayer(payload?.state || payload);
+        return player ? applyMewPlayer(player) : null;
+      },
+      attachWebSocket(url = 'ws://localhost:5031') {
+        this.detachWebSocket();
+        adapterSocket = new WebSocket(url);
+        adapterSocket.addEventListener('message', (event) => {
+          try {
+            const message = JSON.parse(event.data);
+            const player = selectMewPlayer(message?.state || message?.data || message);
+            if (player) applyMewPlayer(player);
+          } catch (_) { /* 忽略非 JSON 心跳或日志消息 */ }
+        });
+        return adapterSocket;
+      },
+      detachWebSocket() {
+        if (adapterSocket) adapterSocket.close();
+        adapterSocket = null;
+      }
+    };
+
+    window.addEventListener('message', (event) => {
+      if (event.data?.type === 'mew-hud-player') applyMewPlayer(event.data.player || event.data);
+      if (event.data?.type === 'mew-hud-state') window.MewHudAdapter.updateFromState(event.data.state || event.data);
+    });
+
+    hpRange.addEventListener('input', () => setHealth(hpRange.value));
+    hpButtons.forEach((button) => button.addEventListener('click', () => setHealth(button.dataset.hp)));
+    damageButtons.forEach((button) => button.addEventListener('click', () => {
+      const damage = Number(button.dataset.damage);
+      const previousHp = currentHp;
+      const nextHp = Math.max(0, currentHp - damage);
+      setHealth(nextHp);
+      hpDamage.style.transition = 'none';
+      hpDamage.style.width = `${previousHp}%`;
+      void hpDamage.offsetWidth;
+      window.clearTimeout(damageTimer);
+      damageTimer = window.setTimeout(() => {
+        hpDamage.style.transition = 'width 300ms cubic-bezier(.2, 0, 0, 1)';
+        hpDamage.style.width = `${nextHp}%`;
+        damageTimer = null;
+      }, 900);
+      showDamage(damage);
+    }));
+    flashToggle.addEventListener('click', () => {
+      if (card.classList.contains('dead') || card.classList.contains('dead-dissolving')) return;
+      window.clearTimeout(flashTimer);
+      card.classList.add('is-flashed');
+      updateCharacterFlash(true);
+      setEffectPressed(flashToggle, true);
+      flashTimer = window.setTimeout(() => {
+        card.classList.remove('is-flashed');
+        updateCharacterFlash(false);
+        setEffectPressed(flashToggle, false);
+      }, 520);
+    });
+    smokeToggle.addEventListener('click', () => {
+      if (card.classList.contains('dead') || card.classList.contains('dead-dissolving')) return;
+      const active = card.classList.toggle('is-smoked');
+      setEffectPressed(smokeToggle, active);
+    });
+    fireToggle.addEventListener('click', () => {
+      if (card.classList.contains('dead') || card.classList.contains('dead-dissolving')) return;
+      window.clearTimeout(fireExitTimer);
+      const active = card.classList.contains('is-burning');
+      if (active) {
+        card.classList.remove('is-burning');
+        card.classList.add('is-fire-exiting');
+        setEffectPressed(fireToggle, false);
+        fireExitTimer = window.setTimeout(() => card.classList.remove('is-fire-exiting'), 520);
+      } else {
+        card.classList.remove('is-fire-exiting');
+        card.classList.add('is-burning');
+        setEffectPressed(fireToggle, true);
+      }
+    });
+  </script>
+<script src="group19.js"></script>
+</body>
+</html>

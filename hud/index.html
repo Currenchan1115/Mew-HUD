@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mew HUD — CS2 Spectator</title>
+<link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+
+<div id="round-info">
+  <div class="t ct"><span>CT</span><span class="sc" id="sct">0</span></div>
+  <div class="timer" id="timer">0:00</div>
+  <div class="t tr"><span class="sc" id="st">0</span><span>T</span></div>
+</div>
+
+<div id="radar"><div class="frame"><div id="rdots"></div></div></div>
+<div id="killfeed"></div>
+
+<div id="wpn">
+  <div class="slot act"><img src="" alt="" id="wimg"></div>
+  <div class="ammo"><span class="cur" id="wcur">30</span><span class="res" id="wres">90</span></div>
+</div>
+
+<div id="sb"><div class="in">
+  <div class="hdr"><span>#</span><span>Name</span><span>Score</span><span>K</span><span>A</span><span>D</span><span>ADR</span><span>Ping</span></div>
+  <div id="sbody"></div>
+</div></div>
+
+<div id="hud-row">
+  <div id="ct-wrap"></div>
+  <div id="center-detail" style="display:none;">
+    <div class="d-photo"><img id="dphoto" src="" alt=""></div>
+    <div class="d-name" id="dname">NAME</div>
+    <div class="d-info">
+      <span>HP: <b id="dhp">100</b></span><span>K: <b id="dk">0</b></span><span>A: <b id="da">0</b></span>
+      <span>D: <b id="dd">0</b></span><span style="color:#48E460"><b id="dm">0</b></span>
+    </div>
+  </div>
+  <div id="t-wrap"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/gsi.js"></script>
+<script src="js/card.js"></script>
+<script src="js/hud.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* Wave slot, 138 × 230. Only the photo window and its status rail change sides. */
+.card__face-ring{display:none}
+body.wave-cards .side-row .card[data-wave-face]{
+  --face-edge:path("M0 220V85C0 71 7 64 21 64H63C73 64 78 67 84 74C90 81 92 84 98 84H124Q138 84 138 98V220Q138 230 128 230H10Q0 230 0 220Z");
+  --face-cut:path("M0 85C0 71 7 64 21 64H63C73 64 78 67 84 74C90 81 92 84 98 84V85Q87 85 87 97V125C87 141 83 146 66 148C44 150 31 161 0 152Z");
+  --face-x:0px;--status-x:87px;--tool-x:92px;--armor-x:115px;--streak-x:88px;
+  --badge-x:0px;--badge-curve:path("M0 21C0 7 7 0 21 0H23V9Q23 23 9 23H0Z");
+}
+body.wave-cards .side-row .card[data-wave-face="right"]{
+  --face-edge:path("M138 220V85C138 71 131 64 117 64H75C65 64 60 67 54 74C48 81 46 84 40 84H14Q0 84 0 98V220Q0 230 10 230H128Q138 230 138 220Z");
+  --face-cut:path("M138 85C138 71 131 64 117 64H75C65 64 60 67 54 74C48 81 46 84 40 84V85Q51 85 51 97V125C51 141 55 146 72 148C94 150 107 161 138 152Z");
+  --face-x:40px;--status-x:0px;--tool-x:4px;--armor-x:29px;--streak-x:8px;
+  --badge-x:115px;--badge-curve:path("M23 21C23 7 16 0 2 0H0V9Q0 23 14 23H23Z");
+}
+body.wave-cards .side-row .card[data-wave-face]::before{display:none}
+body.wave-cards .side-row .card[data-wave-face] .card__face-ring{
+  display:block;position:absolute;inset:0;width:138px;height:230px;overflow:visible;
+  pointer-events:none;z-index:12;opacity:0;transition:opacity .19s ease-out
+}
+body.wave-cards .side-row .card[data-wave-face] .card__face-ring path{
+  d:var(--face-edge);fill:none;stroke:var(--ink);stroke-width:2.5px;stroke-linejoin:round
+}
+body.wave-cards .side-row .card[data-wave-face].is-selected:not(.is-dead) .card__face-ring{opacity:1}
+body.wave-cards .side-row .card[data-wave-face] .card__char{
+  clip-path:var(--face-cut);mask:none;border-radius:0;background:var(--pool);z-index:5
+}
+body.wave-cards .side-row .card[data-wave-face] .card__char-img{
+  object-fit:cover;object-position:50% 67%
+}
+body.wave-cards .side-row .card[data-wave-face] .card__shadow{z-index:4}
+body.wave-cards .side-row .card[data-wave-face] .card__number-wrap{
+  top:64px;left:var(--badge-x);width:23px;height:23px;
+  border-radius:0;clip-path:var(--badge-curve);background:#171a29
+}
+body.wave-cards .side-row .card[data-wave-face] .card__number{
+  transform:translate(1px,1px);font-size:13px;opacity:1
+}
+body.wave-cards .side-row .card[data-wave-face="right"] .card__number{transform:translate(-1px,1px)}
+body.wave-cards .side-row .card.is-selected .card__number-wrap{background:#fff;box-shadow:none}
+body.wave-cards .side-row .card.is-selected .card__number{color:#000;-webkit-text-stroke:0;text-shadow:none}
+body.wave-cards .side-row .card[data-wave-face] .card__hp-group{
+  right:auto;left:var(--status-x);width:51px;text-align:center
+}
+body.wave-cards .side-row .card[data-wave-face] .card__armor{
+  right:auto!important;left:calc(var(--status-x) + 18.5px);transition:left .21s var(--face-curve),opacity .18s
+}
+body.wave-cards .side-row .card[data-wave-face]:has(.card__defuser.visible) .card__armor{left:var(--armor-x)}
+body.wave-cards .side-row .card[data-wave-face] .card__defuser-wrap{top:113px;left:var(--tool-x)}
+body.wave-cards .side-row .card[data-wave-face][data-face-unarmored] .card__defuser-wrap{left:calc(var(--status-x) + 15px)}
+body.wave-cards .side-row .card[data-wave-face] .card__round-kills{right:auto;left:var(--streak-x)}
+body.wave-cards .side-row .card[data-wave-face] .card__round-kills[data-glyph]::before{translate:0 0}
+body.wave-cards .side-row .card[data-wave-face] [id^="dmgFloat_"]{top:58px!important;left:var(--status-x);width:51px!important}
+body.wave-cards .side-row .card[data-wave-face] .card__dmg-float{right:0;width:100%;text-align:center}
+body.wave-cards .side-row .card[data-wave-face] > .portrait-fx-smoke{left:calc(var(--face-x) - 9px);width:112px;height:64px;bottom:62px;mask-image:linear-gradient(to bottom,#000 56%,transparent 98%),linear-gradient(90deg,transparent,#000 20% 80%,transparent);mask-composite:intersect}
+body.wave-cards .side-row .card[data-wave-face] > .portrait-fx-fire-gif{left:calc(var(--face-x) - 28px);width:154px;height:113px;top:71px;clip-path:inset(0 28px 0);mask-image:linear-gradient(transparent 30%,#000 42% 64%,transparent 82%)}
+@media (prefers-reduced-motion:no-preference){
+  body.wave-cards .side-row .card[data-wave-face].is-dead[data-fall] .card__char{
+    animation:mew-face-down 755ms linear both
+  }
+  @keyframes mew-face-down{
+    0%,53%{opacity:1;transform:translateY(0);animation-timing-function:cubic-bezier(.35,.04,.26,1)}
+    100%{opacity:0;transform:translateY(25px) scale(.94)}
+  }
+  .side-row .card[data-face-enter] .card__char{animation:mew-face-in .34s cubic-bezier(.19,.8,.22,1)}
+  @keyframes mew-face-in{from{opacity:0;transform:translateY(9px) scale(.94)}}
+}
+
+/* Retain the previous waterline just behind the two live surfaces on a hit. */
+body.wave-cards .side-row .card .card__dmg-float{
+  font:700 30px/28px "Mew HUD Numerals",var(--font-stack);
+  color:var(--ink);letter-spacing:0;text-shadow:0 1px 4px var(--pool)
+}
+body.wave-cards .side-row .card [id^="dmgFloat_"]{top:55px!important}
+body.wave-cards .side-row .card[data-wave-face] [id^="dmgFloat_"]{top:55px!important}
+body.wave-cards .side-row .card[data-wave-face] .card__dmg-float{
+  width:auto;right:auto;left:50%;translate:-50% 0
+}
+body.wave-cards .side-row .card__hp-bar::before{z-index:1}
+body.wave-cards .side-row .card__hp-bar::after{z-index:2}
+.card__wave-loss{display:none}
+body.wave-cards .side-row .card:not(.is-dead,[data-full]) .card__wave-loss[data-hit]{
+  display:block;position:absolute;inset:-6px auto auto 0;width:288px;height:164px;pointer-events:none;
+  background:linear-gradient(var(--ink),var(--foam) 56%);opacity:.87;
+  mask:var(--crest) center/100% 100% no-repeat;
+  animation:surface-drift 4.8s linear var(--lag,0s) infinite
+}

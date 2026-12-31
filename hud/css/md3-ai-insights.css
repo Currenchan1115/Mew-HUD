@@ -1,0 +1,37 @@
+.md3-ai-insight-host {
+  position:fixed;z-index:120;top:360px;right:0;width:216px;height:216px;
+  pointer-events:none;font:700 16px/1.25 MewFredoka,MewHan,"Microsoft YaHei",sans-serif;
+}
+.md3-ai-insight {
+  --tint:#d8c4ff;
+  box-sizing:border-box;position:absolute;inset:0;overflow:hidden;
+  padding:14px 18px 18px;border-radius:32px 20px 20px 32px;
+  background:rgba(33,29,51,.93);box-shadow:0 5px 14px #12102428;
+  display:grid;grid-template-rows:42px minmax(0,1fr) 5px;gap:7px;color:#f7f3ff;
+  transform-origin:100% 20%;animation:mewTipIn .42s cubic-bezier(.14,.83,.19,1) backwards;
+}
+.md3-ai-insight header {display:flex;align-items:center;gap:9px;color:var(--tint)}
+.md3-ai-insight svg {width:42px;height:42px;margin-left:-5px;
+  animation:mewTipMark .52s cubic-bezier(.2,.95,.23,1.2) both}
+.md3-ai-insight strong{font:inherit;font-size:29px;letter-spacing:-.7px}
+.md3-ai-insight p{display:grid;align-items:center;margin:0;min-height:0;min-width:0;
+  animation:mewTipText .33s .08s cubic-bezier(.23,.8,.21,1) backwards}
+.md3-ai-insight p span{min-width:0;line-height:1.32;text-wrap:balance;overflow-wrap:anywhere}
+.md3-ai-insight em{white-space:nowrap;font:inherit}
+.md3-ai-insight b{color:var(--tint);font:inherit}
+.md3-ai-insight i{clip-path:inset(0 round 8px);mask-image:linear-gradient(#000,#000);background:#ffffff26}
+.md3-ai-insight i:after{content:"";display:block;height:100%;background:var(--tint);border-radius:0 8px 8px 0;
+  transform-origin:left;animation:mewTipTime var(--length) linear var(--offset) both}
+.md3-ai-insight.is-leaving{animation:mewTipOut .21s cubic-bezier(.45,0,.7,.35) both}
+.md3-ai-insight.is-still,.md3-ai-insight.is-still *,.md3-ai-insight.is-still i:after{animation:none}
+.md3-ai-insight.is-still i:after{transform:scaleX(.68)}
+@keyframes mewTipIn{from{opacity:0;clip-path:inset(0 0 76% 75% round 32px);transform:translateX(14px) scale(.9)}
+  to{opacity:1;clip-path:inset(0 round 0);transform:none}}
+@keyframes mewTipText{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+@keyframes mewTipMark{from{transform:rotate(-55deg) scale(.6)}to{transform:rotate(-8deg)}}
+@keyframes mewTipOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(26px) scale(.94)}}
+@keyframes mewTipTime{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){
+  .md3-ai-insight,.md3-ai-insight svg,.md3-ai-insight p{animation:none}
+  .md3-ai-insight.is-leaving{opacity:0}
+}

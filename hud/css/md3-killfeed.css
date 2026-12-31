@@ -1,0 +1,254 @@
+.event-package {
+  position: fixed;
+  top: 10px;
+  right: 20px;
+  z-index: 34;
+  display: none;
+  width: min(360px, calc(100vw - 40px));
+  min-height: 86px;
+  padding: 14px 18px 13px 24px;
+  color: #f8f9ff;
+  background: #1d2139;
+  border: 1px solid rgba(198, 205, 245, .34);
+  border-radius: 24px 8px 24px 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255,255,255,.08);
+  overflow: visible;
+  pointer-events: none;
+  animation: event-package-in 520ms cubic-bezier(.2, 0, 0, 1) backwards;
+}
+.event-package.is-visible { display: block; }
+.event-package::before {
+  content: 'LIVE';
+  position: absolute;
+  top: -8px;
+  left: 16px;
+  padding: 3px 9px 2px;
+  color: #1d2139;
+  background: #c6cdf5;
+  border-radius: 7px 2px 7px 2px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  line-height: 1;
+  box-shadow: 3px 3px 0 rgba(29, 33, 57, .75);
+}
+.event-package::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  bottom: 13px;
+  width: 54px;
+  height: 3px;
+  background: #c6cdf5;
+  border-radius: 999px;
+  transform: rotate(-7deg);
+  transform-origin: left center;
+}
+.event-package__eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: rgba(198, 205, 245, .72);
+  font-family: 'Quicksand Local', 'Quicksand', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.event-package__name {
+  display: -webkit-box;
+  max-width: calc(100% - 12px);
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--font-stack);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.08;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.event-package__date {
+  display: block;
+  margin-top: 9px;
+  padding-top: 7px;
+  color: rgba(248, 249, 255, .68);
+  border-top: 1px solid rgba(198, 205, 245, .24);
+  font-family: 'Quicksand Local', 'Quicksand', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+@keyframes event-package-in {
+  from { opacity: 0; transform: translate3d(18px, -8px, 0) rotate(1deg) scale(.94); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+}
+
+/* MD3E event package — production counterpart of event-info-md3e-test.html. */
+.event-package {
+  --event-tone: #777970;
+  display: none;
+  grid-template-columns: 98px minmax(0, 1fr);
+  width: 292px;
+  height: 100px;
+  min-height: 100px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 24px 13px 24px 13px;
+  background: transparent;
+  box-shadow: none;
+}
+.event-package.is-visible { display: grid; }
+.event-package::before, .event-package::after { content: none; }
+.event-package__mark { display: grid; height: 100%; place-items: center; background: color-mix(in srgb, var(--event-tone) 9%, #29272e); }
+.event-package__mark img { display: none; width: 62px; height: 62px; object-fit: contain; }
+.event-package.has-icon .event-package__mark img { display: block; }
+.event-package__content { position: relative; display: flex; height: 100%; min-width: 0; flex: 1; flex-direction: column; justify-content: center; gap: 5px; margin-left: -1px; padding: 12px 16px 12px 15px; background: color-mix(in srgb, var(--event-tone) 14%, rgb(29 30 35 / 88%)); }
+.event-package__ad { position: absolute; inset: -1px -1px -1px 97px; display: grid; overflow: hidden; opacity: 0; pointer-events: none; background: color-mix(in srgb, var(--event-tone) 14%, rgb(29 30 35 / 88%)); transition: opacity 500ms cubic-bezier(.2, 0, 0, 1); }
+.event-package__ad img { width: 100%; height: 100%; object-fit: cover; }
+.event-package.is-ad .event-package__content { pointer-events: none; }
+.event-package.is-ad .event-package__name, .event-package.is-ad .event-package__stage, .event-package.is-ad .event-package__day { opacity: 0; }
+.event-package.is-ad .event-package__ad { opacity: 1; }
+.event-package.is-fading .event-package__name, .event-package.is-fading .event-package__stage, .event-package.is-fading .event-package__day, .event-package.is-fading .event-package__ad { opacity: 0; }
+.event-package.is-event-preparing .event-package__name, .event-package.is-event-preparing .event-package__stage, .event-package.is-event-preparing .event-package__day { opacity: 1; }
+.event-package.is-event-preparing .event-package__ad { opacity: 0; }
+.event-package__name, .event-package__stage, .event-package__day { transition: opacity 500ms cubic-bezier(.2, 0, 0, 1); }
+.event-package__mark { position: relative; z-index: 4; }
+.event-package__name { display: -webkit-box; max-width: 167px; margin: 0; padding-bottom: 2px; overflow: hidden; color: #f9f3ff; font-family: 'Quicksand Local', 'Quicksand', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: .005em; line-height: 1.1; overflow-wrap: anywhere; text-overflow: clip; text-wrap: balance; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.event-package__stage { display: none; width: fit-content; max-width: 100%; margin: 0; padding: 5px 8px; border: 0; border-radius: 7px 10px 10px 7px; color: color-mix(in srgb, var(--event-tone) 80%, white); background: color-mix(in srgb, var(--event-tone) 12%, transparent); font-family: var(--font-stack); font-size: 11px; font-weight: 700; letter-spacing: .015em; line-height: 1.2; }
+.event-package.has-stage .event-package__stage { display: block; }
+.event-package__day { display: none; align-items: center; gap: 6px; margin: 2px 0 0; color: var(--event-tone); font-family: var(--font-stack); font-size: 13px; font-weight: 800; letter-spacing: .08em; line-height: 1; }
+.event-package.has-day .event-package__day { display: flex; }
+.event-package__day::before { width: 18px; height: 2px; border-radius: 99px; background: currentColor; content: ''; }
+.event-package.is-changing .event-package__content { animation: event-package-content-in 460ms cubic-bezier(.16, 1, .3, 1) backwards; }
+.event-package.is-changing .event-package__mark img { animation: event-package-mark-in 540ms cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes event-package-content-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes event-package-mark-in { from { opacity: .2; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .event-package.is-changing .event-package__content, .event-package.is-changing .event-package__mark img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .event-package__content, .event-package__ad { transition: none; } }
+/* Three fields, one reading line. The two shoulders belong to the weapon
+   lane so their shape is independent of name length and language. */
+.kf {
+  position:fixed;top:104px;right:20px;z-index:35;
+  display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+  width:500px;pointer-events:none;contain:layout style;
+  /* Limit overflow during a full-stack replacement, above the Tips slot. */
+  clip-path:inset(-7px -9px -9px -9px);
+  font:700 19px/1 var(--font-stack, sans-serif);
+  --kf-seam:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 42' preserveAspectRatio='none'%3E%3Cpath d='M18 0H10C17 14 -2 28 5 42H18Z'/%3E%3C/svg%3E");
+}
+.event-package.is-visible ~ .kf {top:120px}
+.kf__entry {
+  --attack:var(--mew-ct-shade,#344f8f);--edge:var(--mew-ct-crest,#8cc5ff);
+  --badge:var(--mew-ct-panel,#4071df);--tint:var(--mew-ct-on,#e4efff);
+  --target:var(--mew-t-dark,#58303d);
+  width:max-content;max-width:100%;height:42px;flex:none;
+  --lane:#1b1d2c;
+}
+.kf__entry--t {
+  --attack:var(--mew-t-shade,#913a4f);--edge:var(--mew-t-crest,#ffa89a);
+  --badge:var(--mew-t-panel,#c74d5c);--tint:var(--mew-t-on,#ffe8e3);
+}
+.kf__entry[data-victim=ct] {--target:var(--mew-ct-dark,#303c62)}
+.kf__surface {
+  display:flex;align-items:stretch;overflow:hidden;height:100%;width:100%;
+  border-radius:15px 7px 7px 15px;
+  transition:border-radius .18s cubic-bezier(.2,.74,.24,1);
+  /* The three fields paint the whole row. A second rounded backing
+     would darken partially covered pixels when the overlay is scaled. */
+  background:transparent;color:#f8f7ff;
+  animation:kf-enter .29s cubic-bezier(.17,.82,.26,1) backwards;
+}
+/* Only the aligned side forms a shared contour. */
+.kf__entry:first-child .kf__surface {border-top-right-radius:15px}
+.kf__entry:last-child .kf__surface {border-bottom-right-radius:15px}
+.kf__participants,.kf__victim,.kf__event,.kf__assist,.kf__count {
+  display:flex;align-items:center;justify-content:center;min-width:0;
+}
+.kf__participants {
+  flex:1 1 auto;gap:9px;padding:0 23px 0 16px;min-width:90px;
+  background:linear-gradient(104deg,color-mix(in oklab,var(--attack) 77%,#202235) 0%,var(--attack) 100%);
+}
+.kf__victim {
+  flex:0 1 auto;min-width:102px;padding:0 14px 0 23px;
+  background:linear-gradient(106deg,color-mix(in oklab,var(--target) 50%,#202232) 0%,var(--target) 125%);
+}
+.kf__name {
+  display:block;min-width:0;max-width:169px;overflow:hidden;white-space:nowrap;
+  text-overflow:ellipsis;line-height:1.35;letter-spacing:.05px;
+}
+.kf__name--ct {color:color-mix(in oklab,var(--kf-name-ct,#accaff) 52%,#e6f1ff)}
+.kf__name--t {color:color-mix(in oklab,var(--kf-name-t,#ffb5aa) 52%,#ffebe7)}
+.kf__name--killer {color:var(--tint);font-size:20px;flex-shrink:1;line-height:1.4}
+.kf__assist {gap:7px;flex:0 2 auto;min-width:40px}
+.kf__assist .kf__name {max-width:102px;font-size:16px;color:color-mix(in oklab,var(--tint) 68%,var(--edge))}
+.kf__assist.is-opponent .kf__name {color:color-mix(in oklab,var(--opposing-ink) 62%,#faf8ff);text-shadow:0 1px 2px #151622cc}
+.kf__assist-plus {width:11px;height:11px;position:relative;flex:none;opacity:.78}
+.kf__assist-plus::before,.kf__assist-plus::after {
+  content:"";position:absolute;inset:4px 0;border-radius:3px;background:var(--tint)
+}
+.kf__assist-plus::after {transform:rotate(90deg)}
+.kf__event {
+  flex:none;position:relative;gap:4px;min-width:77px;isolation:isolate;
+  padding:0 5px;background:var(--lane);
+}
+.kf__event::before,.kf__event::after {
+  content:"";position:absolute;top:-1px;bottom:-1px;width:19px;z-index:-1;
+  background:var(--lane);mask:var(--kf-seam) center / 100% 100%;
+}
+.kf__event::before {right:calc(100% - 2px)}
+.kf__event::after {left:calc(100% - 2px);transform:rotate(180deg)}
+.kf__weapon,.kf__modifier {
+  display:block;object-fit:contain;flex:none;filter:brightness(0) invert(97%);
+}
+.kf__weapon {height:24px;width:68px}
+.kf__weapon.is-compact {width:48px}
+.kf__weapon.is-utility {width:29px}
+.kf__modifier {width:21px;height:21px}
+.kf__modifier--headshot {width:24px;height:24px}
+.kf__modifier--throughSmoke {filter:brightness(0) invert(97%) drop-shadow(0 0 .45px #f8f8ff)}
+.kf__marks {display:flex;align-items:center;gap:2px}
+.kf__marks.is-dense {display:grid;grid-template-rows:repeat(2,17px);grid-auto-flow:column;gap:1px 3px}
+.kf__marks.is-dense .kf__modifier {width:18px;height:18px}
+.kf__count {
+  flex:none;min-width:43px;padding:0 10px 0 12px;background:var(--badge);
+  font-size:18px;letter-spacing:.1px;position:relative;isolation:isolate;
+}
+.kf__count::after {
+  content:"";position:absolute;left:calc(100% - 2px);top:-1px;bottom:-1px;width:19px;
+  mask:var(--kf-seam) center / 100% 100%;background:inherit;transform:rotate(180deg);
+}
+.kf__count + .kf__participants {padding-left:24px}
+.kf__surface.is-tight .kf__name--killer {font-size:18px}
+.kf__surface.is-tight .kf__name--victim {font-size:17px}
+.kf__surface.is-tight .kf__participants {gap:6px;padding-right:17px}
+.kf__surface.is-tight .kf__assist {gap:5px;min-width:52px}
+.kf__surface.is-tight .kf__assist .kf__name {font-size:15px}
+.kf__surface.is-tight .kf__weapon:not(.is-utility,.is-compact) {width:57px}
+.kf__entry--streak .kf__count b {animation:kf-count .4s cubic-bezier(.18,.8,.28,1) backwards}
+.kf__entry.is-leaving .kf__surface {animation:kf-leave .21s cubic-bezier(.45,0,.85,.55) both}
+@keyframes kf-enter {
+  from {opacity:0;transform:translate3d(24px,0,0)}
+  44% {opacity:1}
+  to {opacity:1;transform:none}
+}
+@keyframes kf-count {from{transform:translateY(7px)}55%{transform:translateY(-1px)}to{transform:none}}
+@keyframes kf-leave {to{opacity:0;transform:translate3d(15px,0,0)}}
+@media(prefers-reduced-motion:reduce) {
+  .kf__surface,.kf__entry.is-leaving .kf__surface,.kf__entry--streak .kf__count b {animation:none;transition:none}
+}
+
+/* The overlay stays fully transparent until the radar has a real map name. */
+body:not(.hud-data-ready) .md3-radar,
+body:not(.hud-data-ready) .ct-group,
+body:not(.hud-data-ready) .t-group,
+body:not(.hud-data-ready) .cc-wrapper,
+body:not(.hud-data-ready) .sb,
+body:not(.hud-data-ready) .kf,
+body:not(.hud-data-ready) .md3-stats-board {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}

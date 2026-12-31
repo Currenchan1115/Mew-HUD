@@ -1,0 +1,51 @@
+/* Keep the center of the stage free of controls even when framing a corner. */
+.le-root .le-stage .lp-footer{gap:8px;min-height:30px}
+.le-root .lp-footer button.mw-choice{background:var(--plate);font-size:13px;min-height:30px;height:30px;width:auto;flex:none;gap:2px;padding:0 8px 0 12px;color:var(--text)}
+.le-root .lp-footer button.mw-choice[aria-expanded=true]{background:var(--accent);color:var(--ink)}
+.le-root .lp-footer button.mw-choice strong{font-size:inherit;font-weight:700}
+.le-root .lp-footer button.mw-choice .material-symbols-rounded{font-size:17px}
+.lp-map{width:42px;height:24px;background:var(--high);border-radius:4px}
+.le-root .le-stage .lp-footer button.dc-zoom:has(.lp-map){min-height:30px;padding-left:6px;border-radius:8px 18px 18px 8px}
+.lp-line{position:absolute;pointer-events:none;z-index:10;background:#feedaa;box-shadow:0 0 1px #453c26}
+.lp-line span{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#fff1c5;padding:2px 5px;border-radius:5px;font-size:11px;line-height:13px;color:#3e3420;font-weight:770}
+.le-root .lp-group .le-axes button{flex:1;background:var(--plate);padding:0 2px;gap:3px;font-size:13px}
+.le-root .lp-group .le-axes button .material-symbols-rounded{font-size:18px}
+.le-root .lp-group .le-axes button:hover{background:var(--high)}
+.ar-dialog .lp-save,.ar-dialog .lp-list>div{display:flex;gap:5px;align-items:center}
+.ar-dialog .lp-save input{min-width:0;flex:1;border:0;border-radius:18px;background:var(--plate);color:var(--text);font:inherit;padding:0 15px;height:44px}
+.ar-dialog .lp-save button{background:var(--key);color:var(--on)}
+.ar-dialog .lp-save button:enabled:hover{background:color-mix(in oklab,var(--key) 83%,var(--text))}
+.ar-dialog .lp-list{display:grid;gap:4px;overflow:auto}
+.ar-dialog .lp-list>div{background:var(--plate);border-radius:8px;padding:6px}
+.ar-dialog .lp-list>div:first-child{border-radius:20px 20px 8px 8px}
+.ar-dialog .lp-list>div:last-child{border-radius:8px 8px 20px 20px}
+.ar-dialog .lp-list>div:only-child{border-radius:20px}
+.ar-dialog .lp-list>div>button:first-child{flex:1;justify-content:flex-start;min-width:0;border-radius:15px;height:51px}
+.ar-dialog .lp-list svg{width:72px;flex:none;background:var(--high);border-radius:8px}
+.ar-dialog .lp-list svg rect:first-child{fill:transparent}
+.ar-dialog .lp-list strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-dialog .lp-list small{margin-left:auto;color:var(--sub)}
+.ar-dialog .lp-list button.lp-delete{background:var(--md-sys-color-error-container);color:var(--md-sys-color-on-error-container)}
+.ar-dialog .lp-list+small,.ar-dialog .lp-save+small{color:var(--sub);padding:0 8px}
+@media (max-width:930px){
+  .le-root .lp-footer .lp-hint{display:none}
+  .le-root .le-top button.lp-reset{font-size:0;padding:0;gap:0;width:36px}
+  .le-root .le-top .le-tools button{width:34px;min-height:35px}
+  .le-root .le-top button.le-save{min-width:95px}
+  .le-root .le-top .le-back{padding:0 8px}
+  .le-root .le-stage .le-panels button{padding:0 10px}
+}
+@media(max-width:760px){
+  .le-root .lp-group .le-axes button{font-size:12px}
+}
+
+.le-controls .lp-opacity{gap:9px;margin:6px 0}
+.le-controls .lp-opacity strong{white-space:nowrap;font-size:14px;flex:none}
+.le-controls .lp-opacity .le-value{flex-basis:68px;gap:3px}
+.le-controls .lp-opacity input[type=range]{min-width:28px}
+.le-controls .lp-opacity input::placeholder{color:var(--sub)}
+@media(max-width:865px){
+  .le-controls .lp-opacity{gap:7px;padding:0}
+  .le-controls .lp-opacity strong{font-size:12px}
+  .le-controls .lp-opacity .le-value{flex-basis:58px;padding:0 6px}
+}

@@ -1,0 +1,350 @@
+{
+ "应用更新": [
+  "App updates",
+  "アプリの更新",
+  "Обновления приложения",
+  "Mises à jour de l’application"
+ ],
+ "静默更新": [
+  "Silent updates",
+  "サイレント更新",
+  "Тихое обновление",
+  "Mise à jour silencieuse"
+ ],
+ "提醒我": [
+  "Notify me",
+  "通知する",
+  "Уведомлять",
+  "Me prévenir"
+ ],
+ "手动检查": [
+  "Check manually",
+  "手動で確認",
+  "Проверять вручную",
+  "Vérification manuelle"
+ ],
+ "启动时检查，有新版本时提醒我": [
+  "Check at startup and notify me when an update is available",
+  "起動時に確認し、新しいバージョンがあれば通知",
+  "Проверять при запуске и сообщать о новых версиях",
+  "Vérifier au démarrage et me prévenir si une mise à jour est disponible"
+ ],
+ "空闲时自动下载，完全退出应用时安装": [
+  "Download automatically when idle and install when the app fully exits",
+  "待機中に自動でダウンロードし、アプリの完全終了時にインストール",
+  "Загружать при простое и устанавливать при полном выходе из приложения",
+  "Télécharger automatiquement en période d’inactivité et installer à la fermeture complète de l’application"
+ ],
+ "仅在点击检查更新时连接服务器": [
+  "Connect only when you click Check for updates",
+  "「更新を確認」をクリックしたときだけサーバーに接続",
+  "Подключаться к серверу только по нажатию «Проверить обновления»",
+  "Se connecter au serveur uniquement en cliquant sur « Rechercher des mises à jour »"
+ ],
+ "检查更新": [
+  "Check for updates",
+  "更新を確認",
+  "Проверить обновления",
+  "Rechercher des mises à jour"
+ ],
+ "正在检查更新": [
+  "Checking for updates",
+  "更新を確認中",
+  "Проверка обновлений",
+  "Recherche de mises à jour"
+ ],
+ "已是最新版本": [
+  "Up to date",
+  "最新バージョンです",
+  "Установлена последняя версия",
+  "À jour"
+ ],
+ "正在下载": [
+  "Downloading",
+  "ダウンロード中",
+  "Загрузка",
+  "Téléchargement"
+ ],
+ "等待空闲时下载": [
+  "Waiting for idle time to download",
+  "待機状態になり次第ダウンロード",
+  "Загрузка начнётся при простое",
+  "Téléchargement dès que l’application sera inactive"
+ ],
+ "退出时安装": [
+  "Install on exit",
+  "終了時にインストール",
+  "Установить при выходе",
+  "Installer à la fermeture"
+ ],
+ "重启并安装": [
+  "Restart and install",
+  "再起動してインストール",
+  "Перезапустить и установить",
+  "Redémarrer et installer"
+ ],
+ "正在准备安装": [
+  "Preparing to install",
+  "インストールを準備中",
+  "Подготовка к установке",
+  "Préparation de l’installation"
+ ],
+ "已跳过此版本": [
+  "Version skipped",
+  "このバージョンはスキップ済みです",
+  "Версия пропущена",
+  "Version ignorée"
+ ],
+ "已跳过 v{0}": [
+  "Skipped v{0}",
+  "v{0} はスキップ済み",
+  "Версия v{0} пропущена",
+  "Version v{0} ignorée"
+ ],
+ "上次检查 · {0}": [
+  "Last checked · {0}",
+  "前回の確認 · {0}",
+  "Последняя проверка · {0}",
+  "Dernière vérification · {0}"
+ ],
+ "尚未检查": [
+  "Not checked yet",
+  "未確認",
+  "Проверок ещё не было",
+  "Aucune vérification"
+ ],
+ "开发版": [
+  "Development build",
+  "開発版",
+  "Версия для разработки",
+  "Version de développement"
+ ],
+ "开发版不下载更新，可前往 GitHub 查看正式版本。": [
+  "Development builds don’t download updates. See GitHub for official releases.",
+  "開発版では更新をダウンロードしません。正式版は GitHub で確認できます。",
+  "Сборка для разработки не загружает обновления. Официальные версии доступны на GitHub.",
+  "La version de développement ne télécharge pas les mises à jour. Consultez les versions officielles sur GitHub."
+ ],
+ "下载更新": [
+  "Download update",
+  "更新をダウンロード",
+  "Скачать обновление",
+  "Télécharger la mise à jour"
+ ],
+ "取消下载": [
+  "Cancel download",
+  "ダウンロードを中止",
+  "Отменить загрузку",
+  "Annuler le téléchargement"
+ ],
+ "更新详情": [
+  "Update details",
+  "更新の詳細",
+  "Сведения об обновлении",
+  "Détails de la mise à jour"
+ ],
+ "查看更新": [
+  "View update",
+  "更新を表示",
+  "Открыть обновление",
+  "Voir la mise à jour"
+ ],
+ "更新内容": [
+  "What’s new",
+  "更新内容",
+  "Что нового",
+  "Nouveautés"
+ ],
+ "在后台下载": [
+  "Download in background",
+  "バックグラウンドでダウンロード",
+  "Загрузить в фоне",
+  "Télécharger en arrière-plan"
+ ],
+ "稍后提醒": [
+  "Remind me later",
+  "後で通知",
+  "Напомнить позже",
+  "Me le rappeler plus tard"
+ ],
+ "收起更新": [
+  "Collapse update",
+  "更新情報を折りたたむ",
+  "Свернуть обновление",
+  "Réduire les détails"
+ ],
+ "关闭 HUD 并解除播出锁后才能重启安装。": [
+  "Close the HUD and release the on-air lock before restarting to install.",
+  "再起動してインストールするには、HUD を閉じて送出ロックを解除してください。",
+  "Перед перезапуском для установки закройте HUD и снимите блокировку эфира.",
+  "Fermez le HUD et déverrouillez la diffusion avant de redémarrer pour installer la mise à jour."
+ ],
+ "保存好当前工作后，重启 Mew HUD 完成安装。": [
+  "Save your work, then restart Mew HUD to finish installing.",
+  "作業内容を保存し、Mew HUD を再起動してインストールを完了してください。",
+  "Сохраните изменения и перезапустите Mew HUD для завершения установки.",
+  "Enregistrez votre travail, puis redémarrez Mew HUD pour terminer l’installation."
+ ],
+ "重启前请保存未提交的修改。": [
+  "Save any pending changes before restarting.",
+  "再起動前に変更を保存してください。",
+  "Сохраните изменения перед перезапуском.",
+  "Enregistrez vos modifications avant de redémarrer."
+ ],
+ "网络连接失败，请稍后重试。": [
+  "Network connection failed. Try again later.",
+  "ネットワークに接続できません。しばらくしてから再試行してください。",
+  "Не удалось подключиться к сети. Повторите попытку позже.",
+  "Échec de la connexion réseau. Réessayez plus tard."
+ ],
+ "可用空间不足，请清理磁盘后重试。": [
+  "Not enough disk space. Free up space and try again.",
+  "ディスクの空き容量が不足しています。容量を確保して再試行してください。",
+  "Недостаточно места на диске. Освободите место и повторите попытку.",
+  "Espace disque insuffisant. Libérez de l’espace et réessayez."
+ ],
+ "暂时无法读取版本信息。": [
+  "Version information is temporarily unavailable.",
+  "現在、バージョン情報を取得できません。",
+  "Сведения о версии временно недоступны.",
+  "Les informations de version sont temporairement indisponibles."
+ ],
+ "检查失败": [
+  "Check failed",
+  "確認に失敗しました",
+  "Ошибка проверки",
+  "Échec de la vérification"
+ ],
+ "下载失败": [
+  "Download failed",
+  "ダウンロードに失敗しました",
+  "Ошибка загрузки",
+  "Échec du téléchargement"
+ ],
+ "正在校验": [
+  "Verifying",
+  "検証中",
+  "Проверка файла",
+  "Vérification du fichier"
+ ],
+ "约 {0} 分钟": [
+  "About {0} min",
+  "約 {0} 分",
+  "Около {0} мин",
+  "Environ {0} min"
+ ],
+ "约 {0} 秒": [
+  "About {0} sec",
+  "約 {0} 秒",
+  "Около {0} с",
+  "Environ {0} s"
+ ],
+ "版本 {0}": [
+  "Version {0}",
+  "バージョン {0}",
+  "Версия {0}",
+  "Version {0}"
+ ],
+ "重新检查": [
+  "Check again",
+  "再確認",
+  "Проверить снова",
+  "Revérifier"
+ ],
+ "新版本可用": [
+  "Update available",
+  "新しいバージョンがあります",
+  "Доступна новая версия",
+  "Nouvelle version disponible"
+ ],
+ "后台下载中": [
+  "Downloading in background",
+  "バックグラウンドでダウンロード中",
+  "Фоновая загрузка",
+  "Téléchargement en arrière-plan"
+ ],
+ "回到托盘不会安装更新。": [
+  "Minimizing to the tray won’t install the update.",
+  "タスクトレイに格納するだけでは更新はインストールされません。",
+  "При сворачивании в трей обновление не установится.",
+  "La réduction dans la zone de notification n’installe pas la mise à jour."
+ ],
+ "自动检查": [
+  "Automatic checks",
+  "自動確認",
+  "Автопроверка",
+  "Vérification automatique"
+ ],
+ "正在等待安装": [
+  "Waiting to install",
+  "インストール待ち",
+  "Ожидание установки",
+  "En attente d’installation"
+ ],
+ "已暂停自动下载": [
+  "Automatic downloads paused",
+  "自動ダウンロードを一時停止中",
+  "Автозагрузка обновлений приостановлена",
+  "Téléchargement automatique suspendu"
+ ],
+ "重启管理台后可使用新版更新设置。": [
+  "Restart the dashboard to use the new update settings.",
+  "新しい更新設定を使用するには、管理画面を再起動してください。",
+  "Перезапустите панель управления, чтобы использовать новые настройки обновлений.",
+  "Redémarrez la console pour utiliser les nouveaux réglages de mise à jour."
+ ],
+ "当前版本": [
+  "Current version",
+  "現在のバージョン",
+  "Текущая версия",
+  "Version actuelle"
+ ],
+ "已就绪": [
+  "Ready",
+  "準備完了",
+  "Готово",
+  "Prêt"
+ ],
+ "继续下载": [
+  "Resume download",
+  "ダウンロードを再開",
+  "Продолжить загрузку",
+  "Reprendre le téléchargement"
+ ],
+ "下载并安装": [
+  "Download and install",
+  "ダウンロードしてインストール",
+  "Скачать и установить",
+  "Télécharger et installer"
+ ],
+ "取消退出时安装": [
+  "Cancel scheduled install",
+  "終了時のインストールを取り消す",
+  "Отменить установку при выходе",
+  "Annuler l’installation à la fermeture"
+ ],
+ "重启安装": [
+  "Restart & install",
+  "再起動して更新",
+  "Установить",
+  "Redémarrer et installer"
+ ],
+ "退出时自动安装": [
+  "Installing on exit",
+  "終了時に自動で更新",
+  "Установка при выходе",
+  "Installation à la fermeture"
+ ],
+ "更新将在后台继续": [
+  "Download continues in the background",
+  "バックグラウンドで続行します",
+  "Загрузка продолжится в фоне",
+  "Téléchargement en arrière-plan"
+ ],
+ "查看版本记录": [
+  "Release notes",
+  "リリースノート",
+  "История версий",
+  "Notes de version"
+ ]
+}

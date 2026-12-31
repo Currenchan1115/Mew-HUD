@@ -1,0 +1,30 @@
+/* Latin only. Retain the original CJK weights and the Material Symbols ligatures. */
+@font-face {
+  font-family: 'Google Sans Flex Round';
+  src: url('/fonts/GoogleSansFlex-Round.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 640 910;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+1E00-1FFF, U+2000-206F, U+20AC, U+2122;
+}
+:root {
+  --console-ui: 'Google Sans Flex Round', 'Resource Han Rounded CN', 'Microsoft YaHei UI', sans-serif;
+}
+html body #root,
+html body #root :where(*):not(.material-symbols-rounded, .ps-scenery *),
+html body > :not(#root, .material-symbols-rounded),
+html body > :not(#root) :not(.material-symbols-rounded) {
+  font-family: var(--console-ui) !important;
+}
+html body #root .material-symbols-rounded,
+html body .material-symbols-rounded {
+  font-family: 'Material Symbols Rounded' !important;
+}
+html body .m3-app main.md3e-main.m3-players-main {
+  display: block !important;
+}
+.ar-root .bd-clubs button span.material-symbols-rounded,
+.bd-desk :is(header, footer) span.material-symbols-rounded,
+.ar-root .bd-all span.material-symbols-rounded {
+  font-size: 21px;
+}

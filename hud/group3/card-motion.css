@@ -1,0 +1,369 @@
+/* The defaults match the blue team seed before its HCT palette is ready. */
+:root {
+  --team-seed: #0b79ff;
+  --team-primary: #5084e4;
+  --team-soft: #c5cce0;
+  --team-bright: #e9edff;
+  --team-ink: #bbd9ff;
+  --team-stat-ink: #84aee3;
+  --team-bg: #1f1f23;
+  --team-shadow: #1d5dbe;
+  --team-trail: #97b0e9;
+  --team-surface: color-mix(in oklab, var(--team-bg) 77%, var(--team-shadow));
+  --team-header: color-mix(in oklab, var(--team-shadow) 78%, var(--team-seed));
+}
+@property --flash-alpha {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --death-tail {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+body {
+  --motion-duration: 1000ms;
+  --motion-curve: cubic-bezier(.22, 1, .36, 1);
+}
+.card, .surface-frost {
+  mask-image: linear-gradient(var(--death-tail-direction, to right), #000 65%, rgb(0 0 0 / var(--death-tail)) 91%);
+  transition: --death-tail var(--motion-duration) var(--motion-curve);
+}
+.ace-scene {
+  --glass-opacity: 80%;
+  --glass-tint: color-mix(in srgb, var(--team-surface) var(--glass-opacity), transparent);
+  --glass-sheen: rgb(255 255 255 / .15);
+  --glass-rim: rgb(255 255 255 / .18);
+  --glass-ink: var(--team-ink);
+  --glass-stat: var(--team-stat-ink);
+  --glass-track: color-mix(in srgb, var(--team-surface) 66%, transparent);
+  --glass-money: #72ffa4;
+  --header-color: var(--team-header);
+  --death-surface: color-mix(in oklab, var(--team-shadow) 30%, #171b23);
+  --death-ink: color-mix(in oklab, var(--team-ink) 39%, #b1b6bf);
+  --death-stat: color-mix(in oklab, var(--team-stat-ink) 42%, #939aa4);
+  --death-money: color-mix(in oklab, var(--glass-money) 21%, var(--death-ink));
+}
+.card {
+  color: var(--glass-ink);
+  isolation: isolate;
+  border-radius: 8px;
+  transition: --death-tail var(--motion-duration) var(--motion-curve),
+    color var(--motion-duration) var(--motion-curve);
+}
+.ace-scene:has(.card[data-glass="dark"]) { --glass-opacity: 40%; }
+/* Glass finish adapted from codebykay101's Uiverse card. The backdrop sits
+   outside the masked 3D scene so it can sample the document behind it. */
+.surface-frost {
+  position: absolute; top: 0; left: 0;
+  width: 181px; height: 49px; zoom: var(--card-scale, 3);
+  border-radius: 8px; pointer-events: none;
+}
+.surface-frost:has(+ .ace-scene .card[data-dead]) { --death-tail: 0; }
+.surface-frost:has(+ .ace-scene .card[data-glass="dark"]) { backdrop-filter: blur(3.33px) saturate(1.14); }
+/* The card clips the texture and glass together. Only keep a radius
+   on the inset glass rim, where the stroke itself must curve. */
+.card .surface { background-color: var(--glass-tint); border-radius: 0; }
+.card[data-glass="dark"] .surface::after {
+  content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 .45px var(--glass-rim);
+}
+.card[data-glass="dark"] .surface {
+  background-image: linear-gradient(var(--glass-sheen), transparent 92%);
+}
+.card .header {
+  background:var(--glass-track);
+  container-type:inline-size;
+  clip-path:inset(0 round var(--health-corners,6px));mask-image:linear-gradient(#000,#000);
+  border-radius:0;
+  overflow:clip;
+}
+.card .money { color: var(--glass-money); }
+.hud-gear-color { flood-color: var(--glass-ink); }
+.hud-stat-color { flood-color: var(--glass-stat); }
+.hud-texture-color { flood-color: color-mix(in oklab, var(--glass-stat) 36%, #b8bfca); }
+.hud-fire-color { flood-color: var(--team-primary); }
+.hud-fire-highlight { flood-color: var(--team-bright); }
+.hud-gear-color, .hud-stat-color, .hud-texture-color {
+  transition: flood-color calc(var(--motion-duration) * .65) ease-in-out;
+}
+.weapon img, .armor img, .gear img, [data-slot="flash"] img, img:is([data-slot="smoke"], [data-slot="frag"], [data-slot="utility"], [data-slot="utility2"]) {
+  filter: url(#hud-gear-ink);
+}
+.card .stat-icon { filter: url(#hud-stat-ink); }
+.card .pattern img { filter: url(#hud-texture-ink); }
+.gear img { filter:brightness(0) invert(1); }
+.card .fan-card > path { fill: var(--glass-stat); }
+.card .fan-card > path {
+  transition: fill calc(var(--motion-duration) * .65) ease-in-out;
+}
+.emblem-strokes { stroke: var(--death-stat); }
+.emblem-strike { stroke: var(--death-ink); }
+.card [data-slot] { opacity: .75; transition: opacity calc(var(--motion-duration) * .2) ease-out; }
+.card [data-slot]:not([data-slot="weapon"],[data-slot="gear"],[data-held]) {
+  opacity: var(--utility-opacity, .75);
+}
+.card [data-slot][data-held] { opacity: 1; }
+.health-trail { position: absolute; inset: 0; pointer-events: none; }
+.health-trail > div {
+  height: 100%; width: 0; border-radius: 6px;
+  background: color-mix(in oklab, var(--header-color) 56%, var(--team-ink));
+}
+/* Keep the moving end round, flatten it where it meets the track. */
+.card :is(.health-fill,.health-trail > div) {
+  --tip:clamp(0px,100cqw - 100%,6px);
+  border-radius:0 var(--tip) var(--tip) 0;
+}
+:root[data-card-side="right"] .card :is(.health-fill,.health-trail > div) {
+  border-radius:var(--tip) 0 0 var(--tip);
+}
+.health-fill { position: relative; z-index: 1; height: 100%; width: 100%; background: var(--header-color); opacity: .72; }
+.card .health { top: 1.75px; height: 16px; line-height: 16px; display: flex; justify-content: flex-end; }
+.combat-stat { top: 18px; width: 32.5px; height: 16px; }
+.combat-kills { --card-x: 0px; }
+.combat-deaths { --card-x: 32px; }
+.combat-stat .stat-icon { position: absolute; left: 0; top: 0; }
+.combat-stat [data-number] {
+  position: absolute; top: 2px; left: 16.5px; width: 16px;
+  text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.name { max-width: 78px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card > [data-number] { white-space: nowrap; }
+.rolling-digit {
+  display: inline-block; position: relative; overflow: clip; vertical-align: bottom; text-align: center;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+.rolling-digit > span { display: block; }
+.rolling-digit > span + span { position: absolute; inset: 0; }
+.card .portrait img.custom {
+  inset: 0; width: 100%; height: 100%; object-fit: contain;
+}
+.weapon img { left: 0; }
+.weapon img:not([src$="imgSelectedItems3.svg"]) {
+  inset: 0; width: 47px; height: 14px; object-fit: contain;
+}
+.armor {
+  --card-x: 133.5625px;
+  top: 4.3125px; width: 10.875px; height: 11.3125px; opacity: .78;
+  transition: left var(--motion-duration) var(--motion-curve),
+    right var(--motion-duration) var(--motion-curve),
+    opacity var(--motion-duration) var(--motion-curve);
+}
+.card[data-hp-digits="2"] .armor { --card-x: 140.0425px; }
+.card[data-hp-digits="1"] .armor { --card-x: 149.7865px; }
+.armor img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gear { --card-x: 113px; top: 33px; width: 16px; height: 16px; overflow: clip; }
+.gear img { position: absolute; inset: 0; width: 14.2222px; height: 14.2222px; }
+.gear img[src$="img10DefusePliers1.svg"] { width: 16px; height: 16px; }
+[data-slot="utility"] { width: 14.2222px; height: 14.2222px; }
+.flash-count {
+  position: absolute; top: 7px; right: 2.56px; padding: 0 1px;
+  font-size: 5px; line-height: 6px; border-radius: 2px; background: var(--team-surface); color: var(--team-ink);
+}
+:root[data-card-side="right"] .card .flash-count:not([hidden]) {
+  left: 2px; right: auto;
+  width: 5px; height: 6px; padding: 0;
+  display: grid; place-items: center;
+  font-family: MewFredoka, MewHan, "Microsoft YaHei", sans-serif;
+  transform-origin: center;
+}
+.kill-mark { --card-x: 46px; top: 31px; width: 34px; height: 17px; }
+.kill-mark img, .kill-mark svg {
+  position: absolute; inset: 0; width: 34px; height: 17px; overflow: visible;
+  transform-origin: 50% 85%;
+}
+.fan-card { transform-box: fill-box; transform-origin: center 88%; }
+.card .header, .card .health, .card .portrait, .card [data-number] {
+  transition: opacity var(--motion-duration) var(--motion-curve),
+    color var(--motion-duration) var(--motion-curve),
+    filter var(--motion-duration) var(--motion-curve),
+    background-color var(--motion-duration) var(--motion-curve);
+}
+.card .health-fill { transition: background-color calc(var(--motion-duration) * .72) ease-in-out; }
+.card .pattern { transition: opacity calc(var(--motion-duration) * .62) ease-out; }
+.card .surface { transition: background-color var(--motion-duration) var(--motion-curve); }
+.card[data-dead] {
+  --death-tail: 0;
+  --glass-tint: color-mix(in srgb, var(--death-surface) var(--glass-opacity), transparent);
+  --glass-ink: var(--death-ink);
+  --glass-stat: var(--death-stat);
+  --glass-money: var(--death-money);
+}
+.card[data-glass="dark"][data-dead] :is(.name, [data-number]) {
+  text-shadow: 0 .35px 1px rgb(16 22 32 / .55);
+}
+.card[data-glass="dark"][data-dead] .death-emblem {
+  filter: drop-shadow(0 .4px .8px rgb(16 22 32 / .64));
+}
+.card[data-dead] .portrait { opacity: .75; filter: saturate(.23) brightness(.92); }
+.card[data-dead] :is(.header, .health, .armor) { opacity: 0; }
+.card[data-dead] :is(.weapon, [data-slot]) { visibility: hidden; }
+
+.drop-field {
+  position: absolute; top: 0; left: 0;
+  width: 181px; height: 85px; overflow: clip;
+  zoom: var(--card-scale, 3); pointer-events: none;
+  mask-image: linear-gradient(#000 89%, transparent);
+}
+.drop-field:empty { display: none; }
+.drop-trails { position: absolute; inset: 0; width: 100%; height: 100%; }
+.drop-piece { position: absolute; will-change: transform, opacity; }
+.drop-piece > * {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+}
+.drop-field .flash-count { font-family: MewFredoka, MewHan, "Microsoft YaHei", sans-serif; color: var(--team-ink); }
+.portrait-photo {
+  position: absolute; inset: 0;
+  mask-image: linear-gradient(to bottom, #000 70%, rgb(0 0 0 / .8) 83%, transparent 100%);
+}
+.portrait-flash {
+  opacity: var(--flash-alpha);
+  transition: var(--flash-transition, none);
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+.flash > img { left: 2.888889px; }
+.card [data-slot="flash"], .card [data-slot="smoke"],
+.card [data-slot="frag"], .card [data-slot="utility"], .card [data-slot="utility2"] {
+  transition: left var(--motion-duration) var(--motion-curve),
+    right var(--motion-duration) var(--motion-curve),
+    opacity calc(var(--motion-duration) * .2) ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { --motion-duration: 0ms !important; }
+  .portrait-flash { transition: none; }
+}
+.rolling-digit .digit-measure {
+  position: absolute; inset: auto; width: max-content; visibility: hidden; pointer-events: none;
+}
+
+.death-emblem {
+  position: absolute; --card-x: 113px; top: 4.5px; width: 52px; height: 40px;
+  pointer-events: none;
+}
+.death-emblem[hidden] { display: none; }
+.death-emblem svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.emblem-stroke { stroke-dasharray: 1; }
+.emblem-strike { opacity: 0; }
+.emblem-strokes, .emblem-strike { transform-box: view-box; transform-origin: center; }
+
+.card > .portrait-fx {
+  --portrait-fx-color: var(--team-primary);
+  --portrait-fx-light: color-mix(in oklab, var(--team-bright) 75%, var(--team-trail));
+  bottom: 0;
+  width: 125px;
+  z-index: 2;
+}
+.card > .portrait-fx-smoke {
+  --card-x: 37px;
+  width: 119px;
+  height: 27px;
+  z-index: 0;
+}
+.card > .portrait-fx-fire-gif {
+  --card-x: 32.5px;
+  width: 116px;
+  height: 116px;
+  bottom: -19px;
+  z-index: 0;
+  filter: url(#hud-fire-ink);
+}
+.card > .portrait-fx-fire-gif[data-active] { opacity: .6; }
+
+/* Position right-side artwork directly. Reflecting the entire live face
+   made Chromium resample static text and portraits during child animations. */
+.card > :is(.name, .health, .armor, .combat-stat, .money, .money-icon, .kill-mark, .death-emblem, [data-slot], .portrait-fx) {
+  left: var(--card-x);
+}
+:root[data-card-side="right"] .card > :is(.name, .health, .armor, .combat-stat, .money, .money-icon, .kill-mark, .death-emblem, [data-slot], .portrait-fx) {
+  left: auto;
+  right: var(--card-x);
+}
+:root[data-card-side="right"] .card { --death-tail-direction: to left; }
+:root[data-card-side="right"] .name { text-align: right; }
+:root[data-card-side="right"] .card .health {
+  justify-content: flex-start;
+  mask-position: right -115px top 0;
+}
+:root[data-card-side="right"] .card :is(.health-fill, .health-trail > div) { margin-left: auto; }
+:root[data-card-side="right"] .card .combat-kills { --card-x: 32px; }
+:root[data-card-side="right"] .card .combat-deaths { --card-x: 0px; }
+:root[data-card-side="right"] .card .portrait img:not(.custom) { left: 2.82926px; }
+:root[data-card-side="right"] .card .portrait-fx { transform-origin: center; }
+:root[data-card-side="right"] .card .weapon img { left: calc(47px - 2 * var(--art-pivot, 23.5px)); }
+:root[data-card-side="right"] .card .gear img { left: calc(16px - 2 * var(--art-pivot, 8px)); }
+:root[data-card-side="right"] .card .flash > img { left: auto; right: 2.888889px; }
+:root[data-card-side="right"] .card .kill-mark svg { left: calc(34px - 2 * var(--art-pivot, 17px)); }
+:root[data-card-side="right"] .card > img[data-slot] {
+  translate: calc(100% - 2 * var(--art-pivot, 50%));
+}
+
+:root[data-card-side="right"] :is(.pattern, .drop-field),
+:root[data-card-side="right"] .surface-frost:not(:has(+ .ace-scene[data-ace])) { scale: -1 1; }
+/* The falling gear uses mirrored physics coordinates and upright sprites. */
+:root[data-card-side="right"] .drop-field :is(.flash-count, .weapon img, .gear img, [data-slot="flash"] img, img[data-slot]) {
+  scale: -1 1;
+  transform-origin: var(--art-pivot, 50%) 50%;
+}
+
+:root[data-mew-embed]:not([data-mew-ready]) :is(.ace-scene, .surface-frost) { visibility: hidden; }
+/* Keep the portrait over the health fill and under the card information. */
+.card > .header { z-index: 1; }
+.card > .portrait { z-index: 3; }
+.card > :is(.name, .health, .combat-stat, .money, .money-icon, .armor, .kill-mark, [data-slot], .death-emblem) { z-index: 4; }
+.card[data-calibrated-photo] .portrait img.custom {
+  inset: var(--mew-photo-y) auto auto var(--mew-photo-x);
+  width: var(--mew-photo-width); height: var(--mew-photo-height);
+  object-fit: cover; object-position: center top;
+}
+:root[data-card-side="right"] .card[data-calibrated-photo] .portrait img.custom {
+  left: auto; right: var(--mew-photo-x);
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .card[data-fall][data-dead] .portrait{
+    transition:none;animation:mew-side-portrait .82s linear;
+  }
+  .card[data-fall][data-dead] .header{
+    transition:none;animation:mew-side-rail .52s linear;transform-origin:left;
+  }
+  :root[data-card-side="right"] .card[data-fall] .header{transform-origin:right}
+  .card[data-fall][data-dead] :is(.health,.armor){transition:opacity .105s ease-out}
+  .card[data-fall][data-dead] .surface{transition:background-color .35s .13s cubic-bezier(.22,.74,.19,1)}
+  .card[data-fall][data-dead] {transition:--death-tail .41s .46s cubic-bezier(.2,.81,.2,1),color .31s ease-out}
+  .surface-frost:has(+ .ace-scene .card[data-dead][data-fall]){transition:--death-tail .41s .46s cubic-bezier(.2,.81,.2,1)}
+}
+@keyframes mew-side-portrait {
+  0%{opacity:1;translate:0 0;filter:none;animation-timing-function:cubic-bezier(.18,.72,.21,1)}
+  12%{opacity:1;translate:0 2px;filter:saturate(.2) brightness(1.06);animation-timing-function:ease-out}
+  25%,52%{opacity:1;translate:0 0;filter:saturate(.07) brightness(.98);animation-timing-function:cubic-bezier(.24,.78,.17,1)}
+  100%{opacity:.75;translate:0 0;filter:saturate(.23) brightness(.92)}
+}
+@keyframes mew-side-rail {
+  0%{opacity:1;scale:1}
+  15%{opacity:.63;scale:1 .78}
+  35%{opacity:.56;scale:1 1;animation-timing-function:cubic-bezier(.52,.04,.28,1)}
+  100%{opacity:0;scale:.03 1}
+}
+
+/* Share the rail's paper tone across texture, SVG equipment and text. */
+:root.hud-light .ace-scene {
+  --sheet:color-mix(in oklab,var(--team-primary) 16%,#fff);
+  --type:color-mix(in oklab,var(--team-primary) 24%,#0c1424);
+  --glass-opacity:94%;
+  --glass-tint:color-mix(in srgb,var(--sheet) var(--glass-opacity),transparent);
+  --glass-ink:var(--type);
+  --glass-stat:color-mix(in oklab,var(--team-primary) 42%,#0c1424);
+  --glass-track:color-mix(in oklab,var(--sheet) 78%,#fff);
+  --glass-money:#005940;
+  --header-color:color-mix(in oklab,var(--team-primary) 67%,#fff);
+  --death-surface:color-mix(in oklab,var(--sheet) 61%,#dbdce5);
+  --death-ink:color-mix(in oklab,var(--type) 75%,#737886);
+  --death-stat:var(--death-ink);
+}
+:root.hud-light .ace-scene:has(.card[data-glass="dark"]) {--glass-opacity:74%}
+:root.hud-light .card[data-glass="dark"] :is(.name,[data-number]) {text-shadow:none}
+:root.hud-light .card .gear img {
+  filter:brightness(0) invert(1) drop-shadow(0 0 .45px var(--type)) drop-shadow(0 .35px .45px var(--type));
+}

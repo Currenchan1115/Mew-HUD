@@ -1,0 +1,173 @@
+/* The small material swatch uses the same two theme pigments as the canvas. */
+.pd-body .md3e-setting-row__control:has(.pd-glass-sample) {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.pd-glass-sample {
+  width:78px;
+  height:38px;
+  display:block;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:14px;
+  background:var(--accent);
+}
+.pd-glass-sample::before, .pd-glass-sample::after {
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  width:52px;
+  height:52px;
+  left:-5px;
+  top:11px;
+  background:var(--key);
+}
+.pd-glass-sample::after { left:38px; top:-20px; background:var(--md-sys-color-tertiary) }
+.pd-glass-sample i {
+  position:absolute;
+  z-index:1;
+  inset:0 0 0 63%;
+  border-radius:12px;
+  background:var(--raised);
+  transition:inset .32s var(--ui-settle), background-color .25s, box-shadow .2s;
+}
+[data-glass] .pd-glass-sample i {
+  inset:0 0 0 30%;
+  backdrop-filter:blur(calc(var(--glass-blur) * .28));
+  background:color-mix(in srgb,var(--raised) 32%,transparent);
+  box-shadow:inset 0 1px 1px #fff8, inset 1px 0 0 #fff5;
+}
+
+/* Keep the photo, scrim and frosted surfaces separate. A transparent wallpaper
+   uses the themed canvas instead of exposing the desktop. */
+.glass-tide {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+  opacity:.31;
+  filter:blur(7px);
+  transform:scale(1.045);
+}
+.glass-tide path:first-child { opacity:.77 }
+.glass-tide path:nth-child(2) { opacity:.84 }
+:root[data-dashboard-theme='md3-monet'][data-color-mode] .m3-app.md3e-app[data-glass] {
+  --frost:blur(var(--glass-blur)) saturate(128%);
+  --glaze:color-mix(in srgb,var(--md-sys-color-surface-container-low) var(--glass-tint),transparent);
+  --glint:inset 0 1px 0 #fffc, inset 0 0 0 1px #fff6, inset 0 12px 30px -12px #fff5, 0 4px 16px #28153909;
+  --inside:color-mix(in srgb,var(--md-sys-color-surface-container) 53%,transparent);
+  --hover:color-mix(in srgb,var(--md-sys-color-surface-container-highest) 76%,transparent);
+}
+:root[data-dashboard-theme='md3-monet'][data-color-mode='dark'] .m3-app.md3e-app[data-glass] {
+  --glint:inset 0 1px 0 #ffffff24, inset 0 0 0 1px #ffffff0e, inset 0 14px 30px -14px #ffffff10, 0 4px 16px #0f081015;
+  --inside:color-mix(in srgb,var(--md-sys-color-surface-container-high) 38%,transparent);
+}
+:root[data-dashboard-theme='md3-monet'][data-color-mode] .m3-app.md3e-app[data-glass][data-wallpaper]::before {
+  background:color-mix(in srgb,var(--md-sys-color-surface) var(--glass-veil),transparent);
+}
+:root[data-dashboard-theme='md3-monet'][data-color-mode] .md3e-app[data-glass] :is(.md3e-top-app-bar,.md3e-nav-rail),
+.md3e-app[data-glass] .md3e-app-frame::after {
+  background:var(--glaze);
+  backdrop-filter:var(--frost);
+}
+
+/* Sample the wallpaper once across the rail, title bar and inside curve.
+   Independent backdrop filters clamp at their own edges and leave a seam. */
+@supports (clip-path: shape(from 0 0, hline to 100%, vline to 100%, close)) {
+  .m3-app.md3e-app[data-glass]::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background:var(--glaze);
+    backdrop-filter:var(--frost);
+    clip-path:shape(from 0 0,
+      hline to 100%, vline to var(--shell-bar),
+      hline to calc(var(--shell-rail) + var(--shell-corner)),
+      arc to var(--shell-rail) calc(var(--shell-bar) + var(--shell-corner)) of var(--shell-corner) ccw,
+      vline to 100%, hline to 0, close);
+  }
+  :root[data-dashboard-theme='md3-monet'][data-color-mode] .m3-app.md3e-app[data-glass] :is(.md3e-top-app-bar,.md3e-nav-rail) {
+    background:transparent;
+    backdrop-filter:none;
+  }
+  .md3e-app[data-glass] .md3e-app-frame::after { content:none }
+}
+
+/* Only the outer sheets sample the canvas. Rows, editors and floating menus
+   keep their own interaction states and never stack filters on every player. */
+.md3e-app[data-glass] :is(
+  .ld-side, .ld-dock, .ps-list, .ps-profile, .ps-studio, .ar-team .ar-lineup, .ar-edit,
+  .bd-desk > header, .bd-desk > footer, .bd-sheets > section,
+  .mx-library, .mx-hero, .mx-maps article:not([data-state='current']), .mx-actions,
+  .tp-left section, .tp-compose, .tp-output,
+  .le-top .le-tools, .le-stage, .le-sidebar > nav, .le-controls, .pd-index
+) {
+  background-color:var(--glaze);
+  backdrop-filter:var(--frost);
+  box-shadow:var(--glint);
+}
+/* The toolbar gap separates the view switch and the roster count. */
+.md3e-app[data-glass][data-wallpaper='visible'][data-compact='false'] .ld-toolbar .dc-mode {
+  align-self:stretch;
+  align-items:center;
+}
+.md3e-app[data-glass][data-wallpaper='visible'] .ld-status {
+  padding:0 16px;
+  align-self:stretch;
+  border-radius:24px;
+  background:var(--glaze);
+  backdrop-filter:var(--frost);
+}
+.md3e-app[data-glass] .ld-status small:empty { display:none }
+.md3e-app[data-glass] .ld-side {
+  --plate:var(--inside);
+  --tone:color-mix(in oklab,var(--hue) 15%,var(--md-sys-color-surface-container));
+}
+/* A filled opacity animation would isolate all of the settings from the wallpaper. */
+.md3e-app[data-glass] .pd-sheet { animation-fill-mode:backwards }
+.md3e-app[data-glass] .md3e-rail-connection { color:var(--md-sys-color-on-surface-variant) }
+.md3e-app[data-glass] .pd-art > div:first-of-type {
+  max-width:54%;
+  flex:0 1 auto;
+  padding:9px 16px;
+  border-radius:18px;
+  background:rgba(20,16,25,.58);
+  backdrop-filter:var(--frost);
+  box-shadow:var(--glint);
+}
+.md3e-app[data-glass] .pd-art strong { font-size:16px }
+.md3e-app[data-glass] .pd-art > div:last-child { min-width:max-content }
+@container (max-width:530px) {
+  .md3e-app[data-glass] .pd-art { flex-wrap:wrap; align-content:flex-end; gap:8px }
+  .md3e-app[data-glass] .pd-art > div:first-of-type { max-width:100% }
+}
+.md3e-app[data-glass] .pd-body {
+  --paper:var(--glaze);
+  --plate:var(--hover);
+}
+.md3e-app[data-glass] :is(.pd-body,.ui-fold-body) > :is(
+  .md3e-setting-row,.md3e-setting-block,.md3e-shortcut-row,.md3e-field-grid,
+  .md3e-color-fields,.md3e-slider-pair,.md3e-slider-field,.md3e-theme-sources,.pd-layout-launch
+), .md3e-app[data-glass] :is(.pd-mix,.pd-toggles) > div {
+  backdrop-filter:var(--frost);
+  box-shadow:var(--glint);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .md3e-app .pd-index, .md3e-app .pd-body > :is(.md3e-setting-block,.md3e-setting-row,.md3e-slider-pair,.md3e-theme-sources),
+  .md3e-app .md3e-top-app-bar, .md3e-app .md3e-nav-rail, .md3e-app::before, .md3e-app::after {
+    transition:background-color .19s, box-shadow .23s, backdrop-filter .21s;
+  }
+}
+@media (prefers-reduced-transparency:reduce), (forced-colors:active) {
+  .md3e-app[data-glass] {
+    --frost:none !important;
+    --glaze:var(--md-sys-color-surface-container-low) !important;
+    --glass-veil:100% !important;
+  }
+}

@@ -1,0 +1,215 @@
+/* Console interactions. Never interpolate pointer coordinates, sliders or photo crops. */
+:root {
+  --ui-settle: cubic-bezier(.2,.72,.22,1);
+  --ui-shift: cubic-bezier(.32,0,.12,1);
+  --ui-out: cubic-bezier(.4,0,.8,.55);
+  --ui-tones: color 145ms, background-color 155ms, border-color 155ms;
+}
+
+.ui-fold { display:grid; grid-template-rows:1fr; min-height:0; flex:none }
+.ui-fold>div { min-height:0; overflow:clip }
+.ui-fold[data-open=false] { grid-template-rows:0fr; opacity:0; visibility:hidden }
+.pd-body>.ui-fold { margin-top:-5px; align-self:start }
+.pd-body .ui-fold-body { display:grid; gap:5px; padding-top:5px }
+.pd-body .ui-fold-body>:is(.md3e-setting-row,.md3e-setting-block,.md3e-color-fields,.md3e-slider-field) {
+  border:0; background:var(--paper); border-radius:10px; padding:16px 20px;
+}
+.pd-body>.pd-layouts+.ui-fold .ui-fold-body>:first-child { border-radius:25px 25px 10px 10px }
+.ps-list>.ui-fold { margin-top:-8px }
+.ps-list .ui-fold-body { padding-top:8px }
+@container(max-width:745px) {
+  .pd-body .ui-fold-body>.md3e-setting-row { padding:10px 14px }
+  .pd-body .ui-fold-body>.md3e-setting-block { padding:15px }
+}
+.ld-seat button.ld-reset:disabled {
+  width:0; overflow:hidden; opacity:0; visibility:hidden;
+  margin-left:clamp(-20px,-1.1cqw,-8px);
+}
+
+@keyframes ui-arrive { from { opacity:0; translate:0 6px } }
+@keyframes ui-swap { from { opacity:.22; translate:var(--ui-x,0) var(--ui-y,3px) } }
+@keyframes ui-fade { from { opacity:0 } }
+@keyframes ui-select { from { opacity:.35; scale:.86 } }
+@keyframes ui-show-map { from { opacity:.35 } }
+
+.md3e-rail-destinations { position:relative; isolation:isolate }
+/* Crossfade fixed glyphs so animating FILL never reflows the rail. */
+.md3e-rail-indicator>.material-symbols-rounded { grid-area:1 / 1 }
+.md3e-rail-destinations>button:not(.is-active) .md3e-rail-indicator>.is-filled,
+.md3e-rail-destinations>button.is-active .md3e-rail-indicator>.material-symbols-rounded:not(.is-filled) { opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+
+  .md3e-rail-connection,.md3e-rail-connection>span,.md3e-hud-status-dot,.md3e-top-app-status time,
+  .window-titlebar-actions button,.m3-setup-status { transition:var(--ui-tones) }
+  .md3e-top-app-status>span:nth-child(2),.ld-saying,.m3-setup-dialog .has-message {
+    animation:ui-swap 150ms var(--ui-settle);
+  }
+  /* Anchor each fill to its own icon, including during rapid navigation. */
+  .md3e-rail-indicator { position:relative; isolation:isolate }
+  .md3e-rail-destinations>button.is-active .md3e-rail-indicator { background:transparent }
+  .md3e-rail-indicator::before {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    border-radius:inherit; background:var(--md-sys-color-primary-container);
+    opacity:0; transform:scale(.62,.92);
+    transition:opacity 130ms ease-out, transform 180ms ease-out;
+  }
+  .md3e-rail-destinations>button.is-active .md3e-rail-indicator::before {
+    opacity:1; transform:none;
+    transition:opacity 125ms ease-out, transform 310ms var(--wd-change);
+  }
+  .md3e-rail-destinations>button:active .material-symbols-rounded { scale:.94 }
+  .md3e-rail-indicator .material-symbols-rounded { transition:scale 145ms var(--ui-settle), opacity 165ms }
+  .md3e-top-app-title { animation:ui-swap 170ms var(--ui-settle) }
+  .m3-main.md3e-main>.m3-page-transition {
+    --ui-x:9px; --ui-y:0px; animation:ui-swap 235ms var(--ui-settle);
+  }
+  .m3-main.md3e-main>.m3-page-transition[data-direction=backward] { --ui-x:-9px }
+  .m3-page-transition :is(.ld-console,.mx-desk,.ps-root,.pd-root) { --ui-x:0px; --ui-y:3px }
+
+  /* Keep native dialog focus and the backdrop together through dismissal. */
+  .ar-dialog[open],.m3-setup-scrim .m3-setup-dialog {
+    animation:none; opacity:1; translate:0 0; scale:1;
+    transition:opacity 135ms, translate 215ms var(--ui-settle), scale 215ms var(--ui-settle);
+  }
+  .ar-dialog[open]::backdrop,.m3-modal-scrim.m3-setup-scrim {
+    animation:none; opacity:1; transition:opacity 155ms;
+  }
+  .ar-dialog[open][data-leaving],.m3-setup-scrim[data-leaving] .m3-setup-dialog {
+    opacity:0; translate:0 5px; scale:.993; transition:opacity 130ms, translate 140ms var(--ui-out), scale 140ms;
+  }
+  .ar-dialog[open][data-leaving]::backdrop,.m3-setup-scrim[data-leaving] {
+    opacity:0; transition-duration:140ms;
+  }
+  .ar-dialog header strong { animation:ui-swap 165ms var(--ui-settle) }
+  .m3-snackbar,.md3e-snackbar,.m3-ai-notice,.m3-search-select-menu {
+    animation:none; opacity:1; translate:0 0; transition:opacity 125ms,translate 195ms var(--ui-settle);
+  }
+  :is(.m3-snackbar,.md3e-snackbar,.m3-ai-notice,.m3-search-select-menu)[data-leaving] {
+    opacity:0; translate:0 4px; transition:opacity 120ms,translate 130ms var(--ui-out);
+  }
+  .m3-search-select-menu[data-leaving] { translate:0 -3px }
+  @starting-style {
+    .ar-dialog[open],.m3-setup-scrim .m3-setup-dialog { opacity:0; translate:0 9px; scale:.986 }
+    .ar-dialog[open]::backdrop,.m3-modal-scrim.m3-setup-scrim { opacity:0 }
+    .m3-snackbar,.md3e-snackbar,.m3-ai-notice { opacity:0; translate:0 7px }
+    .m3-search-select-menu { opacity:0; translate:0 -4px }
+  }
+  .ar-dialog :is(.ap-shell,.ld-modal,.ar-picker-list,.mx-bind) { animation:ui-swap 185ms var(--ui-settle) }
+  .ar-dialog .ap-shell { --ui-x:7px; --ui-y:0px }
+  .ld-modal[data-step=review] { --ui-x:-6px; --ui-y:0px }
+  :is(.ar-dialog,.m3-setup-dialog) :is(button,select,textarea,input):not([data-sort-id]) {
+    transition:var(--ui-tones),box-shadow 145ms,border-radius 210ms var(--ui-settle),scale 125ms var(--ui-settle),opacity 140ms;
+  }
+  :is(.ar-dialog footer,.ap-actions,.ar-segments,.ld-modes,.ld-review,.ap-list,.ar-picker-list,.mx-options,.mx-clubs) button:enabled:active { scale:.984 }
+  .ar-dialog :is(.ar-none,[role=alert]),.m3-empty-state,.m3-quick-picker-empty { animation:ui-arrive 160ms var(--ui-settle) }
+
+  /* The slot stays in place while its state, input and actions change. */
+  .ld-club .ld-cut { transition:color 230ms,width 320ms var(--ui-settle) }
+  .ld-cut path { transition:fill 230ms }
+  .ld-rounds span,.ld-ticks i,.ld-account,.ld-state { transition:var(--ui-tones), opacity 150ms }
+  .ld-ticks i[data-filled=true] { animation:ui-fade 180ms }
+  .ld-club>b,.ld-count>span { display:inline-block; font-variant-numeric:tabular-nums; animation:ui-swap 190ms var(--ui-settle) }
+  .ld-rows .ld-seat {
+    outline:3px solid transparent; outline-offset:-3px;
+    transition:background-color 155ms,outline-color 120ms,border-radius 225ms var(--ui-settle);
+  }
+  .ld-rows .ld-seat[data-drag=true] { outline-color:var(--hue) }
+  .ld-seat .ar-disc { transition:background-color 155ms,border-radius 225ms var(--ui-settle),transform 230ms var(--ui-settle) }
+  .ld-seat .ld-person :is(input,.ld-nick) { animation:ui-fade 125ms }
+  .ld-seat button.ld-reset {
+    overflow:hidden;
+    transition:width 190ms var(--ui-shift),margin-left 190ms var(--ui-shift),opacity 135ms,visibility 190ms;
+  }
+  .ld-seat .ld-state>span,.ld-dock button>.material-symbols-rounded:last-child,
+  .pd-save>span,.pd-layouts [aria-pressed=true] strong .material-symbols-rounded {
+    animation:ui-select 175ms var(--ui-settle);
+  }
+
+  /* Profile, lineup and batch tools. Preserve the existing portrait crossfade. */
+  .ps-root :is(.ps-sides,.ps-bar,.ps-compact,.ps-copy,.ps-size,.ps-filters,.ps-find,.ps-sign,.ps-save) button,
+  .ps-root :is(.ps-sync,.ps-field,.ps-life,.ps-radar>div,.bd-apply,.bd-all,.bd-title,.ar-mark,.st-handle,.m3-batch-check) {
+    transition:var(--ui-tones),opacity 150ms,box-shadow 160ms,border-radius 210ms var(--ui-settle),scale 120ms var(--ui-settle);
+  }
+  .ps-root :is(.ps-tabs,.ps-bar,.ps-sides,.ps-compact,.ps-copy,.ps-sign) button:enabled:active { scale:.97 }
+  .ps-root :is(.ps-frame iframe,.ps-drop,.ps-guides) { opacity:1; transition:opacity 140ms }
+  .ps-root .ps-frame iframe[data-ready=false],.ps-root :is(.ps-drop,.ps-guides)[data-leaving] { opacity:0 }
+  @starting-style { .ps-root :is(.ps-drop,.ps-guides) { opacity:0 } }
+  .ps-root .ps-radar { animation:ui-fade 150ms }
+  .ar-captain button span,.bd-player .material-symbols-rounded,.ar-head-main .pt-crest {
+    transition:var(--ui-tones),opacity 150ms,scale 175ms var(--ui-settle);
+  }
+  .bd-player[aria-pressed=true] .material-symbols-rounded,.ar-captain [aria-pressed=true] span,
+  .is-batch-selected .m3-batch-check span { animation:ui-select 165ms var(--ui-settle) }
+  .ps-root :is(.bd-list,.bd-desk,.ps-list,.ar-team,.ps-form) { animation:ui-swap 195ms var(--ui-settle) }
+  .ps-root .ps-records .m3-record-item .ps-crop { transition:border-radius 190ms var(--ui-settle),background-color 160ms }
+  .ps-root .bd-desk { --ui-x:7px; --ui-y:0px }
+  .ps-root .ar-person { animation-duration:260ms; animation-delay:calc(var(--i) * 15ms) }
+  @media(max-width:1050px) {
+    .ps-form[data-view=edit] .ps-profile,.ps-form[data-view=frame] .ps-studio {
+      --ui-x:-6px; --ui-y:0px; animation:ui-swap 185ms var(--ui-settle);
+    }
+    .ps-form[data-view=frame] .ps-studio { --ui-x:6px }
+  }
+
+  /* Score states, veto, swap and switching series length. */
+  .mx-team-copy { --ui-y:0px; --ui-x:9px; animation:ui-swap 225ms var(--ui-settle) }
+  .mx-team[data-side=teamB] .mx-team-copy { --ui-x:-9px }
+  .mx-desk .mx-swap:hover>span { rotate:none }
+  .mx-swap>span { transition:none }
+  .mx-points i { transition:width 235ms var(--ui-shift),background-color 155ms }
+  .mx-points b { animation:ui-swap 190ms var(--ui-settle) }
+  .mx-maps article { transition:flex 280ms var(--ui-shift),background-color 215ms,color 155ms; animation:ui-fade 195ms }
+  .mx-art .mx-scene { animation:ui-show-map 195ms var(--ui-settle) }
+  .mx-track i { transition:flex 250ms var(--ui-shift),opacity 160ms,background-color 160ms }
+  .mx-result label,.mx-track span,.mx-picks button,.mx-format button,.mx-cardbody .mx-current {
+    transition:var(--ui-tones),box-shadow 145ms,border-radius 215ms var(--ui-settle),transform 170ms var(--ui-settle);
+  }
+  .mx-cardbody .mx-current { display:grid; grid-template-columns:auto auto; justify-content:center; align-items:center }
+  .mx-cardbody .mx-current :is(b,span:not(.material-symbols-rounded)) {
+    display:block; grid-area:1/2; transition:opacity 115ms, translate 175ms var(--ui-settle);
+  }
+  .mx-cardbody .mx-current b { opacity:0; translate:0 3px }
+  .mx-cardbody .mx-current:not([aria-pressed=true]):hover span:not(.material-symbols-rounded) {
+    display:block; opacity:0; translate:0 -3px;
+  }
+  .mx-cardbody .mx-current:not([aria-pressed=true]):hover b { opacity:1; translate:none }
+  .mx-cardbody .mx-current .material-symbols-rounded { grid-area:1/1 }
+  .mx-current[aria-pressed=true] .material-symbols-rounded,.mx-picks [aria-pressed=true]>* {
+    animation:ui-select 175ms var(--ui-settle);
+  }
+  :root[data-reflow] { view-transition-name:none }
+  :is(.mx-maps,.m3-ai-editor-list)[data-reflow] { view-transition-name:console-panel }
+  .mx-maps[data-reflow] :is(article,.mx-scene) { animation:none }
+  ::view-transition-group(console-panel) { animation-duration:220ms; animation-timing-function:var(--ui-shift) }
+  ::view-transition-old(console-panel),::view-transition-new(console-panel) { animation-duration:170ms }
+  @supports (view-transition-name:match-element) {
+    .m3-ai-editor-list[data-reflow] article { view-transition-name:match-element }
+    :root[data-reflow]::view-transition-group(*) { animation-duration:205ms; animation-timing-function:var(--ui-shift) }
+    :root[data-reflow]::view-transition-old(*),:root[data-reflow]::view-transition-new(*) { animation-duration:145ms }
+  }
+
+  /* Settings and foldouts. The exit fades before the remaining space closes. */
+  .ui-fold { transition:grid-template-rows 245ms var(--ui-shift),opacity 160ms ease-out 40ms,visibility 0ms }
+  .ui-fold[data-open=false] { transition:grid-template-rows 220ms var(--ui-shift),opacity 110ms,visibility 0ms 220ms }
+  .pd-sheet { --shift:8px; animation-duration:220ms; animation-timing-function:var(--ui-settle) }
+  .pd-scroll[data-direction=backward] .pd-sheet { --shift:-8px }
+  .pd-root :is(.pd-find,.pd-save,.md3e-setting-row,.md3e-shortcut-row,.md3e-field__container,.md3e-shortcut-row .md3e-field),
+  .pd-root .md3e-segmented button {
+    transition:var(--ui-tones),box-shadow 155ms,opacity 155ms,border-radius 225ms var(--ui-settle);
+  }
+  .pd-root .pd-glyph :is(path,circle,rect) { transition:fill 175ms,stroke 175ms }
+  .pd-index nav p,.pd-find :is(button,kbd) { animation:ui-fade 155ms }
+  .m3-ai-insight-row { animation:ui-arrive 190ms var(--ui-settle) }
+  .m3-ai-check { transition:var(--ui-tones),border-radius 175ms var(--ui-settle) }
+  .m3-ai-check[aria-checked=true]>span { animation:ui-select 150ms var(--ui-settle) }
+  .m3-ai-empty,.m3-ai-analyzing { animation:ui-fade 165ms }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  :is(.md3e-app,.ar-dialog,.m3-modal-scrim,.m3-search-select-menu,.md3e-snackbar-host),
+  :is(.md3e-app,.ar-dialog,.m3-modal-scrim,.m3-search-select-menu,.md3e-snackbar-host) *,
+  .ar-dialog::backdrop,.m3-snackbar {
+    animation-duration:0s!important; animation-delay:0s!important; transition-duration:0s!important;
+    transition-delay:0s!important; scroll-behavior:auto!important;
+  }
+}

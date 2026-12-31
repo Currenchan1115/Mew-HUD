@@ -1,0 +1,2060 @@
+{
+ "播报": [
+  "Updates",
+  "速報",
+  "Сводка",
+  "Actualités"
+ ],
+ "比赛播报": [
+  "Match updates",
+  "試合速報",
+  "Новости матча",
+  "Fil du match"
+ ],
+ "数据": [
+  "Stats",
+  "データ",
+  "Статистика",
+  "Stats"
+ ],
+ "数据看点": [
+  "Stat highlights",
+  "注目データ",
+  "Ключевые цифры",
+  "Chiffres clés"
+ ],
+ "选手焦点": [
+  "Player spotlight",
+  "注目選手",
+  "В центре внимания",
+  "Joueur à suivre"
+ ],
+ "战术": [
+  "Tactics",
+  "戦術",
+  "Тактика",
+  "Tactique"
+ ],
+ "战术观察": [
+  "Tactical insights",
+  "戦術解説",
+  "Разбор тактики",
+  "Analyse tactique"
+ ],
+ "Mirage 的旧名": [
+  "Mirage’s original name",
+  "Mirage の旧名",
+  "Первое название Mirage",
+  "L’ancien nom de Mirage"
+ ],
+ "Mirage 的前身叫 cpl_strike，最初是为 CPL 赛事制作的地图。": [
+  "Mirage began as cpl_strike, a map built for CPL tournaments.",
+  "Mirage の前身は、CPL 大会用に作られた cpl_strike です。",
+  "Предшественницу Mirage, карту cpl_strike, создали для турниров CPL.",
+  "À l’origine, Mirage s’appelait cpl_strike et avait été créée pour les tournois de la CPL."
+ ],
+ "手雷破烟": [
+  "Clearing smoke with an HE",
+  "HE グレネードで煙を払う",
+  "Как рассеять дым гранатой",
+  "Dissiper la fumée avec une HE"
+ ],
+ "手雷在烟雾中爆炸时，烟雾会短暂散开。": [
+  "An HE grenade exploding inside a smoke briefly clears it.",
+  "スモークの中で HE グレネードが爆発すると、一瞬だけ煙が晴れます。",
+  "Взрыв осколочной гранаты в дыму ненадолго рассеивает его.",
+  "Une grenade HE qui explose dans la fumée la dissipe brièvement."
+ ],
+ "拆弹器": [
+  "Defuse kit",
+  "解除キット",
+  "Набор сапёра",
+  "Kit de désamorçage"
+ ],
+ "拆包需要 10 秒，带拆弹器只需 5 秒。": [
+  "Defusing takes 10 seconds, or just 5 with a kit.",
+  "爆弾の解除には通常10秒、解除キットがあれば5秒かかります。",
+  "Обезвреживание бомбы занимает 10 секунд, а с набором сапёра — всего 5.",
+  "Désamorcer la bombe prend 10 secondes, ou seulement 5 avec un kit."
+ ],
+ "CS 初代": [
+  "The original CS",
+  "初代 CS",
+  "Первая версия CS",
+  "Le premier CS"
+ ],
+ "1999 年，初代 CS 以《半衰期》模组的形式发布。": [
+  "Counter-Strike first appeared in 1999 as a Half-Life mod.",
+  "初代 CS は1999年に『Half-Life』の MOD として公開されました。",
+  "В 1999 году Counter-Strike вышла как мод для Half-Life.",
+  "Counter-Strike est sorti en 1999 sous forme de mod de Half-Life."
+ ],
+ "和": [
+  "and",
+  "と",
+  "и",
+  "et"
+ ],
+ "各有": [
+  "each have",
+  "はそれぞれ",
+  "— по",
+  "comptent chacun"
+ ],
+ "，并列全场第一。": [
+  ", tied for the match lead.",
+  "で、試合最多タイです。",
+  " — делят первое место в матче.",
+  ", à égalité en tête du match."
+ ],
+ "，全场最多。": [
+  ", the most in the match.",
+  "で、試合最多です。",
+  " — лучший результат матча.",
+  ", le meilleur total du match."
+ ],
+ "拿到全队": [
+  "scored, out of",
+  "はチーム全体の",
+  "— из командных",
+  "sur les"
+ ],
+ "次击杀中的": [
+  "team eliminations,",
+  "キル中",
+  "убийств на счету игрока",
+  "éliminations de l’équipe, en a signé"
+ ],
+ "次，占": [
+  "kills, or",
+  "キルを記録し、割合は",
+  ", или",
+  ", soit"
+ ],
+ "击杀占比": [
+  "Kill share",
+  "キル占有率",
+  "Доля убийств",
+  "Part des éliminations"
+ ],
+ "有": [
+  "has",
+  "のアシストは",
+  "—",
+  "totalise"
+ ],
+ "次助攻，比击杀多": [
+  "assists, exceeding their kills by",
+  "回で、キル数を上回った回数は",
+  "помощей, больше числа убийств на",
+  "passes décisives, dépassant son nombre d’éliminations de"
+ ],
+ "次。": [
+  ".",
+  "回です。",
+  ".",
+  "."
+ ],
+ "助攻与击杀": [
+  "Assists vs. kills",
+  "アシストとキル",
+  "Помощь и убийства",
+  "Passes et éliminations"
+ ],
+ "击杀": [
+  "Kills",
+  "キル",
+  "Убийства",
+  "Éliminations"
+ ],
+ "次击杀": [
+  "kills",
+  "キル",
+  "убийств",
+  "éliminations"
+ ],
+ "回合 MVP": [
+  "Round MVP",
+  "ラウンド MVP",
+  "MVP раунда",
+  "MVP du round"
+ ],
+ "次回合 MVP": [
+  "round MVP awards",
+  "回のラウンド MVP",
+  "наград MVP раунда",
+  "titres de MVP du round"
+ ],
+ "助攻": [
+  "Assists",
+  "アシスト",
+  "Помощь",
+  "Passes décisives"
+ ],
+ "次助攻": [
+  "assists",
+  "アシスト",
+  "помощей",
+  "passes décisives"
+ ],
+ "当前比分": [
+  "Current score",
+  "現在のスコア",
+  "Текущий счёт",
+  "Score actuel"
+ ],
+ "预估": [
+  "Estimate",
+  "予想",
+  "Прогноз",
+  "Estimation"
+ ],
+ "战术片段起点": [
+  "Tactical clip start",
+  "戦術タイムアウト用の開始位置",
+  "Начало фрагмента для тайм-аута",
+  "Début de l’extrait tactique"
+ ],
+ "起点": [
+  "Start",
+  "開始",
+  "Начало",
+  "Début"
+ ],
+ "停止试播": [
+  "Stop preview",
+  "試聴を停止",
+  "Остановить пробу",
+  "Arrêter l’écoute"
+ ],
+ "试播片段": [
+  "Preview clip",
+  "区間を試聴",
+  "Прослушать",
+  "Écouter l’extrait"
+ ],
+ "起点优先于「接着播」，按局内剩余时间淡出": [
+  "The clip start overrides Resume. Audio fades out as the timeout ends",
+  "「続きから」より開始位置を優先し、ゲーム内の残り時間に合わせてフェードアウトします",
+  "Начало фрагмента важнее режима «Продолжить». Звук затихает к концу тайм-аута",
+  "Le début de l’extrait prime sur « Reprendre ». Le son baisse en fin de pause"
+ ],
+ "，曲尾提前结束": [
+  " or sooner if the track ends",
+  "。曲が先に終わる場合はその時点で終了します",
+  " или раньше, если трек короче",
+  ", ou plus tôt si le titre se termine"
+ ],
+ "列表循环": [
+  "Loop playlist",
+  "リストをリピート",
+  "Повтор плейлиста",
+  "Boucle sur la liste"
+ ],
+ "随机播放": [
+  "Shuffle",
+  "シャッフル",
+  "Вперемешку",
+  "Lecture aléatoire"
+ ],
+ "单曲循环": [
+  "Repeat track",
+  "1曲リピート",
+  "Повтор трека",
+  "Répéter le titre"
+ ],
+ "顺序播完": [
+  "Play once in order",
+  "順番に1回再生",
+  "По порядку без повтора",
+  "Dans l’ordre, sans boucle"
+ ],
+ "取消静音": [
+  "Unmute",
+  "ミュート解除",
+  "Включить звук",
+  "Réactiver le son"
+ ],
+ "静音": [
+  "Mute",
+  "ミュート",
+  "Выключить звук",
+  "Couper le son"
+ ],
+ "音乐音量": [
+  "Music volume",
+  "音楽の音量",
+  "Громкость музыки",
+  "Volume de la musique"
+ ],
+ "打开音乐控制": [
+  "Open music controls",
+  "音楽コントロールを開く",
+  "Управление музыкой",
+  "Ouvrir le lecteur"
+ ],
+ "下一首": [
+  "Next track",
+  "次の曲",
+  "Следующий трек",
+  "Titre suivant"
+ ],
+ "等待起播": [
+  "Waiting to play",
+  "再生待ち",
+  "Ожидание запуска",
+  "En attente de lecture"
+ ],
+ "载入中": [
+  "Loading",
+  "読み込み中",
+  "Загрузка",
+  "Chargement"
+ ],
+ "淡出中": [
+  "Fading out",
+  "フェードアウト中",
+  "Затухание",
+  "Fondu en cours"
+ ],
+ "试播": [
+  "Preview",
+  "試聴",
+  "Проба",
+  "Aperçu"
+ ],
+ "正在播放": [
+  "Now playing",
+  "再生中",
+  "Сейчас играет",
+  "En lecture"
+ ],
+ "已暂停": [
+  "Paused",
+  "一時停止中",
+  "На паузе",
+  "En pause"
+ ],
+ "等待暂停": [
+  "Waiting for a timeout",
+  "タイムアウト待ち",
+  "Ожидание паузы",
+  "En attente de pause"
+ ],
+ "待播": [
+  "Queued",
+  "待機中",
+  "В очереди",
+  "En attente"
+ ],
+ "选择音乐": [
+  "Choose music",
+  "曲を選択",
+  "Выбрать музыку",
+  "Choisir la musique"
+ ],
+ "专辑封面": [
+  "Album cover",
+  "ジャケット",
+  "Обложка альбома",
+  "Pochette de l’album"
+ ],
+ "· 切换播放顺序": [
+  "· Change playback mode",
+  "· 再生モードを切り替え",
+  "· Сменить режим воспроизведения",
+  "· Changer de mode"
+ ],
+ "上一首": [
+  "Previous track",
+  "前の曲",
+  "Предыдущий трек",
+  "Titre précédent"
+ ],
+ "暂停播放": [
+  "Pause playback",
+  "再生を一時停止",
+  "Приостановить",
+  "Mettre en pause"
+ ],
+ "播放": [
+  "Play",
+  "再生",
+  "Воспроизвести",
+  "Lire"
+ ],
+ "停止并归零": [
+  "Stop and rewind",
+  "停止して先頭に戻る",
+  "Остановить и вернуть в начало",
+  "Arrêter et revenir au début"
+ ],
+ "设备": [
+  "Device",
+  "デバイス",
+  "Устройство",
+  "Périphérique"
+ ],
+ "暂停时自动播放": [
+  "Autoplay on timeout",
+  "タイムアウト時に自動再生",
+  "Музыка на паузах",
+  "Lecture auto en pause"
+ ],
+ "CT 暂停": [
+  "CT timeout",
+  "CT タイムアウト",
+  "Тайм-аут CT",
+  "Pause CT"
+ ],
+ "T 暂停": [
+  "T timeout",
+  "T タイムアウト",
+  "Тайм-аут T",
+  "Pause T"
+ ],
+ "歌单": [
+  "Playlist",
+  "プレイリスト",
+  "Плейлист",
+  "Playlist"
+ ],
+ "不播放": [
+  "Off",
+  "再生しない",
+  "Не играть",
+  "Désactivé"
+ ],
+ "· 10 秒": [
+  "· 10 s",
+  "· 10秒",
+  "· 10 с",
+  "· 10 s"
+ ],
+ "再次暂停": [
+  "Next timeout",
+  "次のタイムアウト",
+  "Следующая пауза",
+  "Pause suivante"
+ ],
+ "战术暂停按所选片段起播": [
+  "Tactical timeouts start at the selected clip",
+  "戦術タイムアウト時は指定区間から再生",
+  "При тактической паузе звучит выбранный фрагмент",
+  "En pause tactique, lire l’extrait choisi"
+ ],
+ "接着播": [
+  "Resume",
+  "続きから",
+  "Продолжить",
+  "Reprendre"
+ ],
+ "从上次中断的位置继续": [
+  "Continue where playback stopped",
+  "前回止めた位置から再生",
+  "Продолжить с места остановки",
+  "Reprendre au point d’arrêt"
+ ],
+ "换一首": [
+  "Next",
+  "次の曲",
+  "Далее",
+  "Suivant"
+ ],
+ "从本歌单换一首": [
+  "Play another track from this playlist",
+  "同じリストの別の曲を再生",
+  "Другой трек из этого плейлиста",
+  "Lire un autre titre de cette playlist"
+ ],
+ "从头播": [
+  "Restart",
+  "最初から",
+  "С начала",
+  "Au début"
+ ],
+ "从设定的起点重播": [
+  "Replay from the set start point",
+  "指定した開始位置から再生",
+  "Повторить с заданной точки",
+  "Relire depuis le début défini"
+ ],
+ "播放细节": [
+  "Playback options",
+  "再生設定",
+  "Настройки звука",
+  "Options de lecture"
+ ],
+ "s 淡入 ·": [
+  "s fade in ·",
+  "秒フェードイン ·",
+  "с нарастание ·",
+  "s en entrée ·"
+ ],
+ "s 淡出": [
+  "s fade out",
+  "秒フェードアウト",
+  "с затухание",
+  "s en sortie"
+ ],
+ "延迟": [
+  "Delay",
+  "遅延",
+  "Задержка",
+  "Délai"
+ ],
+ "淡入": [
+  "Fade in",
+  "フェードイン",
+  "Нарастание",
+  "Fondu d’entrée"
+ ],
+ "淡出": [
+  "Fade out",
+  "フェードアウト",
+  "Затухание",
+  "Fondu de sortie"
+ ],
+ "仅 HUD 开启时自动播放": [
+  "Autoplay only when HUD is on",
+  "HUD 有効時のみ自動再生",
+  "Автозапуск только с HUD",
+  "Lecture auto avec HUD actif"
+ ],
+ "音频输出": [
+  "Audio output",
+  "音声出力",
+  "Вывод звука",
+  "Sortie audio"
+ ],
+ "系统默认": [
+  "System default",
+  "システム既定",
+  "По умолчанию",
+  "Par défaut"
+ ],
+ "HUD 预览": [
+  "HUD preview",
+  "HUD プレビュー",
+  "Превью HUD",
+  "Aperçu du HUD"
+ ],
+ "在 HUD 上显示曲名和封面": [
+  "Show track and cover on HUD",
+  "HUD に曲名とジャケットを表示",
+  "Показать трек и обложку в HUD",
+  "Afficher le titre et la pochette sur le HUD"
+ ],
+ "停留": [
+  "Duration",
+  "表示時間",
+  "Время",
+  "Durée"
+ ],
+ "重播 HUD 浮窗": [
+  "Replay HUD pop-up",
+  "HUD の通知を再表示",
+  "Повторить уведомление HUD",
+  "Réafficher la notification du HUD"
+ ],
+ "更换封面": [
+  "Change cover",
+  "ジャケットを変更",
+  "Сменить обложку",
+  "Changer la pochette"
+ ],
+ "无法读取图片": [
+  "Can’t read image",
+  "画像を読み込めません",
+  "Не удалось прочитать изображение",
+  "Image illisible"
+ ],
+ "音乐名": [
+  "Track title",
+  "曲名",
+  "Название трека",
+  "Titre"
+ ],
+ "作者": [
+  "Artist",
+  "アーティスト",
+  "Исполнитель",
+  "Artiste"
+ ],
+ "战术暂停片段": [
+  "Tactical timeout clip",
+  "戦術タイムアウト用の区間",
+  "Фрагмент для тайм-аута",
+  "Extrait de pause tactique"
+ ],
+ "播放一次后可选片段": [
+  "Play the track once to select a clip",
+  "一度再生すると区間を選択できます",
+  "Сначала воспроизведите трек",
+  "Lire le titre une fois pour choisir l’extrait"
+ ],
+ "常规播放 · 技术暂停": [
+  "Normal playback · Tech pause",
+  "通常再生 · 技術タイムアウト",
+  "Обычный режим · Техпауза",
+  "Lecture normale · Pause technique"
+ ],
+ "起播秒数": [
+  "Start (s)",
+  "開始秒",
+  "Начало (с)",
+  "Début (s)"
+ ],
+ "结束秒数": [
+  "End (s)",
+  "終了秒",
+  "Конец (с)",
+  "Fin (s)"
+ ],
+ "到结尾": [
+  "To end",
+  "曲末まで",
+  "До конца",
+  "Fin du titre"
+ ],
+ "当前位置设为起点": [
+  "Set current position as start",
+  "現在位置を開始点に設定",
+  "Начать с текущей позиции",
+  "Définir la position actuelle comme début"
+ ],
+ "曲目音量": [
+  "Track volume",
+  "曲の音量",
+  "Громкость трека",
+  "Volume du titre"
+ ],
+ "请检查曲名和起止时间": [
+  "Check the track title and start/end times",
+  "曲名と開始・終了時間を確認してください",
+  "Проверьте название и границы трека",
+  "Vérifiez le titre et les points de début et de fin"
+ ],
+ "确认移除": [
+  "Confirm removal",
+  "削除を確定",
+  "Подтвердить",
+  "Confirmer"
+ ],
+ "移除曲目": [
+  "Remove track",
+  "曲を削除",
+  "Убрать трек",
+  "Retirer le titre"
+ ],
+ "新建歌单": [
+  "New playlist",
+  "プレイリストを作成",
+  "Новый плейлист",
+  "Nouvelle playlist"
+ ],
+ "搜索音乐": [
+  "Search music",
+  "曲を検索",
+  "Поиск музыки",
+  "Rechercher un titre"
+ ],
+ "添加音乐": [
+  "Add music",
+  "曲を追加",
+  "Добавить",
+  "Ajouter"
+ ],
+ "返回歌单": [
+  "Back to playlist",
+  "リストに戻る",
+  "К плейлисту",
+  "Retour à la playlist"
+ ],
+ "曲目编辑": [
+  "Edit track",
+  "曲を編集",
+  "Правка трека",
+  "Modifier le titre"
+ ],
+ "移除「": [
+  "Remove “",
+  "「",
+  "Убрать «",
+  "Retirer «"
+ ],
+ "」？保留源文件": [
+  "”? Source files will be kept.",
+  "」を削除しますか？ 元ファイルは残ります。",
+  "»? Исходные файлы сохранятся.",
+  "» ? Les fichiers seront conservés."
+ ],
+ "新歌单名称": [
+  "New playlist name",
+  "新しいリスト名",
+  "Название нового плейлиста",
+  "Nom de la nouvelle playlist"
+ ],
+ "歌单名称": [
+  "Playlist name",
+  "リスト名",
+  "Название плейлиста",
+  "Nom de la playlist"
+ ],
+ "确认删除歌单": [
+  "Confirm playlist deletion",
+  "プレイリストの削除を確定",
+  "Подтвердить удаление плейлиста",
+  "Confirmer la suppression de la playlist"
+ ],
+ "名称重复": [
+  "Name already in use",
+  "名前が重複しています",
+  "Имя уже занято",
+  "Nom déjà utilisé"
+ ],
+ "保存歌单": [
+  "Save playlist",
+  "リストを保存",
+  "Сохранить плейлист",
+  "Enregistrer la playlist"
+ ],
+ "搜索曲名或作者": [
+  "Search title or artist",
+  "曲名・アーティストで検索",
+  "Найти трек или исполнителя",
+  "Chercher un titre ou un artiste"
+ ],
+ "首 ·": [
+  "tracks ·",
+  "曲 ·",
+  "треков ·",
+  "titres ·"
+ ],
+ "重命名歌单": [
+  "Rename playlist",
+  "リスト名を変更",
+  "Переименовать плейлист",
+  "Renommer la playlist"
+ ],
+ "删除歌单": [
+  "Delete playlist",
+  "リストを削除",
+  "Удалить плейлист",
+  "Supprimer la playlist"
+ ],
+ "拖动调整顺序": [
+  "Drag to reorder",
+  "ドラッグで並べ替え",
+  "Перетащите для сортировки",
+  "Glisser pour réordonner"
+ ],
+ "拖动或按上下键排序": [
+  "Drag or use ↑ ↓ to reorder",
+  "ドラッグまたは ↑ ↓ で並べ替え",
+  "Перетащите или нажмите ↑ ↓",
+  "Glisser ou utiliser ↑ ↓ pour réordonner"
+ ],
+ "暂停": [
+  "Pause",
+  "一時停止",
+  "Пауза",
+  "Pause"
+ ],
+ "文件不可用": [
+  "File unavailable",
+  "ファイルが見つかりません",
+  "Файл недоступен",
+  "Fichier indisponible"
+ ],
+ "未知作者": [
+  "Unknown artist",
+  "不明なアーティスト",
+  "Неизвестный исполнитель",
+  "Artiste inconnu"
+ ],
+ "拖入音乐或点击添加": [
+  "Drop music here or click to add",
+  "曲をドロップまたはクリックで追加",
+  "Перетащите музыку или нажмите здесь",
+  "Glissez de la musique ou cliquez pour en ajouter"
+ ],
+ "关闭提示": [
+  "Dismiss",
+  "通知を閉じる",
+  "Скрыть",
+  "Fermer"
+ ],
+ "歌单无法保存，请检查本地存储空间": [
+  "Can’t save the playlist. Check free disk space.",
+  "リストを保存できません。空き容量を確認してください",
+  "Не удалось сохранить плейлист. Проверьте свободное место.",
+  "Enregistrement impossible. Vérifiez l’espace disponible."
+ ],
+ "无法读取歌单": [
+  "Can’t load the playlist",
+  "リストを読み込めません",
+  "Не удалось загрузить плейлист",
+  "Impossible de charger la playlist"
+ ],
+ "暂停歌单没有可播放的曲目": [
+  "No playable tracks in the timeout playlist",
+  "タイムアウト用リストに再生できる曲がありません",
+  "В плейлисте для пауз нет доступных треков",
+  "Aucun titre lisible dans la playlist de pause"
+ ],
+ "输出设备不可用，请重新选择": [
+  "Output device unavailable. Choose another.",
+  "出力デバイスを利用できません。選び直してください",
+  "Устройство вывода недоступно. Выберите другое.",
+  "Sortie audio indisponible. Choisissez-en une autre."
+ ],
+ "无法播放，请检查文件位置或格式": [
+  "Playback failed. Check file location and format.",
+  "再生できません。ファイルの場所と形式を確認してください",
+  "Ошибка воспроизведения. Проверьте путь и формат файла.",
+  "Lecture impossible. Vérifiez le chemin et le format du fichier."
+ ],
+ "封面无法保存": [
+  "Can’t save the cover",
+  "ジャケットを保存できません",
+  "Не удалось сохранить обложку",
+  "Impossible d’enregistrer la pochette"
+ ],
+ "没有新的音频，请检查格式或重复曲目": [
+  "No new audio. Check formats and duplicates.",
+  "追加できる曲がありません。形式と重複を確認してください",
+  "Нет новых треков. Проверьте формат и повторы.",
+  "Aucun nouveau titre. Vérifiez les formats et les doublons."
+ ],
+ "播放进度": [
+  "Playback position",
+  "再生位置",
+  "Позиция воспроизведения",
+  "Position de lecture"
+ ],
+ "最多记录 32 步": [
+  "Up to 32 steps",
+  "最大32手まで記録できます",
+  "Не более 32 шагов",
+  "32 étapes maximum"
+ ],
+ "请选择地图": [
+  "Select a map",
+  "マップを選択してください",
+  "Выберите карту",
+  "Choisissez une carte"
+ ],
+ "同一张地图不能重复禁选": [
+  "A map can only be picked or banned once",
+  "同じマップを複数回選択・除外できません",
+  "Нельзя повторно выбрать или исключить карту",
+  "Une carte ne peut être choisie ou bannie qu’une fois"
+ ],
+ "决胜图必须放在最后": [
+  "The decider must come last",
+  "決定マップは最後に置いてください",
+  "Решающая карта должна быть последней",
+  "La carte décisive doit être la dernière"
+ ],
+ "请选择队伍": [
+  "Select a team",
+  "チームを選択してください",
+  "Выберите команду",
+  "Choisissez une équipe"
+ ],
+ "选图数量已超过赛制": [
+  "Too many maps for this format",
+  "マップ数が試合形式の上限を超えています",
+  "Слишком много карт для этого формата",
+  "Trop de cartes pour ce format"
+ ],
+ "请先补齐双方选图": [
+  "Complete both teams’ picks first",
+  "先に両チームのマップ選択を完了してください",
+  "Сначала завершите выбор карт обеими командами",
+  "Terminez d’abord les choix des deux équipes"
+ ],
+ "Tips 场内预览": [
+  "In-game Tips preview",
+  "ゲーム内 Tips プレビュー",
+  "Превью Tips в игре",
+  "Aperçu de Tips en jeu"
+ ],
+ "停止": [
+  "Stop",
+  "停止",
+  "Стоп",
+  "Arrêter"
+ ],
+ "操作失败，请稍后重试": [
+  "Action failed. Try again later.",
+  "操作に失敗しました。後でもう一度お試しください",
+  "Не удалось выполнить действие. Повторите позже.",
+  "Échec de l’opération. Réessayez plus tard."
+ ],
+ "本地存储不可用，稿件仅在本页保留": [
+  "Storage unavailable. Drafts will only be kept on this page.",
+  "保存領域を利用できないため、原稿はこのページ内でのみ保持されます",
+  "Хранилище недоступно. Тексты останутся только на этой странице.",
+  "Stockage local indisponible. Les textes restent sur cette page uniquement."
+ ],
+ "已追加": [
+  "Added to queue",
+  "待機列に追加しました",
+  "Добавлено в очередь",
+  "Ajouté à la file"
+ ],
+ "播单已满，请先删除一条": [
+  "Rundown full. Remove an item first.",
+  "リストがいっぱいです。先に1件削除してください",
+  "Список заполнен. Сначала удалите одну запись.",
+  "Liste pleine. Supprimez d’abord un élément."
+ ],
+ "已移除稿件": [
+  "Draft removed",
+  "原稿を削除しました",
+  "Текст удалён",
+  "Texte retiré"
+ ],
+ "最多 48 字": [
+  "48 characters max",
+  "48文字まで",
+  "Не более 48 символов",
+  "48 caractères maximum"
+ ],
+ "就绪": [
+  "Ready",
+  "準備完了",
+  "Готово",
+  "Prêt"
+ ],
+ "播单": [
+  "Rundown",
+  "送出リスト",
+  "Эфирный лист",
+  "Conducteur"
+ ],
+ "新建": [
+  "New",
+  "新規",
+  "Создать",
+  "Créer"
+ ],
+ "拖动排序 · ↑ ↓": [
+  "Drag to reorder · ↑ ↓",
+  "ドラッグで並べ替え · ↑ ↓",
+  "Изменить порядок · ↑ ↓",
+  "Réordonner par glisser · ↑ ↓"
+ ],
+ "移出连播": [
+  "Remove from sequence",
+  "連続送出から外す",
+  "Убрать из серии",
+  "Retirer de la séquence"
+ ],
+ "加入连播": [
+  "Add to sequence",
+  "連続送出に追加",
+  "Добавить в серию",
+  "Ajouter à la séquence"
+ ],
+ "一次最多连播 6 条": [
+  "Up to 6 items per sequence",
+  "連続送出は最大6件です",
+  "Не более 6 записей за раз",
+  "6 éléments par séquence au maximum"
+ ],
+ "空白稿": [
+  "Blank draft",
+  "空の原稿",
+  "Пустой текст",
+  "Texte vide"
+ ],
+ "按播单顺序播出": [
+  "Air in rundown order",
+  "リスト順に送出",
+  "Показать по порядку списка",
+  "Diffuser dans l’ordre du conducteur"
+ ],
+ "点击稿件序号加入连播": [
+  "Click item numbers to build a sequence",
+  "番号を押して連続送出に追加",
+  "Нажимайте на номера для добавления в серию",
+  "Cliquez sur les numéros pour composer la séquence"
+ ],
+ "追加连播": [
+  "Queue series",
+  "連続予約",
+  "В очередь",
+  "Mettre en file"
+ ],
+ "连播": [
+  "Air series",
+  "連続送出",
+  "Показать",
+  "Enchaîner"
+ ],
+ "条 ·": [
+  "items ·",
+  "件 ·",
+  "зап. ·",
+  "éléments ·"
+ ],
+ "点序号勾选": [
+  "Pick by number",
+  "番号で選択",
+  "По номеру",
+  "Par numéro"
+ ],
+ "常用": [
+  "Common",
+  "定番",
+  "Частые",
+  "Usuels"
+ ],
+ "比赛": [
+  "Match",
+  "試合",
+  "Матч",
+  "Match"
+ ],
+ "刷新比赛数据": [
+  "Refresh match data",
+  "試合データを更新",
+  "Обновить данные матча",
+  "Actualiser les données du match"
+ ],
+ "回合": [
+  "Round",
+  "ラウンド",
+  "Раунд",
+  "Round"
+ ],
+ "暂无收藏": [
+  "No favorites yet",
+  "お気に入りはありません",
+  "Нет избранного",
+  "Aucun favori"
+ ],
+ "等待比赛数据": [
+  "Waiting for match data",
+  "試合データ待ち",
+  "Ожидание данных матча",
+  "En attente de données"
+ ],
+ "收藏稿件": [
+  "Favorite draft",
+  "お気に入りに追加",
+  "Добавить текст в избранное",
+  "Ajouter aux favoris"
+ ],
+ "复制稿件": [
+  "Duplicate draft",
+  "原稿を複製",
+  "Дублировать текст",
+  "Dupliquer le texte"
+ ],
+ "删除稿件": [
+  "Delete draft",
+  "原稿を削除",
+  "Удалить текст",
+  "Supprimer le texte"
+ ],
+ "正文": [
+  "Text",
+  "本文",
+  "Текст",
+  "Texte"
+ ],
+ "输入趣事或比赛数据": [
+  "Enter a fun fact or match stat",
+  "豆知識や試合データを入力",
+  "Введите интересный факт или статистику матча",
+  "Saisir une anecdote ou une statistique du match"
+ ],
+ "还可写": [
+  "Room for",
+  "残り",
+  "Осталось",
+  "Encore"
+ ],
+ "字": [
+  "characters",
+  "文字",
+  "симв.",
+  "car."
+ ],
+ "插入": [
+  "Insert",
+  "挿入",
+  "Вставить",
+  "Insérer"
+ ],
+ "播出中 ·": [
+  "On air ·",
+  "送出中 ·",
+  "В эфире ·",
+  "À l’antenne ·"
+ ],
+ "· 待播": [
+  "· Queued",
+  "· 待機",
+  "· В очереди",
+  "· En attente"
+ ],
+ "播出剩余时间": [
+  "Air time remaining",
+  "送出残り時間",
+  "До конца показа",
+  "Temps de diffusion restant"
+ ],
+ "下一条": [
+  "Next item",
+  "次の原稿",
+  "Следующий текст",
+  "Suivant"
+ ],
+ "撤下当前并清空待播": [
+  "Take off air and clear queue",
+  "送出を止めて待機列を空にする",
+  "Снять с эфира и очистить очередь",
+  "Retirer de l’antenne et vider la file"
+ ],
+ "撤下当前": [
+  "Take current item off air",
+  "現在の原稿を取り下げる",
+  "Снять текущий текст с эфира",
+  "Retirer le texte de l’antenne"
+ ],
+ "条？": [
+  "items?",
+  "件？",
+  "зап.?",
+  "éléments ?"
+ ],
+ "撤下": [
+  "Take off",
+  "送出停止",
+  "Снять",
+  "Retirer"
+ ],
+ "加入待播": [
+  "Add to queue",
+  "待機列に追加",
+  "В очередь",
+  "Ajouter à la file"
+ ],
+ "播出当前稿件": [
+  "Air current draft",
+  "現在の原稿を送出",
+  "Показать текущий текст",
+  "Diffuser le texte actuel"
+ ],
+ "追加": [
+  "Queue",
+  "追加",
+  "В очередь",
+  "Ajouter"
+ ],
+ "播出": [
+  "Go live",
+  "送出",
+  "В эфир",
+  "Diffuser"
+ ],
+ "建立": [
+  "Establishing shot",
+  "導入",
+  "Общий план",
+  "Plan d’ensemble"
+ ],
+ "特写": [
+  "Close-up",
+  "アップ",
+  "Крупный план",
+  "Gros plan"
+ ],
+ "落版": [
+  "End card",
+  "締めカット",
+  "Финальная заставка",
+  "Carton final"
+ ],
+ "待分配选手": [
+  "Player unassigned",
+  "選手未割り当て",
+  "Игрок не назначен",
+  "Joueur non attribué"
+ ],
+ "图片读取失败": [
+  "Couldn’t read the image",
+  "画像の読み込みに失敗しました",
+  "Ошибка чтения изображения",
+  "Erreur de lecture de l’image"
+ ],
+ "无法读取队伍和选手资料": [
+  "Can’t load team and player profiles",
+  "チームと選手のプロフィールを読み込めません",
+  "Не удалось загрузить профили команд и игроков",
+  "Impossible de charger les fiches des équipes et joueurs"
+ ],
+ "请使用 PNG、JPEG 或 WebP 图片": [
+  "Use a PNG, JPEG or WebP image",
+  "PNG、JPEG または WebP 画像を使用してください",
+  "Используйте изображение PNG, JPEG или WebP",
+  "Utilisez une image PNG, JPEG ou WebP"
+ ],
+ "{0} 的第 {1} 个镜头已上传": [
+  "Uploaded shot {1} for {0}",
+  "{0} のカット {1} をアップロードしました",
+  "Загружен кадр {1} для {0}",
+  "Plan {1} de {0} importé"
+ ],
+ "图片上传失败，请检查 HUD 服务状态": [
+  "Upload failed. Check the HUD service.",
+  "アップロードに失敗しました。HUD サービスを確認してください",
+  "Ошибка загрузки. Проверьте службу HUD.",
+  "Échec de l’import. Vérifiez le service HUD."
+ ],
+ "镜头图片已移除": [
+  "Shot image removed",
+  "カットの画像を削除しました",
+  "Изображение кадра удалено",
+  "Image du plan retirée"
+ ],
+ "移除图片失败": [
+  "Can’t remove image",
+  "画像を削除できません",
+  "Не удалось удалить изображение",
+  "Impossible de retirer l’image"
+ ],
+ "请先选择队伍": [
+  "Choose a team first",
+  "先にチームを選択してください",
+  "Сначала выберите команду",
+  "Choisissez d’abord une équipe"
+ ],
+ "入场项目已保存": [
+  "Intro project saved",
+  "入場演出を保存しました",
+  "Проект выхода сохранён",
+  "Projet d’entrée enregistré"
+ ],
+ "保存失败，请检查 HUD 服务状态": [
+  "Save failed. Check the HUD service.",
+  "保存に失敗しました。HUD サービスを確認してください",
+  "Ошибка сохранения. Проверьте службу HUD.",
+  "Échec de l’enregistrement. Vérifiez le service HUD."
+ ],
+ "正在读取入场项目": [
+  "Loading intro project",
+  "入場演出を読み込み中",
+  "Загрузка проекта выхода",
+  "Chargement du projet d’entrée"
+ ],
+ "项目设置": [
+  "Project settings",
+  "プロジェクト設定",
+  "Настройки проекта",
+  "Réglages du projet"
+ ],
+ "已连接队伍资料": [
+  "Team profile linked",
+  "チーム情報を連携済み",
+  "Профиль команды подключён",
+  "Fiche d’équipe liée"
+ ],
+ "等待选择队伍": [
+  "Waiting for team selection",
+  "チーム選択待ち",
+  "Ожидание выбора команды",
+  "En attente d’une équipe"
+ ],
+ "保存项目": [
+  "Save project",
+  "プロジェクトを保存",
+  "Сохранить проект",
+  "Enregistrer le projet"
+ ],
+ "队伍": [
+  "Team",
+  "チーム",
+  "Команда",
+  "Équipe"
+ ],
+ "选择队伍": [
+  "Choose team",
+  "チームを選択",
+  "Выбрать команду",
+  "Choisir l’équipe"
+ ],
+ "赛事标识": [
+  "Event label",
+  "大会ラベル",
+  "Обозначение турнира",
+  "Libellé du tournoi"
+ ],
+ "例如：CS2 MAJOR / GRAND FINAL": [
+  "e.g. CS2 MAJOR / GRAND FINAL",
+  "例：CS2 MAJOR / GRAND FINAL",
+  "Например, CS2 MAJOR / GRAND FINAL",
+  "Ex. CS2 MAJOR / GRAND FINAL"
+ ],
+ "起始偏移": [
+  "Start offset",
+  "開始オフセット",
+  "Смещение старта",
+  "Décalage initial"
+ ],
+ "选手镜头": [
+  "Player shots",
+  "選手カット",
+  "Кадры игроков",
+  "Plans des joueurs"
+ ],
+ "3 个镜头 · PNG / JPEG / WebP": [
+  "3 shots · PNG / JPEG / WebP",
+  "3カット · PNG / JPEG / WebP",
+  "3 кадра · PNG / JPEG / WebP",
+  "3 plans · PNG / JPEG / WebP"
+ ],
+ "请先在选手档案中分配队伍": [
+  "Assign players to a team in their profiles first",
+  "先に選手プロフィールで所属チームを設定してください",
+  "Сначала укажите команду в профилях игроков",
+  "Attribuez d’abord une équipe aux joueurs dans leurs fiches"
+ ],
+ "更换{0}镜头": [
+  "Replace shot: {0}",
+  "{0}のカットを変更",
+  "Заменить кадр «{0}»",
+  "Remplacer le plan « {0} »"
+ ],
+ "上传{0}镜头": [
+  "Upload shot: {0}",
+  "{0}のカットをアップロード",
+  "Загрузить кадр «{0}»",
+  "Importer le plan « {0} »"
+ ],
+ "移除{0}镜头": [
+  "Remove shot: {0}",
+  "{0}のカットを削除",
+  "Удалить кадр «{0}»",
+  "Retirer le plan « {0} »"
+ ],
+ "画面预览": [
+  "Preview",
+  "プレビュー",
+  "Предпросмотр",
+  "Aperçu"
+ ],
+ "静态": [
+  "Still",
+  "静止画",
+  "Статика",
+  "Image fixe"
+ ],
+ "选择队伍后开始": [
+  "Choose a team to start",
+  "チームを選択すると開始します",
+  "Выберите команду для начала",
+  "Choisissez une équipe pour commencer"
+ ],
+ "上一个镜头": [
+  "Previous shot",
+  "前のカット",
+  "Предыдущий кадр",
+  "Plan précédent"
+ ],
+ "选手 {0} · 镜头 {1}": [
+  "Player {0} · Shot {1}",
+  "選手 {0} · カット {1}",
+  "Игрок {0} · Кадр {1}",
+  "Joueur {0} · Plan {1}"
+ ],
+ "等待选手资料": [
+  "Waiting for player profiles",
+  "選手情報待ち",
+  "Ожидание данных игроков",
+  "En attente des fiches des joueurs"
+ ],
+ "下一个镜头": [
+  "Next shot",
+  "次のカット",
+  "Следующий кадр",
+  "Plan suivant"
+ ],
+ "未命名选手": [
+  "Unnamed player",
+  "名前未設定の選手",
+  "Игрок без имени",
+  "Joueur sans nom"
+ ],
+ "选择地图": [
+  "Select map",
+  "マップを選択",
+  "Выбрать карту",
+  "Choisir la carte"
+ ],
+ "不支持的图片格式": [
+  "Unsupported image format",
+  "非対応の画像形式です",
+  "Неподдерживаемый формат изображения",
+  "Format d’image non pris en charge"
+ ],
+ "广告支持 PNG、JPEG 和 WebP": [
+  "Ads support PNG, JPEG and WebP",
+  "広告には PNG、JPEG、WebP が使えます",
+  "Реклама поддерживает PNG, JPEG и WebP",
+  "Formats publicitaires acceptés : PNG, JPEG et WebP"
+ ],
+ "赛事信息": [
+  "Event details",
+  "大会情報",
+  "О турнире",
+  "Tournoi"
+ ],
+ "更换赛事图标": [
+  "Change event logo",
+  "大会ロゴを変更",
+  "Сменить логотип турнира",
+  "Changer le logo du tournoi"
+ ],
+ "赛事图标": [
+  "Event logo",
+  "大会ロゴ",
+  "Логотип турнира",
+  "Logo du tournoi"
+ ],
+ "赛事名称": [
+  "Event name",
+  "大会名",
+  "Название турнира",
+  "Nom du tournoi"
+ ],
+ "移除图标": [
+  "Remove logo",
+  "ロゴを削除",
+  "Убрать логотип",
+  "Retirer le logo"
+ ],
+ "阶段": [
+  "Stage",
+  "ステージ",
+  "Этап",
+  "Phase"
+ ],
+ "赛事日": [
+  "Match day",
+  "開催日",
+  "Игровой день",
+  "Journée"
+ ],
+ "轮播广告 ·": [
+  "Ad rotation ·",
+  "広告ローテーション ·",
+  "Ротация рекламы ·",
+  "Rotation des pubs ·"
+ ],
+ "广告": [
+  "Ad",
+  "広告",
+  "Реклама",
+  "Pub"
+ ],
+ "移除广告": [
+  "Remove ad",
+  "広告を削除",
+  "Убрать рекламу",
+  "Retirer la pub"
+ ],
+ "添加广告": [
+  "Add ad",
+  "広告を追加",
+  "Добавить рекламу",
+  "Ajouter une pub"
+ ],
+ "无法读取当前对局": [
+  "Can’t read the current match",
+  "現在の対戦を読み込めません",
+  "Не удалось получить данные матча",
+  "Impossible de lire le match en cours"
+ ],
+ "匹配对局玩家": [
+  "Match in-game players",
+  "対戦中の選手を紐付け",
+  "Связать игроков матча",
+  "Associer les joueurs en jeu"
+ ],
+ "正在读取对局": [
+  "Loading match",
+  "対戦を読み込み中",
+  "Загрузка матча",
+  "Chargement du match"
+ ],
+ "等待选手进入对局": [
+  "Waiting for players to join",
+  "選手の参加待ち",
+  "Ожидание подключения игроков",
+  "En attente des joueurs"
+ ],
+ "刷新": [
+  "Refresh",
+  "更新",
+  "Обновить",
+  "Actualiser"
+ ],
+ "更新 SteamID ·": [
+  "Update SteamIDs ·",
+  "SteamID を更新 ·",
+  "Обновить SteamID ·",
+  "Mettre à jour les SteamID ·"
+ ],
+ "禁用": [
+  "Ban",
+  "除外",
+  "Бан",
+  "Ban"
+ ],
+ "决胜": [
+  "Decider",
+  "決定",
+  "Решающая",
+  "Décisive"
+ ],
+ "将移除比分 ·": [
+  "Scores to clear ·",
+  "消去されるスコア ·",
+  "Счёт будет сброшен ·",
+  "Scores à effacer ·"
+ ],
+ "保留同名地图比分": [
+  "Keep scores for matching maps",
+  "同名マップのスコアを保持",
+  "Сохранить счёт совпавших карт",
+  "Conserver les scores des cartes identiques"
+ ],
+ "地图 BP ·": [
+  "Map veto ·",
+  "マップ選択・除外 ·",
+  "Вето карт ·",
+  "Veto des cartes ·"
+ ],
+ "撤销上一步": [
+  "Undo last step",
+  "直前の操作を取り消す",
+  "Отменить последний шаг",
+  "Annuler la dernière étape"
+ ],
+ "用赛程中的选图重建记录": [
+  "Rebuild the veto from scheduled picks",
+  "対戦予定の選択マップから履歴を再構成",
+  "Восстановить вето по картам серии",
+  "Reconstituer le veto à partir des cartes de la série"
+ ],
+ "读取赛程": [
+  "Load series",
+  "試合から取得",
+  "Из серии",
+  "Lire la série"
+ ],
+ "清空记录": [
+  "Clear history",
+  "履歴をクリア",
+  "Очистить историю",
+  "Effacer l’historique"
+ ],
+ "点选右侧地图记录禁选": [
+  "Select maps on the right to log picks and bans",
+  "右側のマップを選んでピック・BAN を記録",
+  "Выбирайте карты справа для записи пиков и банов",
+  "Choisissez les cartes à droite pour enregistrer le veto"
+ ],
+ "选择后可更改地图、队伍或动作": [
+  "Select a step to change its map, team or action",
+  "選択するとマップ・チーム・操作を変更できます",
+  "Нажмите, чтобы изменить карту, команду или действие",
+  "Sélectionnez pour changer de carte, d’équipe ou d’action"
+ ],
+ "编辑第": [
+  "Edit step",
+  "編集：第",
+  "Изменить шаг",
+  "Modifier l’étape"
+ ],
+ "步": [
+  "step",
+  "手",
+  "шаг",
+  "étape"
+ ],
+ "删除第": [
+  "Delete step",
+  "削除：第",
+  "Удалить шаг",
+  "Supprimer l’étape"
+ ],
+ "左队": [
+  "Left team",
+  "左チーム",
+  "Команда слева",
+  "Équipe de gauche"
+ ],
+ "右队": [
+  "Right team",
+  "右チーム",
+  "Команда справа",
+  "Équipe de droite"
+ ],
+ "重选第": [
+  "Change step",
+  "変更：第",
+  "Изменить шаг",
+  "Modifier l’étape"
+ ],
+ "步 · 点地图确认": [
+  "· Click a map to confirm",
+  "手 · マップを押して確定",
+  "· Нажмите карту для подтверждения",
+  "· Cliquez sur une carte pour valider"
+ ],
+ "搜索或输入自定义地图": [
+  "Search or enter a custom map",
+  "マップを検索・直接入力",
+  "Поиск или ввод названия карты",
+  "Chercher ou saisir une carte"
+ ],
+ "结束编辑": [
+  "Finish editing",
+  "編集を終了",
+  "Завершить правку",
+  "Terminer la modification"
+ ],
+ "只记 BP，不改地图顺序": [
+  "Log veto only, keep map order",
+  "順番を変えずにピック・BAN だけ記録",
+  "Записать вето, не меняя порядок карт",
+  "Enregistrer le veto sans changer l’ordre"
+ ],
+ "仅记录": [
+  "Log only",
+  "記録のみ",
+  "Записать",
+  "Enregistrer"
+ ],
+ "填入赛程": [
+  "Apply to series",
+  "試合に反映",
+  "В серию",
+  "Appliquer à la série"
+ ],
+ "未知队伍": [
+  "Unknown team",
+  "不明なチーム",
+  "Неизвестная команда",
+  "Équipe inconnue"
+ ],
+ "赛事读取失败": [
+  "Can’t load matches",
+  "試合の読み込みに失敗しました",
+  "Не удалось загрузить матчи",
+  "Impossible de charger les matchs"
+ ],
+ "已应用到 HUD": [
+  "Applied to HUD",
+  "HUD に反映しました",
+  "Применено к HUD",
+  "Appliqué au HUD"
+ ],
+ "应用失败": [
+  "Couldn’t apply changes",
+  "反映できませんでした",
+  "Не удалось применить",
+  "Échec de l’application"
+ ],
+ "请先解锁播出再同步": [
+  "Unlock the broadcast before syncing",
+  "送出ロックを解除してから同期してください",
+  "Перед синхронизацией снимите блокировку эфира",
+  "Déverrouillez la diffusion avant de synchroniser"
+ ],
+ "请选择两支不同的队伍": [
+  "Choose two different teams",
+  "異なる2チームを選択してください",
+  "Выберите две разные команды",
+  "Choisissez deux équipes différentes"
+ ],
+ "赛事已建，未切换 HUD": [
+  "Match created. HUD unchanged.",
+  "試合を作成しました。HUD は切り替えていません",
+  "Матч создан. HUD не изменён.",
+  "Match créé. HUD inchangé."
+ ],
+ "已同步到 HUD": [
+  "Synced to HUD",
+  "HUD と同期しました",
+  "HUD синхронизирован",
+  "HUD synchronisé"
+ ],
+ "赛事已保存": [
+  "Match saved",
+  "試合を保存しました",
+  "Матч сохранён",
+  "Match enregistré"
+ ],
+ "已删除赛事": [
+  "Match deleted",
+  "試合を削除しました",
+  "Матч удалён",
+  "Match supprimé"
+ ],
+ "请核对赛事和当前 HUD 状态": [
+  "Check the match and current HUD status",
+  "試合と HUD の状態を確認してください",
+  "Проверьте матч и состояние HUD",
+  "Vérifiez le match et l’état du HUD"
+ ],
+ "正在载入赛事": [
+  "Loading matches",
+  "試合を読み込み中",
+  "Загрузка матчей",
+  "Chargement des matchs"
+ ],
+ "赛事列表": [
+  "Matches",
+  "試合一覧",
+  "Список матчей",
+  "Matchs"
+ ],
+ "赛事、队伍或地图": [
+  "Match, team or map",
+  "試合・チーム・マップ",
+  "Матч, команда или карта",
+  "Match, équipe ou carte"
+ ],
+ "搜索赛事": [
+  "Search matches",
+  "試合を検索",
+  "Поиск матчей",
+  "Rechercher un match"
+ ],
+ "新建赛事": [
+  "New match",
+  "試合を作成",
+  "Новый матч",
+  "Nouveau match"
+ ],
+ "当前 HUD 赛事": [
+  "Current HUD match",
+  "HUD 表示中の試合",
+  "Текущий матч HUD",
+  "Match affiché sur le HUD"
+ ],
+ "没有匹配的赛事": [
+  "No matches found",
+  "該当する試合はありません",
+  "Матчи не найдены",
+  "Aucun match trouvé"
+ ],
+ "暂无赛事": [
+  "No matches yet",
+  "試合はありません",
+  "Матчей пока нет",
+  "Aucun match"
+ ],
+ "编辑赛事信息": [
+  "Edit event details",
+  "大会情報を編集",
+  "Изменить данные турнира",
+  "Modifier les infos du tournoi"
+ ],
+ "地图 BP": [
+  "Map veto",
+  "マップ選択・除外",
+  "Вето карт",
+  "Veto des cartes"
+ ],
+ "BP BP 与赛程不符": [
+  "Veto differs from series",
+  "ピック・BAN が試合予定と異なります",
+  "Вето не совпадает с серией",
+  "Le veto diffère de la série"
+ ],
+ "编辑地图禁选": [
+  "Edit picks and bans",
+  "ピック・BAN を編集",
+  "Изменить пики и баны",
+  "Modifier les choix et bans"
+ ],
+ "交换左右，比分和 BP 跟随队伍": [
+  "Swap sides with scores and veto",
+  "スコアとピック・BAN を保ったまま左右を入れ替え",
+  "Поменять стороны вместе со счётом и вето",
+  "Inverser les côtés avec les scores et le veto"
+ ],
+ "互换双方": [
+  "Swap teams",
+  "左右入れ替え",
+  "Поменять команды местами",
+  "Inverser les équipes"
+ ],
+ "张地图": [
+  "map",
+  "マップ目",
+  "карта",
+  "carte"
+ ],
+ "拖动排序 · Alt ← / →": [
+  "Drag to reorder · Alt ← / →",
+  "ドラッグで並べ替え · Alt ← / →",
+  "Перетащите для сортировки · Alt ← / →",
+  "Glisser pour réordonner · Alt ← / →"
+ ],
+ "选图方": [
+  "Picked by",
+  "選択チーム",
+  "Пик команды",
+  "Choisie par"
+ ],
+ "决胜图": [
+  "Decider",
+  "決定マップ",
+  "Решающая",
+  "Décisive"
+ ],
+ "选图": [
+  "Pick",
+  "ピック",
+  "Пик",
+  "Choix"
+ ],
+ "图": [
+  "map",
+  "マップ目",
+  "карта",
+  "carte"
+ ],
+ "右": [
+  "Right",
+  "右",
+  "Справа",
+  "Droite"
+ ],
+ "左": [
+  "Left",
+  "左",
+  "Слева",
+  "Gauche"
+ ],
+ "队得分": [
+  "team score",
+  "チームのスコア",
+  "счёт команды",
+  "score de l’équipe"
+ ],
+ "设为当前地图": [
+  "Set current map",
+  "現在のマップに設定",
+  "Сделать текущей картой",
+  "Définir comme carte en cours"
+ ],
+ "当前地图": [
+  "Current",
+  "進行中",
+  "В игре",
+  "En cours"
+ ],
+ "已结束": [
+  "Finished",
+  "終了",
+  "Завершена",
+  "Terminée"
+ ],
+ "待开始": [
+  "Upcoming",
+  "開始前",
+  "Далее",
+  "À venir"
+ ],
+ "设为当前": [
+  "Set current",
+  "現在に設定",
+  "Выбрать",
+  "Activer"
+ ],
+ "删除赛事": [
+  "Delete match",
+  "試合を削除",
+  "Удалить матч",
+  "Supprimer le match"
+ ],
+ "复制为新赛事": [
+  "Duplicate as new match",
+  "新規試合として複製",
+  "Создать копию матча",
+  "Dupliquer le match"
+ ],
+ "还原赛事": [
+  "Revert match",
+  "試合を元に戻す",
+  "Отменить правки матча",
+  "Rétablir le match"
+ ],
+ "待同步": [
+  "Unsynced",
+  "未同期",
+  "Не синхр.",
+  "Non synchronisé"
+ ],
+ "草稿": [
+  "Draft",
+  "下書き",
+  "Черновик",
+  "Brouillon"
+ ],
+ "未在 HUD 使用": [
+  "Not on HUD",
+  "HUD 未使用",
+  "Вне HUD",
+  "Hors HUD"
+ ],
+ "匹配选手": [
+  "Link players",
+  "選手を紐付け",
+  "Связать игроков",
+  "Lier les joueurs"
+ ],
+ "播出锁定": [
+  "On-air lock",
+  "送出ロック",
+  "Эфир защищён",
+  "Diffusion verrouillée"
+ ],
+ "应用到 HUD": [
+  "Apply to HUD",
+  "HUD に反映",
+  "В HUD",
+  "Appliquer au HUD"
+ ],
+ "创建赛事": [
+  "Create match",
+  "試合を作成",
+  "Создать матч",
+  "Créer le match"
+ ],
+ "保存并同步": [
+  "Save & sync",
+  "保存して同期",
+  "Сохранить и синхр.",
+  "Enregistrer et synchroniser"
+ ],
+ "HUD 使用中": [
+  "On HUD",
+  "HUD 使用中",
+  "В HUD",
+  "Sur le HUD"
+ ],
+ "保存赛事": [
+  "Save match",
+  "試合を保存",
+  "Сохранить матч",
+  "Enregistrer le match"
+ ],
+ "重新开赛": [
+  "Start fresh",
+  "再試合",
+  "Начать заново",
+  "Rejouer"
+ ],
+ "保留阵容、地图和 BP，清空比分": [
+  "Keep lineups, maps and veto. Reset scores.",
+  "メンバー、マップ、ピック・BAN を残してスコアをリセット",
+  "Сохранить составы, карты и вето. Сбросить счёт.",
+  "Conserver les équipes, les cartes et le veto. Réinitialiser les scores."
+ ],
+ "继承比分": [
+  "Keep scores",
+  "スコアを引き継ぐ",
+  "Сохранить счёт",
+  "Conserver les scores"
+ ],
+ "同时保留各图比分和当前地图": [
+  "Also keep map scores and the current map",
+  "各マップのスコアと進行中のマップも保持",
+  "Также сохранить счёт по картам и текущую карту",
+  "Conserver aussi les scores par carte et la carte en cours"
+ ],
+ "选择左队": [
+  "Choose left team",
+  "左チームを選択",
+  "Выбрать команду слева",
+  "Choisir l’équipe de gauche"
+ ],
+ "选择右队": [
+  "Choose right team",
+  "右チームを選択",
+  "Выбрать команду справа",
+  "Choisir l’équipe de droite"
+ ],
+ "地图": [
+  "Map",
+  "マップ",
+  "Карта",
+  "Carte"
+ ],
+ "搜索或输入自定义地图名": [
+  "Search or enter a custom map name",
+  "マップを検索・カスタム名を入力",
+  "Найти карту или ввести своё название",
+  "Chercher ou saisir un nom de carte"
+ ],
+ "清除地图": [
+  "Clear map",
+  "マップを解除",
+  "Убрать карту",
+  "Retirer la carte"
+ ],
+ "使用输入名称": [
+  "Use entered name",
+  "入力した名前を使用",
+  "Использовать введённое имя",
+  "Utiliser le nom saisi"
+ ],
+ "切换 HUD 赛事？": [
+  "Switch HUD match?",
+  "HUD の試合を切り替えますか？",
+  "Сменить матч в HUD?",
+  "Changer de match sur le HUD ?"
+ ],
+ "HUD 将更新队伍、地图和比分，并清空本场临时阵容。": [
+  "The HUD will update teams, maps and scores and clear this match’s temporary lineup.",
+  "HUD のチーム・マップ・スコアを更新し、この試合の一時メンバーを解除します。",
+  "HUD обновит команды, карты и счёт. Временный состав текущего матча будет сброшен.",
+  "Les équipes, les cartes et les scores du HUD seront mis à jour. La composition temporaire de ce match sera effacée."
+ ],
+ "切换赛事": [
+  "Switch match",
+  "試合を切り替え",
+  "Сменить матч",
+  "Changer de match"
+ ],
+ "删除赛事？": [
+  "Delete match?",
+  "試合を削除しますか？",
+  "Удалить матч?",
+  "Supprimer le match ?"
+ ],
+ "将从 HUD 移除，清空本场临时阵容。": [
+  "will be removed from the HUD and its temporary lineup cleared.",
+  "を HUD から削除し、この試合の一時メンバーを解除します。",
+  "будет удалён из HUD вместе с временным составом.",
+  "sera retiré du HUD et sa composition temporaire sera effacée."
+ ],
+ "自动切换到剩余的第一场赛事。": [
+  "The HUD will switch to the first remaining match.",
+  "残った試合のうち先頭の試合に切り替わります。",
+  "HUD переключится на первый оставшийся матч.",
+  "Le HUD passera au premier match restant."
+ ]
+}

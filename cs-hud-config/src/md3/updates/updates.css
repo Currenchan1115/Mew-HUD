@@ -1,0 +1,109 @@
+/* Shared update actions live inside the console so theme changes apply in place. */
+.up-dialog,.up-notice,.up-settings,.about>header {
+  --up-key:var(--md-sys-color-primary);
+  --up-on:var(--md-sys-color-on-primary);
+  --up-fill:var(--md-sys-color-primary-container);
+  --up-ink:var(--md-sys-color-on-primary-container);
+}
+.up-dialog button,.up-dialog a,.up-notice button,.up-settings button,.about button.up-launch {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; color:inherit;
+  font:inherit; font-weight:710; border:none; background:none; cursor:pointer; padding:0;
+  transition:background .16s, color .16s, transform .2s var(--wd-curve), border-radius .28s var(--wd-curve)
+}
+.up-settings>div:first-child { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+.up-settings strong { font-size:16px; font-weight:750 }
+.up-settings small { color:var(--sub); line-height:1.45; font-size:13px }
+.up-settings [role=group] { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px }
+.up-settings [role=group] button { padding:9px 10px; font-size:14px; background:var(--raised); border-radius:13px; min-height:44px }
+.up-settings [role=group] button:hover { background:var(--high) }
+.up-settings [role=group] button[aria-pressed=true] { border-radius:24px; color:var(--up-ink); background:var(--up-fill) }
+.up-settings .material-symbols-rounded,.about .up-launch .material-symbols-rounded { font-size:19px }
+.up-settings .up-launch,.about .up-launch { font-size:14px; min-height:36px; border-radius:24px; color:var(--key); padding:0 12px }
+.about .up-launch { margin-left:auto; background:var(--plate) }
+.up-settings .up-launch:hover,.about .up-launch:hover { background:var(--high) }
+.up-settings button:disabled,.up-dialog button:disabled { opacity:.48; cursor:default }
+.md3e-app .dc-tools .up-status:not(.md3e-top-app-status) { padding:0 9px; gap:4px; background:var(--dc-pair); color:var(--dc-tone); font-size:12px; font-variant-numeric:tabular-nums }
+.up-notice {
+  display:flex; align-items:center; padding:7px 10px; gap:14px; position:fixed; z-index:1800;
+  top:74px; right:22px; background:var(--dc-panel); color:var(--dc-ink); border-radius:30px;
+  box-shadow:0 9px 34px #0002,inset 0 0 0 1px color-mix(in oklab,var(--dc-sub) 18%,transparent);
+  -webkit-app-region:no-drag;
+}
+.up-notice button:first-child { gap:13px; padding:5px; font-size:13px; color:var(--dc-sub); text-align:left }
+.up-notice strong { display:block; font-size:17px; color:var(--dc-ink) }
+.up-notice .material-symbols-rounded { width:42px; height:42px; border-radius:100%; display:grid; place-items:center; background:var(--up-fill); color:var(--up-ink) }
+.up-notice button:last-child span { background:transparent; color:var(--dc-sub); font-size:20px }
+.up-notice button:last-child:hover span { background:var(--dc-tile) }
+.up-dialog {
+  position:fixed; inset:0; margin:auto; padding:0; border:0; border-radius:34px;
+  width:min(514px,92vw); max-height:calc(100dvh - 40px); overflow:auto;
+  color:var(--dc-ink); background:var(--md-sys-color-surface-container);
+  box-shadow:0 15px 72px #0003; -webkit-app-region:no-drag; scrollbar-width:thin;
+}
+.up-dialog::backdrop { background:color-mix(in srgb,var(--md-sys-color-scrim) 49%,transparent) }
+.up-inner { position:relative; padding:10px }
+.up-art {
+  position:relative; isolation:isolate; display:grid; align-items:start; overflow:hidden;
+  min-height:134px; border-radius:25px 25px 13px 13px; padding:16px 21px;
+  background:color-mix(in oklab,var(--mew-wave-sky-80) 50%,var(--md-ref-palette-primary-95));
+  color:var(--md-ref-palette-primary-10);
+}
+.up-art > div:first-of-type { display:grid; width:max-content; max-width:67%; font-size:14px; line-height:1.2; font-weight:800 }
+.up-art strong { font-size:clamp(29px,4vw,40px); letter-spacing:-.04em; font-weight:890; overflow-wrap:anywhere; line-height:1.15 }
+.up-sea { position:absolute; z-index:-1; inset:0; width:100%; height:100% }
+.up-ship { position:absolute; width:92px; left:63%; bottom:10%; rotate:-33deg; color:var(--md-ref-palette-primary-95) }
+.up-dialog .up-close { position:absolute; top:22px; right:23px; color:var(--md-ref-palette-primary-10); border-radius:50%; width:36px; height:36px; background:color-mix(in srgb,var(--md-ref-palette-primary-95) 74%,transparent) }
+.up-dialog .up-close:hover { background:var(--md-ref-palette-primary-95) }
+.up-track { position:absolute; bottom:10px; height:7px; left:17px; right:17px; border-radius:8px; background:#0a122d4d }
+.up-track i { display:block; height:100%; background:var(--md-ref-palette-primary-95); border-radius:inherit; transition:width .34s linear }
+.up-body { padding:20px 14px 12px }
+.up-body h2 { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:23px; line-height:1.24; margin:0; font-weight:790 }
+.up-body output { color:var(--up-key); font-size:26px; font-weight:870 }
+.up-body p,.up-stats { color:var(--dc-sub); font-size:14px; line-height:1.55; margin:8px 0 0 }
+.up-body p[role=alert] { color:var(--md-sys-color-error) }
+.up-stats { display:flex; gap:5px 16px; flex-wrap:wrap; font-variant-numeric:tabular-nums }
+.up-stats span:first-child { margin-right:auto }
+.up-notes { margin-top:16px; border-radius:17px; background:var(--dc-panel); padding:13px 16px; max-height:min(28vh,215px); overflow:auto; font-size:14px; line-height:1.7; white-space:pre-line; overflow-wrap:anywhere }
+.up-body footer { display:flex; align-items:center; gap:7px; margin-top:24px; flex-wrap:wrap; justify-content:flex-end }
+.up-body footer :is(a,button) { font-size:14px; text-decoration:none; border-radius:24px; min-height:42px; padding:7px 16px; background:var(--dc-tile) }
+.up-body footer a { margin-right:auto; padding-inline:5px 9px; color:var(--dc-sub); gap:3px; background:none }
+.up-body footer a span { font-size:17px }
+.up-body footer .up-main { background:var(--up-key); color:var(--up-on); padding-inline:20px }
+.up-body footer :is(a,button:enabled):hover { filter:brightness(1.09); transform:translateY(-1px) }
+.up-body footer button:enabled:active,.up-launch:active,.up-settings button:active { transform:scale(.97) }
+[data-compact=true] .up-settings [role=group] button { min-height:35px; padding:6px; font-size:13px; gap:5px }
+[data-compact=true] .up-notice { top:53px; right:13px }
+@container (max-width:550px){
+  .up-settings [role=group] button { min-height:40px; padding:7px 4px; font-size:13px }
+  .up-settings [role=group] button:not([aria-pressed=true]) .material-symbols-rounded { display:none }
+  .about>header { flex-wrap:wrap; gap:4px }
+  .about .up-launch,.about .about-history { padding-inline:9px; font-size:13px }
+}
+@media(max-width:890px){ .up-status b { display:none } }
+@media(max-height:610px){
+  .up-art { min-height:104px; padding:13px 18px }
+  .up-art strong { font-size:30px }
+  .up-ship { width:72px }
+  .up-body { padding-block:14px 7px }
+  .up-body footer { margin-top:16px }
+  .up-notes { max-height:23vh }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .up-dialog[open],.up-notice { animation:up-in .27s var(--wd-curve) }
+  .up-dialog[open]::backdrop { animation:up-fade .19s ease-out }
+  .up-art[data-flow=true] .up-ship { animation:up-bob 2.5s ease-in-out infinite alternate }
+}
+@keyframes up-in { from { opacity:0; translate:0 8px; scale:.97 } }
+@keyframes up-fade { from { opacity:0 } }
+@keyframes up-bob { from { translate:-5px 3px } to { translate:7px -6px } }
+
+.up-art[data-moving=true] .up-ship { width:64px; transition:left .4s linear, bottom .4s linear, rotate .5s ease-out }
+.up-dialog .up-body footer a { font-size:13px }
+.up-dialog .up-body footer a:hover { text-decoration:underline; text-underline-offset:4px }
+[data-glass] .up-dialog,[data-glass] .up-notice { background:color-mix(in oklab,var(--dc-panel) 93%,transparent); backdrop-filter:var(--frost) }
+@media (max-height:610px) {
+  .up-art[data-moving=true] .up-ship { width:50px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .up-art[data-moving=true] .up-ship { transition:none }
+}

@@ -1,0 +1,155 @@
+{
+  "name": "mew-hud",
+  "version": "2.0.1",
+  "description": "CS2 Spectator HUD and Intelligence Control Terminal",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "radar": "node scripts/radar.cjs",
+    "assets": "node scripts/local-assets.cjs",
+    "build:dashboard": "npm run build:theme && node scripts/labels.cjs && npm --prefix cs-hud-config run build",
+    "test": "npm run build:theme && node --test \"test/*.test.*js\" && npm --prefix cs-hud-config test",
+    "pack:win": "npm run build:dashboard && electron-builder --dir --win --x64 --publish never",
+    "build:win": "npm run build:dashboard && electron-builder --win nsis --x64 --publish never",
+    "build:theme": "node scripts/theme.cjs"
+  },
+  "keywords": [
+    "cs2",
+    "hud",
+    "counter-strike",
+    "gsi",
+    "spectator",
+    "overlay"
+  ],
+  "author": "S4tsukiCurren",
+  "license": "GPL-3.0-only",
+  "type": "commonjs",
+  "build": {
+    "appId": "com.mewhud.app",
+    "productName": "Mew HUD",
+    "executableName": "Mew HUD",
+    "artifactName": "Mew-HUD-Setup-${version}-${arch}.${ext}",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Currenchan1115",
+        "repo": "Mew-HUD",
+        "releaseType": "release"
+      }
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "desktop-i18n.json",
+      "update-controller.js",
+      "ai-analysis.js",
+      "preload.js",
+      "server.js",
+      "config.js",
+      "runtime-paths.js",
+      "gsi-parser.js",
+      "state-manager.js",
+      "websocket.js",
+      "obs-controller.js",
+      "weapon-mapper.js",
+      "cs-hud-config/dist/**/*",
+      "build/icon.png",
+      "build/icon-16.png",
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY.md",
+      "LICENSES/**/*",
+      "cs-hud-config/public/fonts/*OFL.txt",
+      "cs-hud-config/src/vendor/*/LICENSE"
+    ],
+    "extraResources": [
+      {
+        "from": "hud",
+        "to": "uma-resources/hud",
+        "filter": [
+          "**/*",
+          "!**/*.bak",
+          "!**/*.tmp"
+        ]
+      },
+      {
+        "from": "seed",
+        "to": "uma-resources/seed"
+      },
+      {
+        "from": "build/uma-no-playground.flag",
+        "to": "uma-no-playground.flag"
+      },
+      {
+        "from": "packaging/esl-card",
+        "to": "uma-resources/esl-card"
+      },
+      {
+        "from": "counter-strike-icons-main/cs2/panorama/images/hud/deathnotice",
+        "to": "uma-resources/counter-strike-icons-main/cs2/panorama/images/hud/deathnotice"
+      },
+      {
+        "from": "counter-strike-icons-main/cs2/panorama/images/hud/teamcounter",
+        "to": "uma-resources/counter-strike-icons-main/cs2/panorama/images/hud/teamcounter"
+      },
+      {
+        "from": "gamestate_integration_observer.cfg",
+        "to": "uma-resources/gamestate_integration_observer.cfg"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mew HUD",
+      "runAfterFinish": true,
+      "installerHeader": "build/installer-header.bmp",
+      "installerSidebar": "build/installer-sidebar.bmp",
+      "uninstallerSidebar": "build/uninstaller-sidebar.bmp",
+      "include": "build/installer-clean.nsh",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "multiLanguageInstaller": false,
+      "deleteAppDataOnUninstall": false
+    },
+    "disableAsarIntegrity": true
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "electron-updater": "^6.8.9",
+    "express": "^5.2.1",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "electron": "^42.4.0",
+    "electron-builder": "^26.15.3",
+    "nodemon": "^3.1.14"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Currenchan1115/Mew-HUD.git"
+  }
+}

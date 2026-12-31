@@ -1,0 +1,761 @@
+#radar-container {
+  --radar-ct: #7c8df5;
+  --radar-ct-container: #252d57;
+  --radar-t: #e36c81;
+  --radar-t-container: #5a2631;
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  width: 388px;
+  height: 422px;
+  --radar-map-bar-height: 52px;
+  transition: height 400ms cubic-bezier(0.2, 0, 0, 1);
+  z-index: 32;
+  color: #f4f2fa;
+  font-family: 'Quicksand', sans-serif;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.34));
+}
+
+#radar-container[hidden] { display: none !important; }
+
+.md3-radar__surface {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 16px 16px 8px 8px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.md3-radar__header {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  background: rgba(48, 49, 58, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: height 400ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms cubic-bezier(0.3, 0, 0.8, 0.15);
+}
+
+.md3-radar__signal {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #9da1ad;
+  box-shadow: 0 0 0 4px rgba(157, 161, 173, 0.12);
+}
+
+.md3-radar.is-ready .md3-radar__signal {
+  background: #8fdb9c;
+  box-shadow: 0 0 0 4px rgba(143, 219, 156, 0.12);
+}
+
+.md3-radar__title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md3-radar__status {
+  color: #bfc1cb;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.md3-radar__viewport {
+  position: relative;
+  width: 386px;
+  height: 380px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.16);
+  transition: height 400ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+#radar-container.is-map-bar-collapsed {
+  height: 370px;
+}
+
+#radar-container.is-map-bar-collapsed .md3-radar__header {
+  height: 0;
+  opacity: 0;
+  border-bottom-color: transparent;
+}
+
+#radar-container.is-map-bar-collapsed .md3-radar__map-sequence {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.md3-radar__spawn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.md3-radar__spawn img { transition: none; }
+
+.md3-radar__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.md3-radar__map,
+.md3-radar__logos,
+.md3-radar__buyzones,
+.md3-radar__entities,
+.md3-radar__players {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.md3-radar__map,
+.md3-radar__logos,
+.md3-radar__buyzones {
+  object-fit: fill;
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md3-radar__map { z-index: 1; filter: grayscale(0.22) contrast(1.1) brightness(0.82); }
+.md3-radar__logos { z-index: 2; }
+.md3-radar__buyzones { z-index: 3; mix-blend-mode: screen; }
+.md3-radar.is-ready .md3-radar__map { opacity: 1; }
+.md3-radar.is-ready .md3-radar__logos { opacity: 0.72; }
+.md3-radar.is-ready .md3-radar__buyzones { opacity: 0.2; }
+
+.md3-radar__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 25% 25%;
+}
+
+.md3-radar__entities { z-index: 6; }
+.radar-site-label {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 5px;
+  background: rgba(18, 19, 24, 0.54);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  transform: translate(-50%, -50%) scale(var(--radar-marker-scale, 1));
+}
+.md3-radar__players { z-index: 8; }
+
+.md3-radar__unknown {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  color: #aeb0ba;
+  background: #202127;
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+
+.md3-radar.is-ready .md3-radar__unknown { opacity: 0; }
+
+.md3-radar__unknown-mark {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 6px #202127, inset 0 0 0 7px currentColor;
+}
+
+.md3-radar__unknown-text {
+  max-width: 220px;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar-player,
+.radar-entity,
+.radar-bomb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: auto;
+  transform: translate3d(0, 0, 0) translate(-50%, -50%);
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.radar-player {
+  --team-color: var(--radar-ct);
+  --team-border: #C6CDF5;
+  left: 0;
+  top: 0;
+  bottom: auto;
+  transition: opacity 140ms ease;
+  --team-container: var(--radar-ct-container);
+  width: 33px;
+  height: 33px;
+}
+
+.radar-player.is-t {
+  --team-color: var(--radar-t);
+  --team-border: #F5C6CF;
+  --team-container: var(--radar-t-container);
+}
+
+.radar-player__direction {
+  position: absolute;
+  inset: 0;
+  background: var(--team-color);
+  clip-path: polygon(50% 0, 84% 62%, 16% 62%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+  transform: rotate(var(--player-angle, 0deg));
+}
+
+.radar-player__core {
+  position: absolute;
+  left: 4.5px;
+  top: 4.5px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--team-border);
+  border-radius: 50%;
+  background: var(--team-container);
+  color: #fff;
+  font-family: 'Quicksand Local', 'Quicksand', 'Segoe UI', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  transition:
+    background-color 180ms cubic-bezier(0.3, 0, 1, 1),
+    color 180ms cubic-bezier(0.3, 0, 1, 1),
+    box-shadow 220ms cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Damage is shown inside the circular marker: a red edge that fades toward its centre. */
+.radar-player.is-damaged:not(.is-dead) .radar-player__core::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255, 72, 86, 0) 25%, rgba(255, 72, 86, .16) 58%, rgba(255, 52, 70, .82) 100%);
+  animation: radar-player-damage 680ms cubic-bezier(.2, 0, 0, 1) both;
+}
+
+@keyframes radar-player-damage {
+  0% { opacity: 0; transform: scale(.84); }
+  28% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+.radar-player__portrait {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  image-rendering: auto;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  /* The marker moves as one unit. Sample its photo at the current zoom. */
+  transition: opacity 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.radar-player__portrait.is-loaded { opacity: 1; }
+.radar-player__portrait[hidden] { display: none; }
+
+.radar-player__label {
+  position: relative;
+  z-index: 1;
+  font-family: 'Quicksand Local', 'Quicksand', 'Segoe UI', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0;
+}
+
+/* Keep the actively observed player above every other player marker, regardless of map height. */
+.radar-player.is-observed:not(.is-dead) { z-index: 2147483647 !important; }
+
+.radar-player.is-observed:not(.is-dead) .radar-player__direction {
+  transform: rotate(var(--player-angle, 0deg)) scale(1.28);
+}
+
+.radar-player.is-observed:not(.is-dead) .radar-player__core {
+  transform: scale(1.28);
+}
+
+.radar-player.is-flashed .radar-player__core {
+  background: #fff;
+  color: #202127;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.34), 0 0 12px #fff;
+}
+
+.radar-player.is-dead { z-index: 1 !important; opacity: 0.44; }
+.radar-player.is-dead .radar-player__direction { display: none; }
+.radar-player.is-dead .radar-player__core {
+  border-radius: 3px;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: #35363d;
+  color: transparent;
+  transform: rotate(45deg) scale(0.72);
+}
+
+.radar-player.is-dead .radar-player__core::before,
+.radar-player.is-dead .radar-player__core::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 7px;
+  height: 1px;
+  background: #d9d8df;
+}
+
+.radar-player.is-dead .radar-player__core::after { transform: rotate(90deg); }
+
+.radar-player__c4 { display: none; }
+
+.radar-player.has-c4:not(.is-dead) .radar-player__core {
+  border-color: var(--radar-t);
+}
+.radar-entity {
+  --entity-color: #DADDE6;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+.radar-entity.is-ct { --entity-color: #C6CDF5; }
+.radar-entity.is-t { --entity-color: #F5C6CF; }
+
+.radar-entity.is-smoke,
+.radar-entity.is-flame {
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.radar-entity.is-entering,
+.radar-entity.is-leaving { opacity: 0; }
+
+.radar-entity.is-smoke {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 0;
+  background: var(--entity-color);
+  -webkit-mask: url("../radar_assets/smoke-area.svg") center / contain no-repeat;
+  mask: url("../radar_assets/smoke-area.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+}
+
+.radar-entity.is-flame {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--entity-color);
+  -webkit-mask: url("../radar_assets/inferno-area.svg") center / contain no-repeat;
+  mask: url("../radar_assets/inferno-area.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+}
+
+.radar-entity.is-flashbang,
+.radar-entity.is-hegrenade { width:0; height:0; transition:none; }
+.radar-entity.is-flashbang::before,
+.radar-entity.is-flashbang::after,
+.radar-entity.is-hegrenade::before {
+  content:""; position:absolute; pointer-events:none;
+}
+.radar-entity.is-flashbang::before {
+  inset:-14px; border-radius:50%; border:1.6px solid #fff2ca;
+  background:radial-gradient(circle,#fff9dc 0%,#fff4c976 38%,#ffebb60a 70%);
+  box-shadow:0 0 7px #fff1c392;
+  animation:radar-flash-ring 430ms cubic-bezier(.14,.67,.27,1) both;
+}
+.radar-entity.is-flashbang::after {
+  inset:-12px; background:#fffbe9;
+  clip-path:polygon(50% 0,61% 36%,81% 19%,67% 40%,100% 50%,67% 59%,81% 81%,60% 66%,50% 100%,40% 66%,19% 81%,33% 59%,0 50%,33% 40%,19% 19%,39% 36%);
+  animation:radar-flash-core 380ms ease-out both;
+}
+.radar-entity.is-hegrenade::before {
+  inset:-28px;
+  background:url("../assets/mew-radar/he-burst.webp") no-repeat 0 0 / 900% 100%;
+  animation:radar-he 630ms steps(9,end) both;
+}
+
+.radar-entity.is-projectile {
+  width: 18px;
+  height: 18px;
+  color: #d9deef;
+  filter: drop-shadow(0 1px 1px #0d1526) drop-shadow(0 0 1px #0d1526);
+}
+.radar-entity.is-projectile::before {
+  content:""; position:absolute; inset:0;
+  background:currentColor;
+  -webkit-mask: var(--projectile-icon) center / contain no-repeat;
+  mask: var(--projectile-icon) center / contain no-repeat;
+}
+.radar-entity.is-projectile[data-glyph="flashbang"]::before,
+.radar-entity.is-projectile[data-glyph="molotov"]::before { inset:-1px }
+
+.radar-bomb {
+  z-index: 9;
+  width: 21px;
+  height: 21px;
+  display: none;
+  pointer-events: none;
+  color: #ffdbc0;
+}
+.radar-bomb.is-visible { display: block; }
+.radar-bomb svg { display: block; width: 100%; height: 100%; }
+.radar-bomb.is-planting { color: #ffb593; }
+.radar-bomb.is-planted { color: #ff6879; }
+.radar-bomb.is-defusing { color: var(--radar-ct, #94c4ff); }
+
+body.team-color-theme .radar-bomb.is-dropped { color: var(--mew-t-paper, #ffdbc0); }
+body.team-color-theme .radar-bomb.is-planting { color: var(--mew-t-soft, #ffb593); }
+body.team-color-theme .radar-bomb.is-planted { color: var(--mew-t-light, #ff6879); }
+
+/* Only blink the tiny LED, keeping the silhouette fixed at the plant. */
+.radar-bomb:is(.is-planted,.is-defusing) .radar-bomb__display { fill: #fff0df; }
+@media (prefers-reduced-motion: no-preference) {
+  .radar-bomb.is-planting .radar-bomb__display { animation: radar-c4-led .58s ease-in-out infinite; }
+  .radar-bomb:is(.is-planted,.is-defusing) .radar-bomb__display { animation: radar-c4-led 1.2s ease-out infinite; }
+}
+@keyframes radar-c4-led {
+  0%, 40%, 100% { fill: #172137; }
+  10%, 19% { fill: #fff0df; }
+}
+
+@keyframes radar-lock {
+  0%, 100% { transform: scale(0.94); opacity: 0.58; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+
+@keyframes radar-flash-ring {
+  0% { transform:scale(.24); opacity:1 }
+  30% { opacity:.88 }
+  100% { transform:scale(1.5); opacity:0 }
+}
+@keyframes radar-flash-core {
+  0% { transform:scale(.65); opacity:1 }
+  16% { transform:scale(1.24) }
+  55% { opacity:1 }
+  100% { transform:scale(.18); opacity:0 }
+}
+@keyframes radar-he { to { background-position:112.5% 0 } }
+
+@media (prefers-reduced-motion: reduce) {
+  #radar-container *, #radar-container *::before, #radar-container *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  #radar-container .is-hegrenade::before { background-position:25% 0 }
+}
+
+#radar-container { transform: scale(var(--radar-scale, 1)); transform-origin: top left; }
+.radar-player.is-ct.is-observed:not(.is-photo):not(.is-dead) .radar-player__core { background-color: #C6CDF5; color: #11120f; border-color: var(--team-border); }
+.radar-player.is-t.is-observed:not(.is-photo):not(.is-dead) .radar-player__core { background-color: #F5C6CF; color: #11120f; border-color: var(--team-border); }
+.radar-player.is-photo .radar-player__core { background-repeat: no-repeat; background-color: var(--team-container); background-clip: padding-box; color: transparent; }
+.radar-player.is-ct.is-observed.is-photo:not(.is-dead) .radar-player__core { background-color: #C6CDF5; border-color: var(--team-border); }
+.radar-player.is-t.is-observed.is-photo:not(.is-dead) .radar-player__core { background-color: #F5C6CF; border-color: var(--team-border); }
+.radar-player.is-t.has-c4.is-observed:not(.is-dead) .radar-player__core { border-color: var(--radar-t); }
+.md3-radar__header { height: 48px; gap: 8px; padding: 5px 10px; }
+.md3-radar__header-copy { display: grid; min-width: 0; flex: 1; gap: 3px; }
+.md3-radar__match-line { overflow: hidden; color: #c9cbd5; font-family: 'JetBrains Mono', monospace; font-size: 8px; line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
+.md3-radar__match-pack { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.md3-radar__pick-logo { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.08); color: #c6cdf5; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; opacity: .45; }
+.md3-radar__pick-logo.is-set { opacity: 1; }
+.md3-radar__pick-logo img { display: block; max-width: 17px; max-height: 17px; object-fit: contain; }
+.md3-radar__map-score { min-width: 42px; color: #f4f2fa; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; text-align: right; }
+.md3-radar__viewport { height: 372px; }
+
+/* Completed maps carry the winner watermark; only the active map is emphasized. */
+.md3-radar__header {
+  position: relative;
+  height: 52px;
+  padding-bottom: 0;
+}
+
+.md3-radar__map-sequence {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 4px;
+  display: flex;
+  height: 40px;
+  gap: 4px;
+  overflow: hidden;
+  padding: 3px;
+  border-radius: 13px;
+  background: rgba(18, 19, 24, .92);
+  transition: opacity 200ms cubic-bezier(0.3, 0, 0.8, 0.15), transform 400ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md3-radar__map-card {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.md3-radar__map-card.is-history {
+  color: #f4f2fa;
+  background: #34353d;
+}
+
+.md3-radar__map-card.is-history.is-ct { background: #42485f; }
+.md3-radar__map-card.is-history.is-t { background: #5b4049; }
+
+/* In the neutral Mew layout, a completed map uses the winning team's
+   representative color instead of the temporary CT/T side color. */
+body:not(.team-color-theme) .md3-radar__map-card.is-history.has-representative-color {
+  background: color-mix(in srgb, var(--radar-map-winner-color) 46%, #34353d);
+}
+
+.md3-radar__map-card.is-future {
+  color: #d9d8e2;
+  background: #292a31;
+}
+
+.md3-radar__map-card.is-future.has-pick {
+  align-items: center;
+  padding: 0 6px;
+}
+
+.md3-radar__map-card.is-current {
+  flex-grow: 1.18;
+  justify-content: center;
+  color: #1b1c22;
+  background: #e4e7f7;
+}
+
+.md3-radar__map-card-logo {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  opacity: .17;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  filter: saturate(.9) contrast(1.08);
+}
+
+.md3-radar__map-card-pick {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: 23px;
+  height: 21px;
+  place-items: center;
+  border-radius: 0 9px 0 9px;
+  color: #f8f8fc;
+  background: rgba(18, 19, 24, .98);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.md3-radar__map-card-pick::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  border-top-right-radius: 7px;
+  box-shadow: 3px -3px 0 3px rgba(18, 19, 24, .98);
+}
+
+.md3-radar__map-card-pick::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  width: 7px;
+  height: 7px;
+  border-top-right-radius: 7px;
+  box-shadow: 3px -3px 0 3px rgba(18, 19, 24, .98);
+}
+
+.md3-radar__map-card-pick.is-ct { color: #aebcff; }
+.md3-radar__map-card-pick.is-t { color: #ffadbd; }
+.md3-radar__map-card-pick img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+/* The active map keeps its pick mark inline with the name for quick scanning. */
+.md3-radar__map-card-current-pick {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 6px;
+  color: #1b1c22;
+  background: rgba(27, 28, 34, .09);
+  font-size: 8px;
+  font-weight: 800;
+}
+.md3-radar__map-card-current-pick.is-ct { color: #42529a; }
+.md3-radar__map-card-current-pick.is-t { color: #a33d58; }
+.md3-radar__map-card-current-pick img {
+  display: block;
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.md3-radar__map-card-name,
+.md3-radar__map-card-score {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.md3-radar__map-card-name {
+  min-width: 0;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.md3-radar__map-card-score {
+  flex: 0 0 auto;
+  font-size: 9px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.md3-radar__map-card.is-current .md3-radar__map-card-name {
+  font-size: 12px;
+}
+
+.md3-radar__viewport { height: 370px; }
+
+
+/* Compact map strip: redundant live-map metadata remains in the DOM for data updates, but is not rendered. */
+.md3-radar__header {
+  height: 52px;
+  padding: 0;
+}
+.md3-radar__header > :not(.md3-radar__map-sequence) { display: none; }
+.md3-radar__map-sequence { bottom: 4px; }
+.md3-radar__viewport { height: 370px; }
+/* Centered map-card composition: map name above, completed score below. */
+.md3-radar__map-card.is-history {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 5px;
+  text-align: center;
+}
+
+.md3-radar__map-card-name {
+  width: 100%;
+  overflow: visible;
+  text-align: center;
+  text-overflow: clip;
+}
+
+.md3-radar__map-card.is-history .md3-radar__map-card-name {
+  font-size: 10px;
+  line-height: 10px;
+}
+
+.md3-radar__map-card-score {
+  width: 100%;
+  font-size: 9px;
+  line-height: 9px;
+  text-align: center;
+}
+/* Local typography for OBS: map-strip labels must not depend on Google Fonts. */
+.md3-radar__map-card-name,
+.md3-radar__map-card-score {
+  font-family: 'Quicksand Local', 'Segoe UI', sans-serif;
+  font-weight: 700;
+}
+
+/* A five-map series leaves room for five-character names at the standard
+   scale. Longer labels compact themselves instead of colliding with a pick. */
+.md3-radar__map-card:not(.is-history) .md3-radar__map-card-name.is-compact {
+  font-size: 9px;
+  letter-spacing: -.18px;
+}
+
+.md3-radar__map-card:not(.is-history) .md3-radar__map-card-name.is-extra-compact {
+  font-size: 8px;
+  letter-spacing: -.32px;
+}

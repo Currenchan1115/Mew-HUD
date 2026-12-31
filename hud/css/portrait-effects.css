@@ -1,0 +1,139 @@
+.portrait-fx {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(#000 80%, rgb(0 0 0 / .76) 95%, rgb(0 0 0 / .36));
+  transition: opacity 470ms ease-out, transform 560ms cubic-bezier(.2,.55,.35,1);
+}
+.portrait-fx[data-active] {
+  opacity: 1;
+  transform: none;
+}
+.portrait-fx[data-immediate] { transition: none; }
+
+.portrait-fx-smoke {
+  transition:opacity .54s cubic-bezier(.42,0,.65,1);
+  mask-image:linear-gradient(to bottom,#000 0 66%,transparent 98%);
+}
+.portrait-fx-smoke[data-active] {transition-duration:.21s;transition-timing-function:ease-out}
+/* Translate each bank independently so the idle curl can finish uninterrupted. */
+.portrait-fx-smoke :is(.mist-far,.mist-curl,.mist-front) {
+  transition:translate .5s cubic-bezier(.21,.63,.29,1);
+}
+.portrait-fx-smoke[data-motion]:not([data-active]) .mist-a {translate:-17% -11%}
+.portrait-fx-smoke[data-motion]:not([data-active]) .mist-b {translate:19% -14%}
+.portrait-fx-smoke[data-motion]:not([data-active]) .mist-far {translate:0 -13%;transition-duration:.54s}
+.portrait-fx-smoke[data-motion]:not([data-active]) .mist-front {translate:0 15%;transition-duration:.38s}
+.portrait-fx-smoke[data-active] :is(.mist-far,.mist-curl,.mist-front) {transition-duration:.24s}
+.portrait-fx-fire-gif {transition:opacity .48s cubic-bezier(.33,0,.47,1)}
+.portrait-fx-fire-gif[data-active] {transition:opacity .16s ease-out}
+.portrait-fx-smoke .mist-far {fill:var(--portrait-fx-color);opacity:.55}
+.portrait-fx-smoke .mist-curl {
+  fill:color-mix(in oklab,var(--portrait-fx-light) 75%,var(--portrait-fx-color));opacity:.79;
+}
+.portrait-fx-smoke .mist-b {opacity:.69}
+.portrait-fx-smoke .mist-front {fill:var(--portrait-fx-light);opacity:.86}
+.portrait-fx-smoke .mist-rim {fill:var(--portrait-fx-light)}
+.portrait-fx-smoke :is(.mist-far,.mist-curl,.mist-front) {transform-box:fill-box;transform-origin:50% 100%}
+.portrait-fx-smoke .mist-bubble {transform-box:fill-box;transform-origin:center;fill:var(--portrait-fx-light)}
+.portrait-fx-smoke[data-motion] .mist-far {animation:mist-roll 3.5s ease-in-out -1s infinite reverse}
+.portrait-fx-smoke[data-motion] .mist-a {animation:mist-roll 2.6s ease-in-out -.5s infinite}
+.portrait-fx-smoke[data-motion] .mist-b {animation:mist-roll 3.1s ease-in-out -2.1s infinite reverse}
+.portrait-fx-smoke[data-motion] .mist-front {animation:mist-roll 2.9s ease-in-out -1.3s infinite}
+.portrait-fx-smoke[data-motion] .mist-bubble {animation:mist-lift 2.6s ease-out -.45s infinite}
+.portrait-fx-smoke[data-motion] .mist-b .mist-bubble {animation-duration:3.1s;animation-delay:-1.95s}
+@keyframes mist-roll {
+  0%,100% {transform:translate(-5px,2px) scale(1,.95)}
+  35% {transform:translate(2px,-2px) scale(1.04,1.08)}
+  70% {transform:translate(8px,0) scale(1.08,1)}
+}
+@keyframes mist-lift {
+  0% {transform:translate(6px,23px) scale(.45);opacity:0}
+  22% {opacity:.9}
+  42% {transform:translate(0,2px) scale(1);opacity:.82}
+  71%,100% {transform:translate(-6px,-9px) scale(.44);opacity:0}
+}
+
+.side-row .card > .portrait-fx-smoke {
+  width:138px;height:67px;left:0;bottom:59px;z-index:6;
+}
+.side-row .card-wrap:nth-child(even) .portrait-fx-smoke {scale:-1 1}
+.side-row .card > .portrait-fx-fire-gif {
+  width:174px;height:128px;left:-18px;top:65px;bottom:auto;
+  clip-path:inset(0 18px 10px);
+  mask-image:linear-gradient(transparent 24%,#000 36% 68%,transparent 85%);
+  filter:url(#mew-fire-ct);z-index:6;
+}
+.side-row .card.is-t > .portrait-fx-fire-gif {filter:url(#mew-fire-t)}
+.side-row .card > .portrait-fx-fire-gif[data-active] {opacity:.86}
+.side-row .card > .portrait-fx:not([data-motion]) {visibility:hidden}
+.side-row .card.is-dead > .portrait-fx {opacity:0;transition-duration:.15s}
+body:not(.wave-cards) .side-row .card > .portrait-fx-fire-gif {
+  left:-33px;top:63px;width:172px;height:126px;
+  clip-path:inset(8px 1px 12px 33px);
+}
+body:not(.wave-cards) .side-row .card > .portrait-fx-smoke {height:64px;bottom:53px}
+:root[data-mew-embed] .card:not([data-avatar]) > .portrait-fx-fire-gif {
+  --card-x:24px;width:133px;height:100px;bottom:-32px;z-index:4;
+  mask-image:linear-gradient(transparent 28%,#000 36% 60%,transparent 69%);
+}
+:root[data-mew-embed] .card:not([data-avatar]) > .portrait-fx-fire-gif[data-active] {opacity:.78}
+:root[data-mew-embed] .card > .portrait-fx-smoke {
+  --card-x:32px;width:117px;height:42px;bottom:-6px;z-index:4;
+  mask-image:radial-gradient(ellipse at 50% 57%,#000 0 35%,transparent 72%);
+}
+:root[data-card-side="right"] .card > .portrait-fx-smoke {scale:-1 1}
+.card > .portrait-fx-fire-gif[data-active] + .portrait-fx-smoke[data-active] {opacity:.56}
+.card > .portrait-fx[data-immediate] {transition:none}
+
+.portrait-fx-fire:not(.portrait-fx-fire-gif) { transform: translateY(9%) scaleY(.42); }
+.portrait-fx-fire[data-active] {
+  transition-duration: 230ms, 370ms;
+  transition-timing-function: ease-out, cubic-bezier(.16,.76,.25,1);
+}
+.portrait-fire-tip { stop-color: var(--portrait-fx-light); stop-opacity: .83; }
+.portrait-fire-mid { stop-color: color-mix(in oklab, var(--portrait-fx-light) 63%, var(--portrait-fx-color)); }
+.portrait-fire-base { stop-color: var(--portrait-fx-color); stop-opacity: .87; }
+.portrait-fire-fold { fill: var(--portrait-fx-light); opacity: .32; }
+.portrait-fire-ember { fill: var(--portrait-fx-light); opacity: 0; }
+.portrait-fx[data-motion] .portrait-fire-tongue {
+  animation: portrait-fire-curl .88s ease-in-out infinite;
+}
+.portrait-fx[data-motion] .portrait-fire-tongue-right {
+  animation-duration: 1.11s;
+  animation-delay: -.62s;
+}
+.portrait-fx[data-motion] .portrait-fire-fold {
+  transform-origin: center bottom;
+  transform-box: fill-box;
+  animation: portrait-fire-fold .71s ease-in-out infinite alternate;
+}
+.portrait-fx[data-motion] .portrait-fire-fold-right {
+  animation-duration: .94s;
+  animation-delay: -.35s;
+}
+.portrait-fx[data-motion] .portrait-fire-ember { animation: portrait-fire-ember 1.13s ease-out -.15s infinite; }
+.portrait-fx[data-motion] .portrait-fire-ember-right { animation-duration: 1.54s; animation-delay: -.75s; }
+
+@keyframes portrait-fire-curl {
+  23% { d: path("M26 117C21 98 33 90 37 78C42 64 30 57 37 45C42 55 51 57 57 51C65 45 57 37 61 27C65 17 72 15 68 7C91 16 80 32 85 45C90 57 107 53 106 74C116 71 120 62 117 58C134 69 128 86 121 96C115 105 116 111 121 117Z"); }
+  49% { d: path("M26 117C22 101 39 91 44 77C51 62 42 57 49 43C49 53 60 55 66 47C73 38 69 32 77 22C84 13 94 11 96 3C106 23 91 29 94 42C96 55 108 57 108 70C119 65 116 56 122 49C135 68 130 85 123 95C115 106 117 112 121 117Z"); }
+  76% { d: path("M26 117C21 97 37 92 42 78C47 65 36 56 43 46C46 55 55 57 62 51C71 42 64 33 70 25C76 16 83 16 85 9C99 26 82 33 89 46C95 55 110 55 109 75C119 69 120 64 121 55C136 71 126 88 122 97C118 106 117 110 121 117Z"); }
+}
+@keyframes portrait-fire-fold {
+  from { transform: translateX(-3px) scale(.92,.8); opacity: .22; }
+  to { transform: translateX(2px) scale(1.06,1.05); opacity: .42; }
+}
+@keyframes portrait-fire-ember {
+  0% { transform: translate(5px, 10px); opacity: 0; }
+  28% { opacity: .66; }
+  78%, 100% { transform: translate(-5px, -28px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-fx, .portrait-fx[data-active] { transition: none; }
+  .portrait-fx[data-motion] * { animation: none !important;transition:none!important }
+  .card > .portrait-fx {transition:none!important}
+}

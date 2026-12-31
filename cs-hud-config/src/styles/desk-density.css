@@ -1,0 +1,282 @@
+/* Compact mode changes the workspace furniture, never the HUD coordinate system. */
+.m3-app.md3e-app[data-compact=true]{
+ --wd-page:18px;--wd-section:14px;--wd-row:10px;--wd-join:4px;--wd-mini:9px;
+ --desk-gap:7px;--desk-hit:34px;
+ --shell-rail:54px;--shell-bar:46px;--shell-corner:var(--wd-page);
+ & .md3e-nav-rail{grid-template-rows:44px minmax(0,1fr) 40px;padding:3px 0 6px}
+ & .md3e-rail-brand{width:42px;height:42px;padding:5px}
+ & .md3e-rail-brand .mew-wave-mark{width:32px;height:32px}
+ & .md3e-rail-destinations{width:100%;padding-top:7px;gap:5px}
+ & .md3e-rail-destinations>button{width:46px;min-height:40px;height:40px;grid-template-rows:40px;padding:0;gap:0}
+ & .md3e-rail-destinations>button>span:last-child{display:none}
+ & .md3e-rail-indicator{width:42px;height:38px;border-radius:14px}
+ & .md3e-rail-utilities .md3e-icon-button{width:38px;height:38px}
+ & .md3e-top-app-bar{min-height:0;padding-inline:9px 5px}
+ & .md3e-top-app-title strong{font-size:17px}
+ & .md3e-top-app-bar .window-titlebar-actions button{height:34px;width:36px}
+ & .md3e-top-app-bar .dc-tools>button{min-height:0;height:32px}
+ & main.m3-main.md3e-main{padding:4px 10px 9px 5px}
+ & :is(.mx-desk,.mu-desk,.mu-left,.mu-right,.ps-root,.pd-root,.ld-console,.ld-squads,.dc-live,.tip-desk,.le-root,.ps-form,.mx-content,.ar-team){gap:var(--desk-gap)}
+
+ /* Live and pre-match: let the roster and preview reclaim the header space. */
+ & .ld-console,& .ld-console[data-live=true]{grid-template-rows:clamp(72px,12vh,118px) auto minmax(0,1fr) auto}
+ & .ld-console[data-live=true]{grid-template-rows:clamp(62px,10vh,96px) auto minmax(0,1fr) auto}
+ & .ld-hero{clip-path:inset(0 round var(--wd-page))}
+ & .ld-club .ld-logo{width:clamp(40px,5.8cqw,76px);height:73%}
+ & .ld-hero .ld-club{gap:1cqw;padding-inline:4%}
+ & .ld-club>b{font-size:clamp(30px,4cqw,53px)}
+ & .ld-team-copy strong{font-size:clamp(17px,2.1cqw,30px)}
+ & .ld-map strong{font-size:clamp(16px,1.9cqw,24px)}
+ & .ld-map small{font-size:12px}
+ & .ld-toolbar,& .ld-actions,& .ld-dock{gap:5px}
+ & .ld-toolbar{padding:0 2px}
+ & .ld-console :is(.ld-actions,.ld-dock) button{height:var(--desk-hit);min-height:0;font-size:13px;gap:5px}
+ & .ld-console .ld-actions button:not(.wd-check,.dc-roster-lock,.wd-warnings){padding-inline:11px}
+ & .ld-dock{padding:4px 5px;border-radius:16px}
+ & .ld-toolbar .dc-mode{height:34px;padding:2px}
+ & .ld-toolbar .dc-mode button{height:30px;font-size:13px;padding:0 13px}
+ & .ld-side{padding:0 4px 4px}
+ & .ld-side header{min-height:33px;padding:4px 9px;gap:8px}
+ & .ld-side header strong{font-size:14px}
+ & .ld-side header b{line-height:20px}
+ & .ld-side .ld-rows{grid-template-rows:repeat(var(--rows),minmax(43px,1fr));gap:3px;border-radius:8px 8px 14px 14px}
+ & .ld-rows .ld-seat{gap:clamp(5px,.8cqw,12px);padding:0 9px 0 4px}
+ & .ld-seat .ar-disc{height:clamp(34px,6.6vh,64px);max-height:calc(100% - 6px)}
+ & .ld-seat .ld-state{height:32px;width:32px}
+ & .ld-person strong{font-size:clamp(14px,1.5cqw,19px)}
+ & .dc-live :is(.dc-cues,.dc-monitor){padding:7px;gap:6px}
+ & .dc-live .dc-pads{gap:4px}
+ & .dc-live .dc-roster{gap:6px}
+
+ /* Team and player lists retain portraits, drag grips and bulk selectors. */
+ & .ps-root.ar-root{grid-template-columns:clamp(206px,21vw,265px) minmax(0,1fr)}
+ & .ps-root .ps-list{padding:6px;gap:4px}
+ & .ps-root .ps-find{height:38px;min-height:38px}
+ & .ps-root .ps-find :is(label,.ar-create,.ar-create>.m3-icon-button){height:38px;min-height:38px}
+ & .ps-root .ps-find :is(.ar-create,.ar-create>.m3-icon-button){width:38px;min-width:38px}
+ & .ps-root .ps-filters,& .ps-root .ps-filters>:is(button,.pt-trigger){height:34px;min-height:0}
+ & .ps-root .ps-list .pt-group .ar-head,& .ps-root .ar-head .ar-head-main{height:36px;min-height:0}
+ & .ar-root .ps-list .ps-records .pt-group .m3-record-item:not(.sort-lift){height:42px;min-height:42px;grid-template-columns:32px minmax(0,1fr) auto;padding-block:2px;gap:8px}
+ & .ps-root .ps-list .m3-record-item .m3-record-avatar{height:32px;width:32px}
+ & .ps-root .ps-list .pt-copy strong{font-size:14px}
+ & .ps-root .ps-list .pt-copy small{font-size:11px;line-height:14px}
+ & .ar-team .ar-lineup{padding:7px}
+ & .ar-team .ar-lineup header{min-height:42px;height:42px}
+ & .ar-team .ar-title strong{font-size:19px}
+ & .ar-team .ar-brand{gap:7px}
+ & .ar-team .ar-edit{padding:9px;gap:6px}
+ & .ar-team .ar-edit :is(.ar-ink,.ar-inputs){min-height:52px}
+ & .ps-root .ps-form .ps-fields .ps-field,& .ps-root .ps-fields .pt-trigger{min-height:43px;padding-block:3px}
+ & .ps-root .ps-profile,& .ps-root .ps-studio{padding:6px;gap:5px}
+ & .ps-root .ps-tools{gap:4px;padding:5px}
+ & .ps-root .ps-save,& .ps-root .ps-save button{min-height:35px;height:35px}
+ & .ps-root .ps-tabs,& .ps-root .ps-tabs>button{height:39px;min-height:0}
+
+ /* Fixtures stay readable at a glance while exposing more upcoming matches. */
+ & .mx-desk{grid-template-columns:clamp(184px,20vw,255px) minmax(0,1fr)}
+ & .mx-library{padding:7px;gap:6px}
+ & .mx-library .mx-find :is(label,button){min-height:0;height:38px}
+ & .mx-library .mx-find>button{width:38px}
+ & .mx-list .mx-fixture{padding:7px 10px 8px;gap:3px;border-radius:10px}
+ & .mx-list .mx-mini-row{gap:7px}
+ & .mx-list .mx-mini-row strong{font-size:14px}
+ & .mx-list .mx-mini-row b{font-size:18px}
+ & .mx-mini-row .mx-badge{width:23px;height:23px}
+ & .mx-scroll{gap:7px}
+ & .mx-content .mx-hero{padding:7px;gap:5px;border-radius:var(--wd-page)}
+ & .mx-content .mx-actions{padding:4px;gap:5px;min-height:0}
+ & .mx-actions :is(.m3-icon-button,.mx-bind-button,.mx-submit){height:36px;min-height:0}
+ & .mx-actions .m3-icon-button{width:36px}
+ & .mx-content .mx-maps{gap:6px}
+
+ /* The settings illustration is contained, so card aspect ratios do not change. */
+ & .pd-root{grid-template-columns:clamp(160px,17vw,224px) minmax(0,1fr)}
+ & .pd-root .pd-index{padding:6px;gap:6px}
+ & .pd-index nav{gap:3px;padding:1px}
+ & .pd-index nav button{min-height:42px;gap:8px;padding:6px 8px;font-size:14px;border-radius:12px}
+ & .pd-index nav button .material-symbols-rounded{width:30px;height:30px;font-size:20px}
+ & .pd-index nav small{display:none}
+ & .pd-index .pd-find{min-height:38px;gap:6px;padding:0 10px}
+ & .pd-index .pd-save{padding:6px 9px}
+ & .pd-scroll .pd-sheet h2{margin:2px 6px 8px;font-size:21px}
+ & .pd-scroll .pd-sheet h3{margin:10px 5px 4px;font-size:16px}
+ & .pd-root .pd-layouts{gap:6px}
+ & .pd-root .pd-layouts button{border-radius:16px;padding:4px}
+ & .pd-root .pd-layouts button>span{border-radius:13px 13px 5px 5px}
+ & .pd-layouts button .pd-glyph{height:clamp(60px,10vh,100px)}
+ & .pd-layouts button strong{padding:5px 8px 2px;font-size:14px}
+ & .pd-root .pd-layout-launch{padding:8px 12px;gap:12px;min-height:0;border-radius:16px}
+ & .pd-root .pd-layout-launch svg{width:84px}
+ & .pd-root .pd-body :is(.md3e-setting-row,.md3e-slider-field,.md3e-setting-block){padding:6px 13px;min-height:0;gap:7px}
+ & .pd-root .md3e-setting-row .md3e-switch{height:40px}
+ & .pd-root .md3e-segmented button{min-height:38px;padding-block:3px}
+ & .pd-root .pd-toggles{gap:4px;border-radius:16px}
+ & .le-root{grid-template-columns:minmax(0,1fr) clamp(232px,21vw,300px)}
+ & .le-root .le-stage,& .le-root .le-sidebar{padding:6px;gap:5px;border-radius:var(--wd-page)}
+ & .le-root .le-top{gap:5px}
+ & .le-root :is(.le-top,.le-stage>header,.le-align,.le-range,.le-controls header) button{height:34px;min-height:0}
+ & .le-root :is(.le-tools,.le-align,.le-range,.le-controls header,.le-stage header) button[aria-label]{width:34px}
+ & .le-root .lt-mode{padding:3px;gap:4px}
+ & .le-root .lt-mode button{height:34px}
+ & .le-sidebar .le-controls{padding:8px;gap:5px}
+
+ & .tip-desk{--gap:7px;--pad:9px;--round:18px}
+ & .tip-desk .tp-left section,& .tip-desk .tp-compose{padding:8px}
+ & .tip-desk .tp-list .tp-head{padding:0 0 5px 5px}
+ & .tip-desk .tp-head strong{font-size:17px}
+ & .tip-desk :is(.tp-output,.tp-tools,.tp-sources,.tp-rows){gap:4px}
+ & .tip-desk .tp-output{padding:5px 7px}
+ & .tip-desk .tp-send{height:40px}
+ & .tip-desk button.tp-tiny{width:33px;height:33px}
+
+ & .mu-desk .mu-pane{padding:9px 12px;gap:4px}
+ & .mu-desk .mu-pane h2{font-size:17px}
+ & .mu-desk .mu-player{padding:6px;min-height:258px;gap:0}
+ & .mu-player .mu-sleeve{min-height:108px;border-radius:14px}
+ & .mu-player .mu-meta{gap:2px}
+ & .mu-player .mu-meta strong{font-size:clamp(20px,6.2cqw,33px)}
+ & .mu-player .mu-timeline{padding:1px 9px 0}
+ & .mu-desk .mu-controls{padding:0 7px}
+ & .mu-desk .mu-controls .mu-play{height:44px}
+ & .mu-desk .mu-btn:not(.mu-play){height:34px;width:34px}
+ & .mu-desk .mu-library .mu-track{height:52px;padding:4px;gap:4px}
+ & .mu-library .mu-track .mu-song>span{height:40px;width:40px}
+ & .mu-track .mu-song strong{font-size:15px}
+ & .mu-track .mu-song small{font-size:12px;margin:0}
+ & .mu-library .mu-tabs{padding:2px}
+ & .mu-library .mu-tabs button{height:34px}
+ & .mu-desk :is(.mu-popup,.mu-rules) header{min-height:0;height:36px;margin:0}
+ & .mu-desk .mu-rule{padding-block:1px}
+ & .mu-desk .mu-rule .mw-choice,& .mu-desk button.mu-expand{height:33px}
+ & .mu-desk .mu-popup .mu-preview{height:77px}
+ /* Keep the scoreboard, map series and seat identities readable at 720 × 520. */
+ & .ld-hero{grid-template-rows:minmax(0,1fr)}
+ & .ld-hero .ld-map{min-height:0;gap:2px;padding:0}
+ & .ld-map small{line-height:14px}
+ & .ld-map small img{width:14px;height:14px}
+ & .ld-map strong{line-height:1.08}
+ & .ld-map .ld-rounds{padding:0;gap:3px}
+ & .ld-map .ld-rounds span{padding:0 6px;line-height:17px}
+ & .ld-console .ld-toolbar .ld-status{margin-left:0;gap:8px;padding-inline:9px}
+ & .ld-toolbar .ld-count{font-size:17px}
+ & .ld-toolbar .ld-count em{font-size:13px}
+ & .ld-rows .ld-seat .ld-num{display:grid;width:20px;height:23px;border-radius:7px;font-size:13px}
+ & .ld-rows .ld-seat .ld-state{flex:none}
+ & .ld-rows .ld-seat .ld-account{min-width:0}
+ & .ld-rows .ld-seat .ld-account small:not(:empty){display:block;font-size:11px;direction:rtl;text-overflow:ellipsis}
+ & .ld-rows .ld-seat .ld-account strong{font-size:13px}
+ & .ld-seat .ld-person small{line-height:14px;margin-top:1px}
+ & .ld-seat .ld-person input{font-size:14px}
+ & .ld-dock .wd-pins{flex:none;gap:3px}
+ & .ld-dock .wd-pins button{flex:none;width:32px;padding:0}
+ & .dc-live .dc-roster section{padding:5px 7px;border-radius:14px;gap:3px;grid-template-columns:26px repeat(5,minmax(0,1fr))}
+ & .dc-live .dc-roster b{height:24px;border-radius:9px}
+ & .dc-live .dc-pads button{flex-direction:row;gap:5px;font-size:13px}
+ & .dc-live .dc-pads button .material-symbols-rounded{font-size:20px}
+ & .dc-live .dc-cues,& .dc-live .dc-monitor{border-radius:18px}
+ & .dc-live .dc-view{border-radius:12px}
+ & .md3e-top-app-bar .dc-tools{gap:5px}
+ & .dc-tools>button:not(.md3e-top-app-status){padding-inline:8px;gap:5px}
+ & .dc-tools .dc-modal{width:min(450px,94vw);max-height:calc(100dvh - 24px);border-radius:21px}
+ & .dc-modal section{padding:10px}
+ & .dc-modal header{gap:8px;padding:0 0 7px 8px}
+ & .dc-modal header :is(input,strong){font-size:16px}
+ & .dc-modal header:has(input){background:var(--dc-panel);border-radius:12px;padding:2px 3px 2px 10px;margin-bottom:6px}
+ & .dc-modal header:focus-within:has(input){box-shadow:inset 0 0 0 2px var(--md-sys-color-primary)}
+ & .dc-tools .dc-modal header input:focus-visible{outline:none!important;box-shadow:none!important}
+ & .dc-tools .dc-modal :is(header,footer) button{min-height:32px;height:32px}
+ & .dc-tools .dc-modal header button{width:32px;padding:0}
+ & .dc-modal .dc-results{max-height:round(down,min(65vh,432px),36px);scroll-padding-block:3px}
+ & .dc-tools .dc-modal .dc-results button{height:36px;min-height:36px;gap:9px;border-radius:11px;font-size:13px}
+ & .dc-modal .dc-row{padding:8px 11px;gap:9px;font-size:13px}
+ & .dc-modal footer{margin-top:9px;gap:7px}
+ @media(max-width:900px){
+   & .ld-hero .ld-map strong{font-size:15px}
+   & .ld-map .ld-rounds{gap:2px}
+   & .ld-map .ld-rounds span{font-size:10px;padding:0 4px;line-height:16px}
+   & .ld-map .ld-rounds:has(:nth-child(5)) span{letter-spacing:-.25px;padding-inline:2px}
+   & .ld-side .ld-rows .ld-seat{padding-inline:4px 7px;gap:5px}
+   & .ld-rows .ld-seat .ld-account{max-width:29%}
+   & .ld-side .ld-rows .ld-seat .ld-account small{line-height:13px;margin-top:1px}
+   & .ld-console .ld-dock button:not(.ld-quote,.ld-accent,.wd-pins button){padding-inline:8px}
+   & .ld-toolbar .ld-actions .wd-check,& .ld-toolbar .dc-roster-lock{padding:0;width:33px;flex:none}
+   & .ld-toolbar .ld-actions{gap:4px}
+   & .ld-console .ld-dock button.ld-accent{padding-inline:10px}
+   & .ld-hero .ld-club .ld-logo{width:clamp(34px,5.5cqw,45px)}
+   & .ld-hero .ld-club .ld-team-copy strong{font-size:clamp(14px,2.1cqw,17px)}
+   & .dc-live .dc-cues{padding:6px}
+   & .dc-live .dc-pads button{gap:4px;font-size:12px}
+ }
+}
+@media(max-width:850px){
+ .m3-app.md3e-app[data-compact=true] .ps-root.ar-root{grid-template-columns:184px minmax(0,1fr)}
+ .m3-app.md3e-app[data-compact=true] .mx-desk{grid-template-columns:162px minmax(0,1fr)}
+ .m3-app.md3e-app[data-compact=true] .le-root{grid-template-columns:minmax(0,1fr) 213px}
+ .m3-app.md3e-app[data-compact=true] .pd-root{grid-template-columns:143px minmax(0,1fr)}
+}
+
+@media(max-height:600px){
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-library{min-height:268px}
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-player{min-height:229px}
+ .m3-app.md3e-app[data-compact=true] .mu-player .mu-sleeve{min-height:90px}
+ .m3-app.md3e-app[data-compact=true] .mu-player .mu-meta small{padding:3px 6px}
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-entry{display:flex;gap:3px}
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-entry>span{display:none}
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-entry button{flex:1;height:33px;padding:0 3px}
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-rules{padding:7px;gap:3px}
+}
+body:has(.md3e-app[data-compact=true]) .ar-dialog .mx-bind>button{min-height:46px;padding-block:4px}
+body:has(.md3e-app[data-compact=true]) .ar-dialog .ar-picker-list.mx-bind{max-height:min(65vh,100vh - 166px)}
+
+.m3-app.md3e-app[data-compact=true] .mu-library .mu-tabs img{width:26px;height:26px}
+.m3-app.md3e-app[data-compact=true] .mu-library .mu-tabs button{padding-block:3px}
+.m3-app.md3e-app[data-compact=true] .mu-library .mu-list-tools{margin-top:-3px}
+@media(max-height:560px){
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-library .mu-track{height:45px;padding-block:2px}
+ .m3-app.md3e-app[data-compact=true] .mu-library .mu-track .mu-song>span{width:35px;height:35px}
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-tracks{gap:3px}
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-library>header .mu-primary{height:34px}
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-popup .mu-preview{height:68px}
+ .m3-app.md3e-app[data-compact=true] .mu-desk .mu-library{padding-block:7px}
+}
+
+/* Dialogs are portalled outside the work area. */
+body:has(.md3e-app[data-compact=true]) .ar-dialog:has(.qs-shell,.ld-modal,.ld-frame,.ld-saying,.ld-colors){
+ border-radius:21px;
+ &>div{padding:10px;gap:7px}
+ & header{padding:0 2px 0 7px;min-height:34px}
+ & header strong{font-size:18px}
+ & header button.m3-icon-button{height:34px;width:34px}
+ & footer{gap:6px;padding-top:0}
+ & footer button{height:35px;font-size:13px}
+ & .ld-modal{padding:0 2px;gap:6px}
+ & .ld-modal .ld-modes button{min-height:32px;padding-block:4px;font-size:13px}
+ & .ld-modal .ld-review{gap:6px;grid-auto-rows:min-content}
+ & .ld-modal .ld-review .ld-lane button{min-height:44px;padding:4px 9px;gap:6px}
+ & .ld-modal .ld-review .ld-lane small{font-size:11px;line-height:14px}
+ & .ld-review .ld-lane .ar-disc{width:32px;height:32px}
+ & .ld-assign-teams button{height:36px;min-height:36px}
+ & .ld-modal textarea{min-height:115px;padding:9px 12px}
+ & .ld-saying strong{font-size:18px}
+ & .ld-frame.ps-root{height:min(640px,100dvh - 140px)}
+ & .qs-shell{border-radius:14px;gap:4px}
+ & .qs-shell section{padding:10px 12px;border-radius:6px}
+ & .qs-source,& .qs-row{gap:9px}
+ & .qs-info{gap:2px}
+ & .qs-info strong{font-size:16px}
+ & .qs-info small{font-size:12px}
+ & .qs-wire{margin:0}
+ & .qs-wire svg{width:44px}
+ & .qs-wire :is(b,img),& :is(.qs-screen,.qs-terminal){width:38px;height:38px;border-radius:11px;font-size:15px}
+ & .qs-screen i{width:26px;height:18px}
+ & .qs-screen i:before{top:14px}
+ & .qs-screen i:after{bottom:13px}
+ & .qs-shell button{height:34px;gap:5px;font-size:13px}
+ & .qs-install,& .qs-path{margin-top:7px}
+ & .qs-obs{row-gap:6px}
+ & .qs-code{padding-top:8px}
+ & .qs-code button{height:30px}
+ & .qs-code pre,& .qs-obs code{padding:6px 9px;border-radius:8px}
+ & .qs-code pre{margin-top:6px;max-height:clamp(64px,100dvh - 407px,125px)}
+}
+body:has(.md3e-app[data-compact=true]) .ar-dialog:has(.qs-shell){width:min(548px,100vw - 28px)}

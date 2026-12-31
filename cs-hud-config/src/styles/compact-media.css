@@ -1,0 +1,115 @@
+/* The preview and control strips have a stable footprint as playlists change. */
+.m3-app.md3e-app[data-compact=true] {
+  & main.m3-music-main.md3e-main {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr);
+    align-items: stretch;
+  }
+  & .m3-music-main > .m3-page-transition {
+    display: block;
+    height: 100% !important;
+    min-height: 0;
+    min-width: 0;
+    justify-self: center;
+  }
+  & .mu-desk { grid-template-rows: minmax(0,1fr); height: 100%; }
+  & .mu-desk .mu-left { padding-right: 0; }
+  & .mu-desk .mu-library .mu-tracks { padding-right: 3px; }
+  & .mu-desk .mu-preview { border-radius: 12px; }
+  & .mu-desk .mu-player .mu-sleeve { border-radius: 13px; }
+  & .mu-desk .mu-rule { padding-inline: 9px 3px; gap: 5px; }
+  & .mu-rule .mw-choice { min-width: 0; flex: 1; }
+  & .mu-desk .mu-rule>.mu-btn { flex: none; }
+  & .mu-desk .mu-rule>strong { flex: none; }
+  & .mu-desk .mu-more { gap: 4px; padding: 3px 4px; }
+  & .mu-desk .mu-entry { min-height: 34px; }
+  & .mu-desk .mu-entry button { min-height: 34px; }
+  & .mu-desk .mu-tags>button { flex: none; width: 72px; height: 72px; border-radius: 15px; }
+  & .mu-desk .mu-editor input:not([type=range]) { height: 34px; padding-inline: 9px; border-radius: 11px; }
+  & .mu-desk .mu-editor .mu-cue label { flex-direction: row; align-items: center; gap: 4px; }
+  & .mu-desk .mu-cue input[type=number] { width: 0; min-height: 0; flex: 1; }
+  & .mu-desk .mu-right:has(.mu-editor) .mu-library { padding: 7px; }
+  & .mu-desk .mu-right:has(.mu-editor) .mu-tracks { padding: 0; border-radius: 13px; scroll-padding-block: 4px 50px; }
+  & .mu-desk .mu-right:has(.mu-editor) .mu-editor {
+    gap: 7px;
+    padding: 6px;
+    grid-template-columns: minmax(0,1fr);
+    border-radius: 13px;
+  }
+  & .mu-editor .mu-field { padding-inline: 4px; }
+  & .mu-desk .mu-editor footer { padding-block: 4px; gap: 6px; }
+  & .mu-desk .mu-editor footer button { height: 36px; }
+  & .mu-clip { gap: 7px; padding: 10px; border-radius: 14px; }
+  & .mu-clip-head { gap: 4px; }
+  & .mu-clip-head strong { width: auto; font-size: 15px; }
+  & .mu-desk .mu-clip-head button { padding: 4px 8px; min-height: 30px; }
+  & .mu-editor .mu-clip small { font-size: 12px; line-height: 1.4; }
+  & .mu-error { max-height: 78px; overflow: auto; flex: none; border-radius: 12px; padding: 5px 8px; font-size: 13px; }
+  & .mu-desk .mu-library:has(.mu-error) .mu-tracks { min-height: 48px; }
+  & .mu-desk .mu-library:has(.mu-error) { overflow-y: auto; }
+
+  & .tip-desk { grid-template-columns: clamp(226px,33%,410px) minmax(0,1fr); }
+  & .tip-desk .tp-right { grid-template-rows: minmax(128px,45%) minmax(0,1fr) auto; }
+  & .tip-desk .tp-left { grid-template-rows: minmax(0,1fr) minmax(0,42%); }
+  & .tip-desk .tp-rows>div { height: 54px; }
+  & .tip-desk .tp-batch { margin-top: 6px; min-height: 35px; }
+  & .tip-desk .tp-tabs { margin-bottom: 4px; }
+  & .tip-desk .tp-sources>div>button:first-child { padding: 5px 6px; gap: 7px; }
+  & .tip-desk .tp-sources button strong { line-height: 1.35; }
+  & .tip-desk .tp-fields label {
+    position: relative; border-radius: 13px; padding: 9px 12px; align-items: stretch;
+  }
+  & .tip-desk .tp-fields label:has(>span) { padding-bottom: 26px; }
+  & .tip-desk .tp-fields label span {
+    position: absolute; right: 12px; bottom: 6px; font-size: 12px; line-height: 16px;
+  }
+  & .tip-desk .tp-compose { gap: 7px; }
+  & .tip-desk .tp-output { min-height: 54px; padding: 6px 8px 6px 12px; }
+  & .tip-desk .tp-output :is(.tp-send,.tp-stop) { height: 39px; min-width: 76px; padding-inline: 12px; flex: none; }
+  & .tip-desk .tp-signal { gap: 6px; }
+  & .tip-desk .tp-signal small { font-size: 12px; font-variant-numeric: tabular-nums; }
+  & .tip-desk .tp-signal .mw-progress { top: calc(100% + 3px); }
+  & .tip-desk .tp-monitor>span, & .tip-desk .tp-monitor button.tp-replay {
+    height: 31px; top: 10px; padding-inline: 10px;
+  }
+  & .tip-desk .tp-monitor>span { left: 10px; }
+  & .tip-desk .tp-monitor button.tp-replay { right: 10px; }
+}
+@media (max-height: 690px) {
+  .m3-app.md3e-app[data-compact=true] {
+    & .mu-desk .mu-rule > .mu-btn { height: 31px; width: 31px; }
+    & .mu-desk .mu-controls button.mu-play { height: 42px; }
+    & .mu-desk .mu-seek [role=slider] { height: 36px; }
+    & .mu-desk .mu-seek [role=slider] i { max-height: 31px; }
+    & .mu-desk .mu-right:has(.mu-editor) .mu-editor { padding: 3px 5px; gap: 4px; }
+    & .mu-desk .mu-editor .mu-tags>button { width: 65px; height: 65px; }
+    & .mu-desk .mu-editor input:not([type=range]) { height: 31px; }
+    & .mu-desk .mu-editor .mu-clip { gap: 4px; padding: 6px 9px; }
+    & .mu-desk .mu-editor .mu-waveform { height: 42px; }
+    & .mu-desk .mu-editor .mu-field { height: 34px; }
+    & .mu-desk .mu-editor footer { padding-block: 2px; }
+    & .tip-desk .tp-right { grid-template-rows: minmax(0,40%) minmax(0,1fr) auto; }
+    & .tip-desk .tp-compose { gap: 5px; }
+    & .tip-desk .tp-tools { height: 32px; }
+    & .tip-desk .tp-players { gap: 3px; }
+    & .tip-desk .tp-players button { height: 27px; }
+  }
+}
+@media (max-width: 840px) {
+  .m3-app.md3e-app[data-compact=true] {
+    & .mu-clip-head>span { display: none; }
+    & .mu-desk .mu-clip-head button { padding-inline: 7px; }
+    & .mu-desk .mu-clip-head strong { font-size: 14px; }
+    & .mu-desk .mu-cue { gap: 5px; }
+    & .mu-desk .mu-cue input[type=number] { padding-inline: 4px; }
+    & .mu-desk .mu-clip-foot input[type=number] { width: 58px; }
+    & .tip-desk .tp-output { padding-inline: 8px 6px; }
+    & .tip-desk .tp-output :is(.tp-stop,.tp-send) { min-width: 60px; padding-inline: 9px; gap: 3px; }
+    & .tip-desk .tp-signal { gap: 4px; font-size: 13px; }
+    & .tip-desk .tp-signal small { font-size: 11px; }
+    & .tip-desk .tp-signal i { height: 8px; width: 8px; }
+    & .tip-desk .tp-fields label { padding: 6px 10px; }
+    & .tip-desk .tp-fields textarea { line-height: 1.34; }
+  }
+}

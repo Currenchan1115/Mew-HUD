@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Mew HUD · Vertical Side Cards</title>
+<script src="js/mew-icons.js"></script>
+<script src="/js/hct-team-theme.js"></script>
+<script src="/group3/team-theme.js"></script>
+<script src="/js/md3-killfeed.js"></script>
+<script src="/js/portrait-effects.js"></script>
+<script src="/js/round-victim-history.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}.column{position:fixed;bottom:8px;display:flex;flex-direction:column;gap:0;transform-origin:bottom left}.column.left{left:12px}.column.right{right:12px;transform-origin:bottom right}.slot{width:430px;height:97px;border:0;background:transparent;overflow:visible;transition:transform 430ms cubic-bezier(.2,0,0,1),opacity 280ms cubic-bezier(.2,0,0,1);transition-delay:calc(var(--slot-index, 0) * 28ms)}.slot[hidden]{display:none}.column.left .slot{--exit-x:-118%;}.column.right .slot{--exit-x:118%;}.column.is-board-open .slot{opacity:0;transform:translate3d(var(--exit-x),0,0);pointer-events:none}.column.is-board-open .slot:nth-child(1){--slot-index:0}.column.is-board-open .slot:nth-child(2){--slot-index:1}.column.is-board-open .slot:nth-child(3){--slot-index:2}.column.is-board-open .slot:nth-child(4){--slot-index:3}.column.is-board-open .slot:nth-child(5){--slot-index:4}
+@font-face {font-family:MewFredoka;src:url("assets/mew-match/fredoka.woff2") format("woff2");font-weight:700;font-display:swap;}
+@font-face {
+  font-family:MewHan;
+  src:url("assets/mew-match/lxgw975-sc-700.woff2") format("woff2");
+  font-weight:700;font-display:swap;size-adjust:92%;
+  unicode-range:U+2E80-2FFF,U+3000-303F,U+3100-312F,U+31A0-31BF,U+31C0-31EF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FE10-FE1F,U+FE30-FE4F,U+FF01-FF60,U+FFE0-FFEE,U+20000-323AF;
+}
+html.group3 .column { --row-height: 98px; --row-gap: 7px; --rail-offset: 27px; gap: var(--row-gap); }
+html.group3 .column.left { left: max(31px, calc(29px * var(--column-scale, 1))); }
+html.group3 .column.right { right: max(31px, calc(29px * var(--column-scale, 1))); }
+.group3-row { position: relative; flex: 0 0 var(--row-height); width: 362px; }
+.group3-row:has(.slot[hidden]) { display: none; }
+.group3-row .slot { position: absolute; top: -24px; left: -24px; width: 410px; height: 218px; pointer-events: none; }
+.group3-rail {
+  position: absolute; z-index: 1; isolation: isolate; inset-block: 0; left: calc(-1 * var(--rail-offset)); width: 16px;
+  display: flex; flex-direction: column; gap: var(--row-gap);
+  border-radius: 9px; background: var(--rail-surface, rgb(13 21 35 / .76));
+  font: 700 11px/1 MewFredoka, MewHan, "Microsoft YaHei", sans-serif;
+  pointer-events: none; transition: opacity 220ms ease, transform 430ms cubic-bezier(.2,0,0,1);
+  --rail-exit: -24px;
+}
+.column.right .group3-rail { left: auto; right: calc(-1 * var(--rail-offset)); --rail-exit: 24px; }
+.group3-rail[hidden], .group3-rail-marker[hidden] { display: none; }
+.group3-rail-marker {
+  display: grid; place-items: center; flex: 0 0 var(--row-height);
+  position: relative; z-index: 1; color: #fff; mix-blend-mode: difference;
+}
+.group3-rail-thumb {
+  position: absolute; top: calc((var(--row-height) - 30px) / 2);
+  left: 1px; right: 1px; height: 30px;
+  border-radius: 8px; background: #fff; opacity: 0;
+  transform: translateY(calc(var(--rail-index, 0) * (var(--row-height) + var(--row-gap))));
+  transition: opacity 150ms ease;
+}
+.group3-rail-join {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: visible; fill: #fff; opacity: 0; transition: opacity 150ms ease;
+}
+.column.right .group3-rail-join { transform: scaleX(-1); }
+.group3-rail[data-active] :is(.group3-rail-thumb, .group3-rail-join) { opacity: 1; }
+.group3-rail[data-slide] .group3-rail-thumb {
+  transition: transform 1000ms cubic-bezier(.22,.84,.25,1), opacity 150ms ease;
+}
+.column.is-board-open .group3-rail { opacity: 0; transform: translateX(var(--rail-exit)); }
+@media (prefers-reduced-motion: reduce) {
+  .group3-rail, .group3-rail-thumb, .group3-rail-join, .group3-rail[data-slide] .group3-rail-thumb { transition: none; }
+}
+</style>
+<script src="/js/mew-type.js"></script></head>
+<body>
+<div class="column left"></div><div class="column right"></div>
+<script>
+(function(){
+  'use strict';
+  var group3=new URLSearchParams(location.search).get('skin')==='group3';
+  document.documentElement.classList.toggle('group3',group3);
+  var snapshotId=0, photoRevision=0;
+  var state={}, config={}, records=new Map(), recordsByName=new Map(), teams=[], match={}, renderTimer=0, renderQueued=false;
+  var roundVictimsByKiller=new Map(), roundVictimStatePhase='', roundVictimSource='local';
+  var roundVictimTracker=window.MD3KillFeed?new window.MD3KillFeed({root:null}):null;
+  var roundVictimHistory=window.RoundVictimHistory?new window.RoundVictimHistory(5):null;
+  var teamThemes={CT:null,T:null}, teamThemeRequest=0, lastPaletteKey='';
+  var columns={CT:document.querySelector('.column.left'),T:document.querySelector('.column.right')};
+  var frames={CT:[],T:[]};
+  var rails={};
+
+  function makeRail(side){
+    var rail=document.createElement('div');
+    rail.className='group3-rail';
+    rail.hidden=true;
+    rail.setAttribute('aria-hidden','true');
+    var markers=Array.from({length:5},function(){
+      var marker=document.createElement('span');
+      marker.className='group3-rail-marker';
+      rail.appendChild(marker);
+      return marker;
+    });
+    var thumb=document.createElement('span');
+    thumb.className='group3-rail-thumb';
+    rail.appendChild(thumb);
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.classList.add('group3-rail-join');
+    var link=document.createElementNS(svg.namespaceURI,'path');
+    svg.appendChild(link);
+    rail.insertBefore(svg,thumb);
+    columns[side].appendChild(rail);
+    rails[side]={rail:rail,markers:markers,thumb:thumb,link:link,selected:-1,origin:-1,tick:0};
+  }
+
+  function updateRail(side,list){
+    var track=rails[side];
+    track.rail.hidden=list.length===0;
+    var player=list[0];
+    var team=player ? (/^T(?:ERRORIST)?$/i.test(player.team)?'t':'ct') : side.toLowerCase();
+    var theme=window.hudTeamTheme;
+    var palette=(player&&themeForPlayer(player))||theme.defaultPalette(team);
+    var light=config.hud?.hudColorMode==='light';
+    var opacity=config.hud?.sideCardGlass==='dark'?(light?74:40):(light?94:80);
+    var surface='color-mix(in srgb, '+theme.surface(palette,light)+' '+opacity+'%, transparent)';
+    var healthFill=theme.healthFill(palette.source||theme.defaults[team],palette);
+    const colors=palette.style!=='mew'&&palette.broadcast;
+    const primary=colors?.water||palette.primary, ink=colors?.paper||palette.bright;
+    if(surface!==track.surface||ink!==track.ink||healthFill!==track.healthFill||primary!==track.primary){
+      track.healthFill=healthFill;
+      track.primary=primary;
+      track.ink=ink;
+      track.surface=surface;
+      track.rail.style.setProperty('--rail-surface',surface);
+      if(parent!==window)parent.postMessage({type:'mew-sidecard-surface',side:side,surface:surface,ink,healthFill,primary},location.origin);
+    }
+    var selected=list.findIndex(function(player){
+      return player.isObserved===true&&(player.isAlive??Number(player.hp??100)>0);
+    });
+    track.markers.forEach(function(marker,index){
+      var player=list[index];
+      marker.hidden=!player;
+      var slot=Number(player?.observerSlot??index)+1;
+      var label=player&&slot>=1&&slot<=10?String(slot===10?0:slot):'';
+      if(marker.textContent!==label)marker.textContent=label;
+    });
+    if(selected!==track.selected){
+      track.rail.toggleAttribute('data-slide',selected>=0&&track.selected>=0);
+      track.rail.toggleAttribute('data-active',selected>=0);
+      if(selected>=0)track.rail.style.setProperty('--rail-index',String(selected));
+      track.origin=track.selected;
+      track.selected=selected;
+      queueRailJoin(side);
+    }
+  }
+
+  function queueRailJoin(side){
+    var track=rails[side];
+    if(track.tick||track.selected<0)return;
+    track.tick=requestAnimationFrame(function(){
+      track.tick=0;
+      if(track.selected<0)return;
+      var transform=getComputedStyle(track.thumb).transform;
+      var thumbY=track.thumb.offsetTop+track.thumb.offsetHeight/2+new DOMMatrixReadOnly(transform).m42;
+      var railRect=track.rail.getBoundingClientRect();
+      if(!railRect.width)return;
+      var scale=railRect.width/track.rail.offsetWidth;
+      var moving=track.thumb.getAnimations().some(function(animation){
+        return animation.transitionProperty==='transform'&&animation.playState!=='finished';
+      });
+      var indices=moving&&track.origin>=0?[track.origin,track.selected]:[track.selected];
+      var path=indices.map(function(index){
+        var rect=frames[side][index]._ring?.getBoundingClientRect();
+        if(!rect?.width)return '';
+        var frame=frames[side][index].getBoundingClientRect();
+        // The ring is measured inside the iframe, before the column scale.
+        var edgeInFrame=side==='CT'?rect.left:rect.right;
+        var edge=frame.left+edgeInFrame*scale;
+        var x=(side==='CT'?edge-railRect.left:railRect.right-edge)/scale+1;
+        var y=(frame.top-railRect.top)/scale+(rect.top+rect.bottom)/2;
+        return railJoinPath(thumbY,x,y);
+      }).join(' ');
+      if(track.link.getAttribute('d')!==path)track.link.setAttribute('d',path);
+      var selectedFrame=frames[side][track.selected];
+      var layoutMoving=[selectedFrame,track.rail].some(function(node){
+        return node.getAnimations().some(function(animation){
+          return animation.transitionProperty==='transform'&&animation.playState!=='finished';
+        });
+      });
+      if(moving||layoutMoving||selectedFrame._scene?.hasAttribute('data-ace'))queueRailJoin(side);
+    });
+  }
+
+  function railJoinPath(thumbY,x,y){
+    // Narrow the bridge as the thumb pulls away or the ACE face turns edge-on.
+    var reach=Math.max(0,1-Math.abs(y-thumbY)/26)*Math.max(0,1-Math.abs(x-25)/6);
+    if(reach<=.06)return '';
+    var midX=(15+x)/2, midY=(thumbY+y)/2;
+    var neck=2.25*Math.pow(reach,1.5);
+    var thumbShoulder=2.5+4.5*reach, cardShoulder=2.5+3.5*reach;
+    return [
+      'M',13,thumbY-thumbShoulder,
+      'C',15,thumbY-thumbShoulder,15,midY-neck,midX,midY-neck,
+      'C',x-2,midY-neck,x-1.4,y-cardShoulder,x,y-cardShoulder,
+      'L',x,y+cardShoulder,
+      'C',x-1.4,y+cardShoulder,x-2,midY+neck,midX,midY+neck,
+      'C',15,midY+neck,15,thumbY+thumbShoulder,13,thumbY+thumbShoulder,'Z'
+    ].join(' ');
+  }
+
+  if(group3){makeRail('CT');makeRail('T')}
+  function make(team,index){
+    var frame=document.createElement('iframe');
+    frame.className='slot';
+    frame.title='Player card';
+    frame.hidden=true;
+    if(group3){
+      var row=document.createElement('div');
+      row.className='group3-row';
+      frame.style.setProperty('--slot-index',String(index));
+      frame.src='/group3/index.html?scale=2&padding=12&pattern='+((team==='CT'?0:5)+index);
+      row.appendChild(frame);
+      columns[team].appendChild(row);
+    }else{
+      frame.src='/esl-card/index.html?embed=1&slot='+index;
+      columns[team].appendChild(frame);
+      frame.addEventListener('error',function(){if(frame.src.indexOf('/esl-card/')>=0)frame.src='http://127.0.0.1:8765/index.html?embed=1&slot='+index});
+    }
+    frames[team].push(frame);
+    frame.addEventListener('load',function(){
+      if(group3){
+        frame.contentWindow.MewType?.apply(config.hud?.typography,config.hud?.fontSources);
+        frame._aceObserver?.disconnect();
+        frame._scene=frame.contentDocument?.querySelector('.ace-scene');
+        frame._ring=frame._scene?.querySelector('.observed-ring');
+        if(frame._scene){
+          frame._aceObserver=new MutationObserver(function(){
+            if(rails[team].selected===index)queueRailJoin(team);
+          });
+          frame._aceObserver.observe(frame._scene,{attributes:true,attributeFilter:['data-ace']});
+        }
+        if(rails[team].selected===index)queueRailJoin(team);
+      }
+      send(frame,frame._player);
+    });
+  }
+  for(var i=0;i<5;i++){make('CT',i);make('T',i)}
+  function keyOf(p){return String(p&&(p.steamid||p.steamId)||'')}
+  const sideFlashes = hudPortraitFx.flashTracker(() => queueRender(true));
+  function flashStateSignature(list){return (list||[]).map(function(p){return keyOf(p)+':'+(p&&p.isFlashed?1:0)}).sort().join('|')}
+  function recordOf(p){var byId=records.get(keyOf(p));if(byId)return byId;var names=[p&&p.name,p&&p.playerName].filter(Boolean).map(function(v){return String(v).trim().toLowerCase()});for(var i=0;i<names.length;i++){var byName=recordsByName.get(names[i]);if(byName)return byName}return null}
+  function send(frame,player){if(!player||!frame.contentWindow)return;frame.contentWindow.postMessage({type:'mew-hud-player',player:player},'*')}
+  function signature(p){
+    var w=p.weapons||{};
+    if(group3) return JSON.stringify([
+      p.steamid,p.snapshotId,p.name,p.team,p.isRight,p.playerNumber,p.hp,p.armor,p.armorType,p.hasHelmet,p.kills,p.deaths,p.money,p.roundKills,
+      p.isAlive,p.isObserved,p.isFlashed,p.flashDuration,p.isSmoked,p.isBurning,p.hasDefuser,p.hasC4,p.weapon,
+      w.active,w.primary,w.secondary,Object.values(w.slots||{}).map(function(slot){return slot&&[slot.name,slot.state,slot.ammoReserve,slot.ammo_reserve,slot.count]}),
+      p.grenades,p.photo,p.photoStyle,p.verticalAvatar,p.teamTheme,p.showAvatars,p.showWeaponIcons,p.showGrenadeIcons,p.showCash,p.glass,p.texture,p.hudColorMode
+    ]);
+    return [p.hp,p.armor,p.hasArmor,p.hasHelmet,p.helmet,p.kills,p.deaths,p.money,p.roundKills,p.isAlive,p.isObserved,p.isFlashed,p.isSmoked,p.isBurning,p.weapon,JSON.stringify(w.active),JSON.stringify(w.primary),JSON.stringify(w.secondary),p.photo,JSON.stringify(p.photoStyle),JSON.stringify(p.teamTheme),JSON.stringify(p.roundVictims),p.showAvatars,p.showWeaponIcons,p.showGrenadeIcons,p.showCash,p.showRoundVictimAvatars].join('|')
+  }
+  function teamIdOf(team){return team&&team.id!=null?String(team.id):''}
+  function primaryColorOf(team){var value=team&&(team.primaryColor||team.color);return /^#[0-9a-f]{6}$/i.test(String(value||''))?String(value):null}
+  function selectedTeams(){
+    var teamA=teams.find(function(team){return teamIdOf(team)===String(match&&match.teamA||'')})||null;
+    var teamB=teams.find(function(team){return teamIdOf(team)===String(match&&match.teamB||'')})||null;
+    var ct=teamA,t=teamB,normal=0,swapped=0,hasBinding=false;
+    if(teamA&&teamB){(state.players||[]).forEach(function(player){var record=recordOf(player),id=record&&record.teamId!=null?String(record.teamId):'';if(!id||(id!==teamIdOf(teamA)&&id!==teamIdOf(teamB)))return;hasBinding=true;var game=String(player.team||'').toUpperCase();if((id===teamIdOf(teamA)&&game==='CT')||(id===teamIdOf(teamB)&&game==='T'))normal++;if((id===teamIdOf(teamB)&&game==='CT')||(id===teamIdOf(teamA)&&game==='T'))swapped++;});}
+    if(swapped>normal){ct=teamB;t=teamA;}
+    if((config.hud?.manualTeamNameSwap??config.hud?.fixedTeamPositionsMirrored)===true&&!hasBinding){var tmp=ct;ct=t;t=tmp;}
+    return {CT:ct,T:t};
+  }
+  function teamLogoUrl(team){var logo=team&&team.logo?String(team.logo):'';if(!logo)return '';if(/^https?:\/\//i.test(logo)||/^data:/i.test(logo)||logo.charAt(0)==='/')return logo;return '/team-logos/'+encodeURIComponent(logo)}
+  function colorFilter(hex){var m=String(hex||'').match(/^#([0-9a-f]{6})$/i);if(!m)return '';var n=parseInt(m[1],16),r=n>>16&255,g=n>>8&255,b=n&255,max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,h=0;if(d){if(max===r)h=((g-b)/d)%6;else if(max===g)h=(b-r)/d+2;else h=(r-g)/d+4;h=Math.round(h*60);if(h<0)h+=360;}return 'brightness(0) saturate(100%) invert(78%) sepia(24%) saturate(950%) hue-rotate('+Math.round(h-185)+'deg) brightness(106%) contrast(96%)'}
+  function refreshTeamThemes(){
+    const hud=config.hud||{};
+    const mode=!group3&&hud.sideCardLayout==='vertical'?'default':
+      hud.customTeamColorTheme?'custom':hud.teamColorTheme?'team':
+      hud.customTeamColorTheme==null && hud.teamColorTheme==null ? hud.teamColorMode||'default':'default';
+    const style=mode==='team'?hud.teamPaletteStyle||'mew':'mew';
+    const selected=mode==='team'?selectedTeams():{};
+    const ctSource=mode==='custom'?hud.customCtThemeColor:primaryColorOf(selected.CT);
+    const tSource=mode==='custom'?hud.customTThemeColor:primaryColorOf(selected.T);
+    const ctIsTeamB=mode==='team'&&!!selected.CT&&selected.CT.id===match?.teamB;
+    const key=JSON.stringify([mode,style,ctIsTeamB,ctSource,tSource,selected.CT?.id,selected.T?.id,selected.CT?.logo,selected.T?.logo]);
+    if(key===lastPaletteKey)return;
+    lastPaletteKey=key;
+    const request=++teamThemeRequest;
+    if(mode==='default'){teamThemes={CT:null,T:null};queueRender();return}
+    window.UmaHctTeamTheme.resolvePair({
+      mode,style,ct:ctSource,t:tSource,ctIsTeamB,
+      ctLogo:teamLogoUrl(selected.CT),tLogo:teamLogoUrl(selected.T)
+    }).then(({ct,t})=>{
+      if(request!==teamThemeRequest)return;
+      teamThemes={CT:ct,T:t};
+      for(const p of Object.values(teamThemes))if(p&&!p.assetFilter)p.assetFilter=colorFilter(p.style==='mew'?p.primary:p.broadcast?.water||p.primary);
+      queueRender();
+    });
+  }
+  function themeForPlayer(player){
+    const actual=String(player.team||'').toUpperCase();
+    return teamThemes[actual==='T'||actual==='TERRORIST'?'T':'CT'];
+  }
+  function sideOf(p){var t=String(p&&p.team||'').toUpperCase();var hud=config.hud||{};var fixed=hud.fixedTeamPositions===true;if(fixed){var mirror=hud.fixedTeamPositionsMirrored===true;var leftId=match&&match.teamA!=null?(mirror?match.teamB:match.teamA):null;var rightId=match&&match.teamA!=null?(mirror?match.teamA:match.teamB):null;var record=recordOf(p);var teamId=record&&record.teamId!=null?String(record.teamId):'';if(leftId!=null&&teamId&&teamId===String(leftId))return 'CT';if(rightId!=null&&teamId&&teamId===String(rightId))return 'T';if(leftId!=null&&rightId!=null){var leftIsT=teamIdOf(selectedTeams().T)===String(leftId);return (t==='T'||t==='TERRORIST')===leftIsT?'CT':'T'}}return (t==='T'||t==='TERRORIST')?'T':'CT'}
+  function photoOf(r){
+    var file=r&&(r.photo||r.photoCenter);if(!file)return '';
+    var value=String(file);
+    if(/^https?:\/\//i.test(value)||/^data:/i.test(value))return value;
+    var url=new URL(value.charAt(0)==='/'?value:'/player-photos/'+encodeURIComponent(value),location.href);
+    if(group3)url.searchParams.set('v',String(photoRevision));
+    return url.href;
+  }
+  function photoStyleOf(r,isRight){if(!r||group3&&![r.verticalOffX,r.verticalOffY,r.verticalIW,r.verticalIH].some(function(value){return value!=null&&value!==''}))return null;var x=Number(r.verticalOffX),y=Number(r.verticalOffY),w=Number(r.verticalIW),h=Number(r.verticalIH);if(!Number.isFinite(x))x=78;if(!Number.isFinite(y))y=-3;if(!Number.isFinite(w))w=157;if(!Number.isFinite(h))h=212;var style={top:y+'px',width:w+'px',height:h+'px'};if(isRight){style.left='auto';style.right=x+'px'}else{style.left=x+'px';style.right='auto'}return style}
+  function radarPhotoStyleOf(r){if(!r)return null;var x=Number(r.radarOffX),y=Number(r.radarOffY),w=Number(r.radarIW),h=Number(r.radarIH);if(!Number.isFinite(x))x=-17;if(!Number.isFinite(y))y=0;if(!Number.isFinite(w))w=52;if(!Number.isFinite(h))h=52;return {left:x+'px',top:y+'px',width:w+'px',height:h+'px'};}
+  function idOf(p){return String(p&&(p.steamid||p.steamId||p.id)||'')}
+  function normalizeVictim(v){var record=recordOf(v)||v||{};var photo=record.photo?photoOf(record):(v&&v.photo||'');var x=Number(record.radarOffX),y=Number(record.radarOffY),w=Number(record.radarIW),h=Number(record.radarIH);return {steamid:idOf(v)||idOf(record),name:record.displayName||v&&v.name||'Player',photo:photo,radarOffX:Number.isFinite(x)?x:-17,radarOffY:Number.isFinite(y)?y:0,radarIW:Number.isFinite(w)?w:52,radarIH:Number.isFinite(h)?h:52,photoStyle:radarPhotoStyleOf(record)};}
+  function roundVictimsFor(player){var list=roundVictimsByKiller.get(idOf(player));return list?list.slice():[]}
+  function syncRoundVictimsFromState(){
+    if(roundVictimSource==='parent')return;
+    if(!roundVictimTracker||!roundVictimHistory)return;
+    var phase=String(state.round&&state.round.phase||'').toLowerCase();
+    if(phase==='freezetime'||phase==='warmup'){
+      if(phase!==roundVictimStatePhase){roundVictimHistory.reset();roundVictimsByKiller.clear();roundVictimTracker.reset(state.players||[],false);}
+      roundVictimStatePhase=phase;return;
+    }
+    roundVictimStatePhase=phase;
+    roundVictimTracker.update(state.players||[],function(player){return player&&player.name||'Player';},state.round).forEach(function(event){
+      var killerId=idOf(event&&event.killer);if(!killerId)return;
+      var nextVictims=roundVictimHistory.add(event).map(normalizeVictim);roundVictimsByKiller.set(killerId,nextVictims);
+    });
+  }
+  function cardsVisible(){var hud=config.hud||{},features=config.features||{};return features.playerCards!==false&&hud.playerCards!==false}
+  function applyConfig(){
+    var hud=config.hud||{};
+    window.MewType?.apply(hud.typography,hud.fontSources);
+    if(group3)document.querySelectorAll('iframe.slot').forEach(frame=>{
+      frame.contentWindow?.MewType?.apply(hud.typography,hud.fontSources);
+    });
+    var componentScale=Number(hud.componentScale&&hud.componentScale.sideCards)||1;
+    var overlayScale=Math.max(.55,Math.min(1.35,Number(hud.overlayScale)||1));
+    var layout=hud.componentLayout||{};
+    var visible=cardsVisible();
+    [['CT',layout.leftPlayers],['T',layout.rightPlayers]].forEach(function(pair){
+      var column=columns[pair[0]], position=pair[1]||{};
+      var localScale=Number(position.scale)||1;
+      column.style.translate=(Number(position.x)||0)+'px '+(Number(position.y)||0)+'px';
+      var fittedScale=group3
+        ? Math.max(.6,Math.min(1.4,componentScale))*localScale*overlayScale
+        : Math.max(.6,Math.min(1.4,componentScale*localScale));
+      column.style.scale=String(fittedScale);
+      column.style.opacity=String(Number.isFinite(position.opacity)?Math.max(0,Math.min(1,position.opacity)):1);
+      if(group3){
+        column.style.setProperty('--column-scale',String(fittedScale));
+        const gap=Number.isFinite(position.gap)?Math.max(0,Math.min(48,position.gap))+'px':'7px';
+        if(column.style.getPropertyValue('--row-gap')!==gap){
+          column.style.setProperty('--row-gap',gap);
+          queueRailJoin(pair[0]);
+        }
+      }
+      column.style.display=visible?'':'none';
+    });
+  }
+
+  function render(){
+    renderQueued=false;
+    var lists={CT:[],T:[]};
+    (state.players||[]).forEach(function(player){if(keyOf(player))lists[sideOf(player)].push(player)});
+    var visible=cardsVisible(), features=config.features||{}, hud=config.hud||{};
+    var bomb=state.bomb||{};
+    var phase=String(state.round&&state.round.phase||'').toLowerCase();
+    var resetKills=phase==='freezetime'||phase==='warmup';
+    function feature(name){return (features[name]!==undefined?features[name]:hud[name])!==false}
+    Object.keys(lists).forEach(function(side){
+      var list=lists[side];
+      list.sort(function(a,b){return Number(a.observerSlot??99)-Number(b.observerSlot??99)});
+      if(group3)updateRail(side,visible?list.slice(0,5):[]);
+      for(var i=0;i<5;i++){
+        var frame=frames[side][i], player=list[i];
+        if(!player||!visible){
+          frame.hidden=true;
+          frame._player=null;
+          frame._sig='';
+          continue;
+        }
+        var record=recordOf(player);
+        var carrier=bomb.carrier!=null&&String(bomb.carrier)===keyOf(player);
+        var isT=/^T(?:ERRORIST)?$/i.test(player.team||'');
+        var hasC4=isT&&(player.hasC4||carrier);
+        if(group3&&['dropped','planted','defusing','defused','exploded'].includes(bomb.state)) hasC4=false;
+        var view=Object.assign({},player,{
+          isFlashed:sideFlashes.active(player),
+          flashDuration:sideFlashes.active(player)?255:0,
+          name:record&&record.displayName||player.name,
+          photo:photoOf(record)||(group3?photoOf(player):''),
+          verticalAvatar:group3 && record?.verticalAvatar === true,
+          photoStyle:group3 && record?.verticalAvatar === true
+            ? {left:record.verticalFaceOffX,top:record.verticalFaceOffY,width:record.verticalFaceIW,height:record.verticalFaceIH}
+            : photoStyleOf(record,side==='T'),
+          playerNumber:Number(player.observerSlot??i)+1,
+          isRight:side==='T',
+          hasC4:hasC4,
+          teamTheme:themeForPlayer(player),
+          showAvatars:feature('showAvatars'),
+          showWeaponIcons:feature('showWeaponIcons'),
+          showGrenadeIcons:feature('showGrenadeIcons'),
+          showCash:feature('showCash')
+        });
+        if(group3){
+          if(resetKills)view.roundKills=0;
+          view.snapshotId=snapshotId;
+          view.glass=hud.sideCardGlass;
+          view.hudColorMode=hud.hudColorMode;
+          view.texture=hud.sideCardTexture;
+        }else{
+          view.roundVictims=roundVictimsFor(player);
+          view.showRoundVictimAvatars=feature('roundVictimAvatars');
+        }
+        frame.hidden=false;
+        frame._player=view;
+        var nextSignature=signature(view);
+        if(nextSignature!==frame._sig){
+          frame._sig=nextSignature;
+          send(frame,view);
+        }
+      }
+    });
+    applyConfig();
+  }
+
+  function queueRender(immediate){
+    if(group3){
+      if(!renderQueued){
+        renderQueued=true;
+        requestAnimationFrame(render);
+      }
+      return;
+    }
+    if(renderQueued&&!immediate)return;
+    clearTimeout(renderTimer);
+    renderQueued=true;
+    renderTimer=setTimeout(render,immediate?0:100);
+  }
+  function saveRecords(list){
+    for(const r of list||[]){
+      const id=String(r.steamId||r.steamid||'').trim()
+      const account=id.match(/^\[U:\d+:(\d+)\]$/i)
+      const legacy=id.match(/^STEAM_\d+:([01]):(\d+)$/i)
+      const key=account?String(76561197960265728n+BigInt(account[1])):
+        legacy?String(76561197960265728n+BigInt(legacy[1])+2n*BigInt(legacy[2])):id
+      if(key)records.set(key,r)
+      else if(r.demoName)recordsByName.set(String(r.demoName).trim().toLowerCase(),r)
+    }
+  }
+  function handle(m){
+    if(m.type==='mew-hud-round-victims-reset'){roundVictimsByKiller.clear();queueRender();return}
+    if(m.type==='mew-hud-round-victims-state'){roundVictimsByKiller.clear();(m.entries||[]).forEach(function(entry){var id=String(entry.killerId||'');if(id)roundVictimsByKiller.set(id,(entry.victims||[]).map(normalizeVictim).slice(0,5));});queueRender();return}
+    if(m.type==='mew-hud-round-victim'){var killerId=String(m.killerId||'');if(killerId)roundVictimsByKiller.set(killerId,(m.victims||[]).map(normalizeVictim).slice(0,5));queueRender();return}
+    if(m.type==='init'){snapshotId++;state=m.state||{};sideFlashes.reset();sideFlashes.sample(state);config=m.config||{};teams=Array.isArray(m.teams)?m.teams:teams;match=m.match||match;roundVictimSource='local';roundVictimsByKiller.clear();roundVictimStatePhase=String(state.round&&state.round.phase||'').toLowerCase();if(roundVictimHistory)roundVictimHistory.reset();if(roundVictimTracker&&!group3)roundVictimTracker.reset(state.players||[],false);records.clear();recordsByName.clear();saveRecords(m.players);refreshTeamThemes();if(!group3)syncRoundVictimsFromState();queueRender();return}
+    if(m.type==='config'){config=m.config||config;applyConfig();refreshTeamThemes();queueRender();return}
+    if(m.type==='playersUpdated'){photoRevision++;records.clear();recordsByName.clear();saveRecords(m.players);refreshTeamThemes();queueRender();return}
+    if(m.type==='teamsUpdated'){teams=Array.isArray(m.teams)?m.teams:teams;refreshTeamThemes();queueRender();return}
+    if(m.type==='matchUpdated'||m.type==='match'){match=m.match||m||match;refreshTeamThemes();queueRender();return}
+    if(m.type==='state'){var previousFlashState=flashStateSignature(state.players);if(m.state)state=Object.assign(state,m.state);if(Array.isArray(m.changed))m.changed.forEach(function(k){if(Object.prototype.hasOwnProperty.call(m,k))state[k]=m[k]});if(config.hud?.teamColorTheme||config.hud?.teamColorMode==='team')refreshTeamThemes();sideFlashes.sample(state);var flashChanged=previousFlashState!==flashStateSignature(state.players);if(!group3)syncRoundVictimsFromState();queueRender(flashChanged)}
+  }
+  window.addEventListener('message',function(event){
+    var m=event.data||{};
+    if(m.type!=='mew-stats-board-toggle')return;
+    Object.keys(columns).forEach(function(side){
+      columns[side].classList.toggle('is-board-open',Boolean(m.open));
+      if(group3)queueRailJoin(side);
+    });
+  });
+  window.addEventListener('message',function(event){var m=event.data||{};if(group3||m.type!=='mew-hud-round-victims-reset'&&m.type!=='mew-hud-round-victims-state'&&m.type!=='mew-hud-round-victim')return;roundVictimSource='parent';handle(m)});
+  function connect(){var ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');ws.onmessage=function(e){try{handle(JSON.parse(e.data))}catch(err){console.error(err)}};ws.onclose=function(){setTimeout(connect,1500)};ws.onerror=function(){try{ws.close()}catch(_){}}}connect();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+{
+ "已发送{0}指令": [
+  "Sent · {0}",
+  "{0}の指令を送信しました",
+  "Отправлено · {0}",
+  "Commande envoyée · {0}"
+ ],
+ "切换{0}": [
+  "Toggle {0}",
+  "{0}を切り替え",
+  "Переключить · {0}",
+  "Afficher ou masquer · {0}"
+ ],
+ "编辑第 {0} 步 {1}": [
+  "Edit step {0} · {1}",
+  "手順 {0} を編集 · {1}",
+  "Изменить шаг {0} · {1}",
+  "Modifier l’étape {0} · {1}"
+ ],
+ "删除第 {0} 步": [
+  "Delete step {0}",
+  "手順 {0} を削除",
+  "Удалить шаг {0}",
+  "Supprimer l’étape {0}"
+ ],
+ "重选第 {0} 步 · 点地图确认": [
+  "Step {0} · Click a map to confirm",
+  "手順 {0} · マップを押して確定",
+  "Шаг {0} · Нажмите на карту",
+  "Étape {0} · Cliquez sur une carte pour confirmer"
+ ],
+ "第{0}张地图 {1}": [
+  "Map {0} · {1}",
+  "マップ {0} · {1}",
+  "Карта {0} · {1}",
+  "Carte {0} · {1}"
+ ],
+ "第{0}图 左队得分": [
+  "Map {0} · Left team score",
+  "マップ {0} · 左チームのスコア",
+  "Карта {0} · Счёт слева",
+  "Carte {0} · Score à gauche"
+ ],
+ "第{0}图 右队得分": [
+  "Map {0} · Right team score",
+  "マップ {0} · 右チームのスコア",
+  "Карта {0} · Счёт справа",
+  "Carte {0} · Score à droite"
+ ],
+ "{0}歌单": [
+  "Playlist · {0}",
+  "{0}のプレイリスト",
+  "Плейлист · {0}",
+  "Playlist · {0}"
+ ],
+ "试播{0} · 10 秒": [
+  "Preview {0} · 10 s",
+  "{0}を試聴 · 10 秒",
+  "Прослушать · {0} · 10 с",
+  "Écouter · {0} · 10 s"
+ ],
+ "“{0}”的档案和照片关联将永久删除。": [
+  "The profile for “{0}” and its photo link will be permanently deleted.",
+  "「{0}」のプロフィールと写真の関連付けを削除します。元に戻せません。",
+  "Профиль «{0}» и связь с фото будут удалены навсегда.",
+  "Le profil de « {0} » et son lien avec la photo seront supprimés définitivement."
+ ],
+ "赛事已切换": [
+  "The active match changed",
+  "試合が切り替わりました",
+  "Активный матч изменился",
+  "Le match actif a changé"
+ ],
+ "无效席位": [
+  "Invalid slot",
+  "無効なスロット",
+  "Недопустимый слот",
+  "Emplacement invalide"
+ ],
+ "图片格式错误": [
+  "Invalid image format",
+  "画像形式が無効です",
+  "Неверный формат изображения",
+  "Format d’image invalide"
+ ],
+ "临时档案已满": [
+  "Temporary profile limit reached",
+  "一時プロフィールが上限に達しました",
+  "Лимит временных профилей исчерпан",
+  "Limite de profils temporaires atteinte"
+ ],
+ "档案不存在": [
+  "Profile not found",
+  "プロフィールが見つかりません",
+  "Профиль не найден",
+  "Profil introuvable"
+ ],
+ "队伍名称必填": [
+  "Team name required",
+  "チーム名は必須です",
+  "Укажите название команды",
+  "Nom d’équipe requis"
+ ],
+ "请选择 1 到 10 名选手": [
+  "Select 1–10 players",
+  "選手を1～10人選択してください",
+  "Выберите от 1 до 10 игроков",
+  "Sélectionnez 1 à 10 joueurs"
+ ],
+ "选手或 SteamID 无效": [
+  "Invalid player or SteamID",
+  "選手または SteamID が無効です",
+  "Неверный игрок или SteamID",
+  "Joueur ou SteamID invalide"
+ ],
+ "未找到 CS2 安装目录。请手动复制配置文件。": [
+  "CS2 folder not found. Copy the config manually.",
+  "CS2 が見つかりません。設定ファイルを手動でコピーしてください。",
+  "Папка CS2 не найдена. Скопируйте конфигурацию вручную.",
+  "Dossier CS2 introuvable. Copiez manuellement le fichier de configuration."
+ ],
+ "当前操作不可撤销": [
+  "This action cannot be undone",
+  "この操作は元に戻せません",
+  "Действие необратимо",
+  "Cette action est irréversible"
+ ],
+ "管理台渲染中断": [
+  "Console rendering stopped",
+  "管理画面の描画が中断されました",
+  "Отрисовка панели прервана",
+  "Affichage de la console interrompu"
+ ],
+ "未知错误": [
+  "Unknown error",
+  "不明なエラー",
+  "Неизвестная ошибка",
+  "Erreur inconnue"
+ ],
+ "技术暂停音乐": [
+  "Technical",
+  "テクニカル",
+  "Техпауза",
+  "Technique"
+ ],
+ "暂停自动播放": [
+  "Autoplay on pause",
+  "一時停止時に再生",
+  "Автозапуск",
+  "Lecture en pause"
+ ],
+ "战术暂停音乐": [
+  "Tactical",
+  "タイムアウト",
+  "Тактика",
+  "Tactique"
+ ]
+}

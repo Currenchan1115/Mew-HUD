@@ -1,0 +1,623 @@
+{
+ "正在连接": [
+  "Connecting",
+  "接続中",
+  "Подключение",
+  "Connexion"
+ ],
+ "正在恢复": [
+  "Recovering",
+  "復旧中",
+  "Восстановление",
+  "Rétablissement"
+ ],
+ "启动失败": [
+  "Start failed",
+  "起動失敗",
+  "Ошибка запуска",
+  "Échec du démarrage"
+ ],
+ "仅音频": [
+  "Audio only",
+  "音声のみ",
+  "Только звук",
+  "Audio seul"
+ ],
+ "等待选手数据": [
+  "Waiting for players",
+  "選手データ待ち",
+  "Ожидание игроков",
+  "En attente des joueurs"
+ ],
+ "HUD 已开启": [
+  "HUD on",
+  "HUD オン",
+  "HUD включён",
+  "HUD actif"
+ ],
+ "HUD 已关闭": [
+  "HUD off",
+  "HUD オフ",
+  "HUD выключен",
+  "HUD inactif"
+ ],
+ "请先解除播出锁": [
+  "Unlock the broadcast first",
+  "先に配信ロックを解除してください",
+  "Сначала разблокируйте эфир",
+  "Déverrouillez d’abord la diffusion"
+ ],
+ "更新操作失败": [
+  "Update failed",
+  "更新できませんでした",
+  "Ошибка обновления",
+  "Échec de la mise à jour"
+ ],
+ "关闭 HUD 覆盖层？": [
+  "Close the HUD overlay?",
+  "HUD を閉じますか？",
+  "Закрыть оверлей HUD?",
+  "Fermer la surcouche HUD ?"
+ ],
+ "重新载入 HUD？": [
+  "Reload the HUD?",
+  "HUD を再読み込みしますか？",
+  "Перезагрузить HUD?",
+  "Recharger le HUD ?"
+ ],
+ "本机覆盖层将停止显示，管理台继续运行。": [
+  "The local overlay will close. The console will stay open.",
+  "この端末の HUD を閉じます。管理画面は開いたままです。",
+  "Локальный оверлей закроется. Панель останется открытой.",
+  "La surcouche locale sera fermée. La console restera ouverte."
+ ],
+ "本机画面会短暂中断。": [
+  "The local display will briefly go blank.",
+  "この端末の表示が一瞬途切れます。",
+  "Изображение на этом экране ненадолго исчезнет.",
+  "L’affichage local sera brièvement interrompu."
+ ],
+ "关闭 HUD": [
+  "Close HUD",
+  "HUD を閉じる",
+  "Закрыть HUD",
+  "Fermer le HUD"
+ ],
+ "重新载入": [
+  "Reload",
+  "再読み込み",
+  "Перезагрузить",
+  "Recharger"
+ ],
+ "发现新版本": [
+  "Update available",
+  "新しいバージョンがあります",
+  "Доступно обновление",
+  "Mise à jour disponible"
+ ],
+ "正在下载并准备更新": [
+  "Downloading update",
+  "更新をダウンロード中",
+  "Загрузка обновления",
+  "Téléchargement de la mise à jour"
+ ],
+ "更新已准备好": [
+  "Ready to install",
+  "更新の準備ができました",
+  "Обновление готово",
+  "Mise à jour prête"
+ ],
+ "更新失败": [
+  "Update failed",
+  "更新失敗",
+  "Сбой обновления",
+  "Échec de la mise à jour"
+ ],
+ "下载将在后台完成，不会弹出额外的安装向导。": [
+  "The update downloads in the background without opening an installer.",
+  "インストーラーを開かずにバックグラウンドでダウンロードします。",
+  "Обновление загрузится в фоне без отдельного установщика.",
+  "Le téléchargement se fera en arrière-plan, sans assistant d’installation."
+ ],
+ "可以继续使用 Mew HUD。进度完成后再选择何时重启。": [
+  "Keep using Mew HUD and restart when you’re ready.",
+  "Mew HUD は引き続き使用できます。完了後に再起動のタイミングを選べます。",
+  "Можно продолжать работу с Mew HUD. После загрузки выберите время перезапуска.",
+  "Continuez à utiliser Mew HUD et redémarrez à votre convenance."
+ ],
+ "是否现在重启 Mew HUD？重启后即可使用最新版本。": [
+  "Restart Mew HUD now to use the latest version?",
+  "今すぐ Mew HUD を再起動して最新版を使いますか？",
+  "Перезапустить Mew HUD и перейти на новую версию?",
+  "Redémarrer Mew HUD pour passer à la dernière version ?"
+ ],
+ "暂时无法完成更新，请稍后重试。": [
+  "Couldn’t update. Try again later.",
+  "しばらくしてからもう一度お試しください。",
+  "Не удалось обновить. Повторите позже.",
+  "Mise à jour impossible. Réessayez plus tard."
+ ],
+ "更新进度": [
+  "Update progress",
+  "更新の進行状況",
+  "Ход обновления",
+  "Progression"
+ ],
+ "跳过此版本": [
+  "Skip this version",
+  "このバージョンをスキップ",
+  "Пропустить версию",
+  "Ignorer cette version"
+ ],
+ "稍后": [
+  "Later",
+  "後で",
+  "Позже",
+  "Plus tard"
+ ],
+ "正在开始": [
+  "Starting",
+  "開始中",
+  "Запуск",
+  "Démarrage"
+ ],
+ "开始更新": [
+  "Update",
+  "更新する",
+  "Обновить",
+  "Mettre à jour"
+ ],
+ "稍后重启": [
+  "Restart later",
+  "後で再起動",
+  "Перезапустить позже",
+  "Redémarrer plus tard"
+ ],
+ "立即重启": [
+  "Restart now",
+  "今すぐ再起動",
+  "Перезапустить",
+  "Redémarrer"
+ ],
+ "关闭": [
+  "Close",
+  "閉じる",
+  "Закрыть",
+  "Fermer"
+ ],
+ "重试": [
+  "Retry",
+  "再試行",
+  "Повторить",
+  "Réessayer"
+ ],
+ "本地服务尚未连接": [
+  "Local service disconnected",
+  "ローカルサービス未接続",
+  "Нет связи с локальной службой",
+  "Service local déconnecté"
+ ],
+ "保存失败，请检查本地服务和档案": [
+  "Couldn’t save. Check the local service and profiles.",
+  "保存できません。ローカルサービスとプロフィールを確認してください。",
+  "Не удалось сохранить. Проверьте службу и профили.",
+  "Enregistrement impossible. Vérifiez le service local et les profils."
+ ],
+ "删除": [
+  "Delete",
+  "削除",
+  "Удалить",
+  "Supprimer"
+ ],
+ "取消": [
+  "Cancel",
+  "キャンセル",
+  "Отмена",
+  "Annuler"
+ ],
+ "正在删除": [
+  "Deleting",
+  "削除中",
+  "Удаление",
+  "Suppression"
+ ],
+ "运行诊断": [
+  "Diagnostics",
+  "動作診断",
+  "Диагностика",
+  "Diagnostic"
+ ],
+ "紧凑模式": [
+  "Compact mode",
+  "コンパクト表示",
+  "Компактный вид",
+  "Mode compact"
+ ],
+ "播出锁": [
+  "Broadcast lock",
+  "配信ロック",
+  "Блокировка эфира",
+  "Verrouillage antenne"
+ ],
+ "撤销": [
+  "Undo",
+  "元に戻す",
+  "Отменить",
+  "Annuler"
+ ],
+ "重做": [
+  "Redo",
+  "やり直す",
+  "Повторить",
+  "Rétablir"
+ ],
+ "操作": [
+  "Action",
+  "操作",
+  "Действие",
+  "Action"
+ ],
+ "页面": [
+  "Page",
+  "ページ",
+  "Страница",
+  "Page"
+ ],
+ "组件布局": [
+  "Widget layout",
+  "パーツ配置",
+  "Виджеты",
+  "Disposition"
+ ],
+ "设置": [
+  "Settings",
+  "設定",
+  "Настройки",
+  "Réglages"
+ ],
+ "字体 位置 缩放": [
+  "Font position scale",
+  "フォント 位置 倍率",
+  "Шрифт позиция масштаб",
+  "Police position échelle"
+ ],
+ "未命名": [
+  "Untitled",
+  "名称未設定",
+  "Без названия",
+  "Sans nom"
+ ],
+ "战队": [
+  "Team",
+  "チーム",
+  "Команда",
+  "Équipe"
+ ],
+ "选手": [
+  "Player",
+  "選手",
+  "Игрок",
+  "Joueur"
+ ],
+ "未命名赛事": [
+  "Untitled match",
+  "名称未設定の試合",
+  "Матч без названия",
+  "Match sans nom"
+ ],
+ "赛事": [
+  "Matches",
+  "試合",
+  "Матчи",
+  "Matchs"
+ ],
+ "本地服务": [
+  "Local service",
+  "ローカルサービス",
+  "Локальная служба",
+  "Service local"
+ ],
+ "检测中": [
+  "Checking",
+  "確認中",
+  "Проверка",
+  "Vérification"
+ ],
+ "未连接": [
+  "Disconnected",
+  "未接続",
+  "Нет связи",
+  "Hors ligne"
+ ],
+ "已连接": [
+  "Connected",
+  "接続済み",
+  "Подключено",
+  "Connecté"
+ ],
+ "个客户端": [
+  "clients",
+  "クライアント",
+  "клиентов",
+  "clients"
+ ],
+ "CS2 数据": [
+  "CS2 data",
+  "CS2 データ",
+  "Данные CS2",
+  "Données CS2"
+ ],
+ "等待数据": [
+  "Waiting for data",
+  "データ待ち",
+  "Ожидание данных",
+  "En attente de données"
+ ],
+ "毫秒": [
+  "ms",
+  "ミリ秒",
+  "мс",
+  "ms"
+ ],
+ "秒": [
+  "s",
+  "秒",
+  "с",
+  "s"
+ ],
+ "前": [
+  " ago",
+  "前",
+  " назад",
+  " plus tôt"
+ ],
+ "观战后仍无数据？请检查「HUD 显示」里的 GSI 配置。": [
+  "No data while spectating? Check GSI under HUD display.",
+  "観戦中にデータが届かない場合は「HUD 表示」の GSI 設定を確認してください。",
+  "Нет данных при наблюдении? Проверьте GSI в настройках HUD.",
+  "Aucune donnée en mode spectateur ? Vérifiez le GSI dans Affichage du HUD."
+ ],
+ "当前对局": [
+  "Current match",
+  "現在の試合",
+  "Текущий матч",
+  "Match en cours"
+ ],
+ "人": [
+  "players",
+  "人",
+  "игроков",
+  "joueurs"
+ ],
+ "本机覆盖层": [
+  "Local overlay",
+  "ローカル表示",
+  "Локальный оверлей",
+  "Surcouche locale"
+ ],
+ "OBS 相机": [
+  "OBS camera",
+  "OBS カメラ",
+  "Камера OBS",
+  "Caméra OBS"
+ ],
+ "等待连接": [
+  "Waiting to connect",
+  "接続待ち",
+  "Ожидание связи",
+  "En attente de connexion"
+ ],
+ "未启用": [
+  "Disabled",
+  "無効",
+  "Отключено",
+  "Désactivé"
+ ],
+ "最近异常 ·": [
+  "Recent issues ·",
+  "最近のエラー ·",
+  "Последние сбои ·",
+  "Incidents récents ·"
+ ],
+ "再次点击解锁": [
+  "Click again to unlock",
+  "もう一度押して解除",
+  "Нажмите ещё раз для разблокировки",
+  "Cliquez à nouveau pour déverrouiller"
+ ],
+ "已解除播出锁": [
+  "Broadcast unlocked",
+  "配信ロックを解除しました",
+  "Эфир разблокирован",
+  "Diffusion déverrouillée"
+ ],
+ "已锁定 HUD 开关、阵容与在播赛事": [
+  "HUD, lineup and live match locked",
+  "HUD 操作、選手、配信中の試合をロックしました",
+  "HUD, состав и текущий матч заблокированы",
+  "HUD, composition et match en direct verrouillés"
+ ],
+ "主进程未确认播出锁": [
+  "Broadcast lock not confirmed by desktop app",
+  "配信ロックを確認できません",
+  "Приложение не подтвердило блокировку",
+  "Verrouillage non confirmé par l’application"
+ ],
+ "主进程未连接": [
+  "Desktop app disconnected",
+  "アプリと未接続",
+  "Нет связи с приложением",
+  "Application déconnectée"
+ ],
+ "标准间距": [
+  "Default spacing",
+  "標準の間隔",
+  "Обычный вид",
+  "Espacement standard"
+ ],
+ "解锁播出": [
+  "Unlock broadcast",
+  "配信ロック解除",
+  "Разблокировать эфир",
+  "Déverrouiller la diffusion"
+ ],
+ "锁定播出": [
+  "Lock broadcast",
+  "配信をロック",
+  "Заблокировать эфир",
+  "Verrouiller la diffusion"
+ ],
+ "解锁": [
+  "Unlock",
+  "解除",
+  "Снять",
+  "Déverrouiller"
+ ],
+ "全局搜索": [
+  "Global search",
+  "全体検索",
+  "Общий поиск",
+  "Recherche globale"
+ ],
+ "全局搜索 ·": [
+  "Global search ·",
+  "全体検索 ·",
+  "Общий поиск ·",
+  "Recherche globale ·"
+ ],
+ "服务断开": [
+  "Service offline",
+  "サービス切断",
+  "Служба недоступна",
+  "Service hors ligne"
+ ],
+ "搜索": [
+  "Search",
+  "検索",
+  "Поиск",
+  "Rechercher"
+ ],
+ "搜索选手、战队、赛事或设置": [
+  "Find players, teams, matches or settings",
+  "選手、チーム、試合、設定を検索",
+  "Игроки, команды, матчи или настройки",
+  "Joueurs, équipes, matchs ou réglages"
+ ],
+ "取消固定": [
+  "Unpin",
+  "固定を解除",
+  "Открепить",
+  "Désépingler"
+ ],
+ "固定到总览": [
+  "Pin to overview",
+  "ホームに固定",
+  "На главную",
+  "Épingler à l’accueil"
+ ],
+ "总览最多固定 4 项": [
+  "You can pin up to 4 items",
+  "固定できるのは 4 件までです",
+  "Можно закрепить до 4 пунктов",
+  "Vous pouvez épingler 4 éléments"
+ ],
+ "无匹配结果": [
+  "No results",
+  "該当なし",
+  "Ничего не найдено",
+  "Aucun résultat"
+ ],
+ "取消启动": [
+  "Cancel launch",
+  "起動を中止",
+  "Отменить запуск",
+  "Annuler le lancement"
+ ],
+ "启动 HUD": [
+  "Start HUD",
+  "HUD を起動",
+  "Запустить HUD",
+  "Lancer le HUD"
+ ],
+ "没有匹配项": [
+  "No matches",
+  "該当なし",
+  "Нет совпадений",
+  "Aucune correspondance"
+ ],
+ "恢复原色": [
+  "Reset color",
+  "元の色に戻す",
+  "Вернуть цвет",
+  "Rétablir la couleur"
+ ],
+ "左右调饱和度，上下调亮度": [
+  "Drag horizontally for saturation, vertically for brightness",
+  "左右で彩度、上下で明度を調整",
+  "По горизонтали — насыщенность, по вертикали — яркость",
+  "Axe horizontal pour la saturation, vertical pour la luminosité"
+ ],
+ "色相": [
+  "Hue",
+  "色相",
+  "Тон",
+  "Teinte"
+ ],
+ "原色与新色": [
+  "Original and new colors",
+  "変更前と変更後の色",
+  "Исходный и новый цвета",
+  "Couleurs initiale et actuelle"
+ ],
+ "吸管取色": ["Eyedropper", "スポイト", "Пипетка", "Pipette"],
+ "重启 Mew HUD 后即可使用吸管": ["Restart Mew HUD to use the eyedropper", "スポイトを使うには Mew HUD を再起動してください", "Перезапустите Mew HUD для работы с пипеткой", "Redémarrez Mew HUD pour utiliser la pipette"],
+ "取色失败，请重试": ["Couldn’t sample the color. Try again.", "色を取得できませんでした。もう一度お試しください", "Не удалось взять цвет. Повторите попытку.", "Impossible de prélever la couleur. Réessayez."],
+ "十六进制色值": [
+  "Hex color",
+  "カラーコード",
+  "HEX-код",
+  "Couleur hexadécimale"
+ ],
+ "取消改色": [
+  "Cancel color change",
+  "色の変更を取り消す",
+  "Отменить смену цвета",
+  "Annuler le changement"
+ ],
+ "应用颜色": [
+  "Apply color",
+  "色を適用",
+  "Применить цвет",
+  "Appliquer"
+ ],
+ "最大值为": [
+  "Maximum ",
+  "最大値は",
+  "Максимум ",
+  "Maximum "
+ ],
+ "最小值为": [
+  "Minimum ",
+  "最小値は",
+  "Минимум ",
+  "Minimum "
+ ],
+ "请检查输入格式": [
+  "Check the format",
+  "入力形式を確認してください",
+  "Проверьте формат",
+  "Vérifiez le format de saisie"
+ ],
+ "语言": [
+  "Language",
+  "言語",
+  "Язык",
+  "Langue"
+ ],
+ "添加到当前歌单": [
+  "Add to this playlist",
+  "このプレイリストに追加",
+  "Добавить в плейлист",
+  "Ajouter à la playlist"
+ ]
+}

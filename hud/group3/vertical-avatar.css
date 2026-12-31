@@ -1,0 +1,46 @@
+/* 181 × 49 HUD units; photos in the editor are measured at 2×. */
+.card[data-avatar] .portrait{
+  inset:2px auto 2px 2px;width:42px;border-radius:0;clip-path:inset(0 round 6px 3px 3px 6px);mask-image:linear-gradient(#000,#000);
+  background:var(--glass-track);
+}
+:root[data-card-side="right"] .card[data-avatar] .portrait{
+  left:auto;right:2px;clip-path:inset(0 round 3px 6px 6px 3px)
+}
+.card[data-avatar] .portrait-photo{mask:none}
+:root[data-card-side] .card[data-avatar] .portrait img.custom{
+  inset:var(--mew-photo-y,0px) auto auto var(--mew-photo-x,0px);
+  width:var(--mew-photo-width,42px);height:var(--mew-photo-height,45px);
+  object-fit:cover;object-position:center
+}
+.card[data-avatar] .header{left:46px;width:133px;--health-corners:3px 6px 6px 3px}
+:root[data-card-side="right"] .card[data-avatar] .header{left:2px;--health-corners:6px 3px 3px 6px}
+.card[data-avatar] .name{--card-x:50px;max-width:80px}
+.card[data-avatar] .combat-kills{--card-x:44px}
+.card[data-avatar] .combat-deaths{--card-x:76px}
+:root[data-card-side="right"] .card[data-avatar] .combat-kills{--card-x:76px}
+:root[data-card-side="right"] .card[data-avatar] .combat-deaths{--card-x:44px}
+.card[data-avatar] .money-icon{--card-x:46px!important}
+.card[data-avatar] .money{--card-x:62px!important}
+.card[data-avatar] .money-icon{scale:.9}
+:root[data-card-side="right"] .card[data-avatar] .money{--card-x:63px!important}
+.card[data-avatar] .kill-mark{--card-x:85px;scale:.8}
+.card[data-avatar] .gear{--card-x:115px}
+:root[data-mew-embed] .card[data-avatar] > .portrait-fx{
+  --card-x:2px;width:42px;z-index:4;border-radius:6px;overflow:hidden;
+}
+:root[data-mew-embed] .card[data-avatar] > .portrait-fx-smoke{
+  bottom:1.5px;height:25px;mask-image:linear-gradient(transparent,#000 35%)
+}
+:root[data-mew-embed] .card[data-avatar] > .portrait-fx-fire-gif{
+  --card-x:-15px;width:76px;height:66px;bottom:-13px;clip-path:inset(0 17px 15px round 5px);
+  mask-image:linear-gradient(transparent 26%,#000 42% 71%,transparent 80%)
+}
+:root[data-mew-embed] .card[data-avatar] > .portrait-fx-fire-gif[data-active]{opacity:.82}
+@media(prefers-reduced-motion:no-preference){
+  .card[data-avatar][data-avatar-enter] .portrait{animation:face-open .32s cubic-bezier(.2,.72,.16,1)}
+  @keyframes face-open {from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+}
+
+/* Money art occupies the first 12 of its 16 units. Reflect the ink, not the box. */
+:root[data-card-side="right"] .card .money-icon{translate:4px 0}
+:root[data-card-side="right"] .card:not([data-avatar]) .money{--card-x:20px!important}

@@ -1,0 +1,1208 @@
+{
+ "搜索{0}": [
+  "Search {0}",
+  "{0}を検索",
+  "Поиск · {0}",
+  "Rechercher · {0}"
+ ],
+ "{0} 个匹配项": [
+  "Matches · {0}",
+  "{0} 件の一致",
+  "Совпадений · {0}",
+  "Résultats · {0}"
+ ],
+ "共 {0} 名选手": [
+  "Players · {0}",
+  "選手 {0} 名",
+  "Игроков · {0}",
+  "Joueurs · {0}"
+ ],
+ "取消全选": [
+  "Deselect all",
+  "すべて解除",
+  "Снять выделение",
+  "Tout désélectionner"
+ ],
+ "选择匹配项": [
+  "Select matches",
+  "検索結果を選択",
+  "Выбрать найденные",
+  "Sélectionner les résultats"
+ ],
+ "全选": [
+  "Select all",
+  "すべて選択",
+  "Выбрать всё",
+  "Tout sélectionner"
+ ],
+ "清空": [
+  "Clear",
+  "クリア",
+  "Очистить",
+  "Effacer"
+ ],
+ "没有匹配项目": [
+  "No results",
+  "該当する項目がありません",
+  "Ничего не найдено",
+  "Aucun résultat"
+ ],
+ "已选择 {0} 名选手": [
+  "Players selected · {0}",
+  "{0} 名を選択中",
+  "Выбрано игроков · {0}",
+  "Joueurs sélectionnés · {0}"
+ ],
+ "选择其他选手": [
+  "Choose other players",
+  "他の選手を選択",
+  "Выбрать других игроков",
+  "Choisir d’autres joueurs"
+ ],
+ "未选择": [
+  "None selected",
+  "未選択",
+  "Не выбрано",
+  "Aucune sélection"
+ ],
+ "总览": [
+  "Overview",
+  "概要",
+  "Обзор",
+  "Aperçu"
+ ],
+ "档案": [
+  "Profiles",
+  "プロファイル",
+  "Профили",
+  "Profils"
+ ],
+ "音乐": [
+  "Music",
+  "音楽",
+  "Музыка",
+  "Musique"
+ ],
+ "控制中心": [
+  "Control center",
+  "コントロールセンター",
+  "Панель управления",
+  "Centre de contrôle"
+ ],
+ "暂停音乐": [
+  "Timeout music",
+  "タイムアウト音楽",
+  "Музыка в паузах",
+  "Musique de pause"
+ ],
+ "已发送": [
+  "Sent",
+  "送信済み",
+  "Отправлено",
+  "Envoyé"
+ ],
+ "条 Tips": [
+  "Tips",
+  "件の Tips",
+  "Tips",
+  "Tips"
+ ],
+ "Tips 发送失败": [
+  "Couldn’t send Tips",
+  "Tips を送信できませんでした",
+  "Не удалось отправить Tips",
+  "Échec de l’envoi des Tips"
+ ],
+ "Tips 快捷键未同步": [
+  "Tips shortcuts out of sync",
+  "Tips のショートカットが未同期です",
+  "Горячие клавиши Tips не синхронизированы",
+  "Raccourcis Tips non synchronisés"
+ ],
+ "主导航": [
+  "Main navigation",
+  "メインナビゲーション",
+  "Главная навигация",
+  "Navigation principale"
+ ],
+ "返回总览": [
+  "Back to overview",
+  "概要に戻る",
+  "Вернуться к обзору",
+  "Retour à l’aperçu"
+ ],
+ "切换到浅色模式": [
+  "Switch to light mode",
+  "ライトモードに切り替え",
+  "Включить светлую тему",
+  "Passer au thème clair"
+ ],
+ "切换到深色模式": [
+  "Switch to dark mode",
+  "ダークモードに切り替え",
+  "Включить тёмную тему",
+  "Passer au thème sombre"
+ ],
+ "无音效": [
+  "No sound",
+  "効果音なし",
+  "Без звука",
+  "Aucun son"
+ ],
+ "UMA 合成音": [
+  "UMA synth",
+  "UMA 合成音",
+  "Синтезатор UMA",
+  "Son synthétisé UMA"
+ ],
+ "已复制 ·": [
+  "Copied ·",
+  "コピーしました ·",
+  "Скопировано ·",
+  "Copié ·"
+ ],
+ "剪贴板空间不足": [
+  "Clipboard full",
+  "クリップボードの空き容量が不足しています",
+  "Буфер обмена заполнен",
+  "Presse-papiers plein"
+ ],
+ "应用窗口控制": [
+  "Window controls",
+  "ウィンドウ操作",
+  "Управление окном",
+  "Commandes de la fenêtre"
+ ],
+ "最小化": [
+  "Minimize",
+  "最小化",
+  "Свернуть",
+  "Réduire"
+ ],
+ "还原窗口": [
+  "Restore window",
+  "元のサイズに戻す",
+  "Восстановить окно",
+  "Restaurer la fenêtre"
+ ],
+ "最大化": [
+  "Maximize",
+  "最大化",
+  "Развернуть",
+  "Agrandir"
+ ],
+ "战术暂停": [
+  "Tactical timeout",
+  "戦術タイムアウト",
+  "Тактическая пауза",
+  "Pause tactique"
+ ],
+ "技术暂停": [
+  "Technical pause",
+  "テクニカルポーズ",
+  "Техническая пауза",
+  "Pause technique"
+ ],
+ "音乐浮窗": [
+  "Now playing",
+  "再生中の曲",
+  "Музыка",
+  "En lecture"
+ ],
+ "保存": [
+  "Save",
+  "保存",
+  "Сохранить",
+  "Enregistrer"
+ ],
+ "编辑": [
+  "Edit",
+  "編集",
+  "Изменить",
+  "Modifier"
+ ],
+ "清除搜索": [
+  "Clear search",
+  "検索をクリア",
+  "Очистить поиск",
+  "Effacer la recherche"
+ ],
+ "未分队": [
+  "Unassigned",
+  "未所属",
+  "Без команды",
+  "Sans équipe"
+ ],
+ "返回": [
+  "Back",
+  "戻る",
+  "Назад",
+  "Retour"
+ ],
+ "战绩板": [
+  "Scoreboard",
+  "スコアボード",
+  "Таблица счёта",
+  "Tableau des scores"
+ ],
+ "选择": [
+  "Select",
+  "選択",
+  "Выбрать",
+  "Choisir"
+ ],
+ "已选": [
+  "Selected",
+  "選択中",
+  "Выбрано",
+  "Sélection"
+ ],
+ "竖版": [
+  "Vertical",
+  "縦型",
+  "Вертикальные",
+  "Vertical"
+ ],
+ "未绑定": [
+  "Unlinked",
+  "未連携",
+  "Нет привязки",
+  "Non associé"
+ ],
+ "档案已更新，请重新选择": [
+  "Profiles changed. Select again.",
+  "プロフィールが更新されました。選び直してください",
+  "Профили обновлены. Выберите заново.",
+  "Profils mis à jour. Refaites votre sélection."
+ ],
+ "匹配失败，请检查 Mew HUD 服务": [
+  "Match failed. Check the Mew HUD service.",
+  "照合できません。Mew HUD サービスを確認してください",
+  "Ошибка сопоставления. Проверьте службу Mew HUD.",
+  "Échec de l’association. Vérifiez le service Mew HUD."
+ ],
+ "保存失败": [
+  "Couldn’t save",
+  "保存できませんでした",
+  "Не удалось сохранить",
+  "Échec de l’enregistrement"
+ ],
+ "重复绑定": [
+  "Duplicate links",
+  "リンクの重複",
+  "Повторная привязка",
+  "Doublons"
+ ],
+ "待核对": [
+  "Needs review",
+  "要確認",
+  "На проверку",
+  "À vérifier"
+ ],
+ "粘贴名单": [
+  "Paste roster",
+  "名簿を貼り付け",
+  "Вставить состав",
+  "Coller l’effectif"
+ ],
+ "选择档案": [
+  "Select profile",
+  "プロフィールを選択",
+  "Выбрать профиль",
+  "Choisir un profil"
+ ],
+ "核对阵容": [
+  "Review roster",
+  "ロスターを確認",
+  "Проверить состав",
+  "Vérifier l’effectif"
+ ],
+ "对局匹配": [
+  "Match players",
+  "対戦選手の照合",
+  "Сопоставление игроков",
+  "Association des joueurs"
+ ],
+ "本场阵容": [
+  "Match roster",
+  "試合のロスター",
+  "Состав на матч",
+  "Effectif du match"
+ ],
+ "人同名，待确认": [
+  "names need review",
+  "名が同名のため要確認",
+  "совпадений по нику на проверку",
+  "pseudos identiques à vérifier"
+ ],
+ "等待对局": [
+  "Waiting for match",
+  "試合待ち",
+  "Ожидание матча",
+  "En attente du match"
+ ],
+ "标出重复绑定": [
+  "Highlight duplicate links",
+  "重複リンクを表示",
+  "Выделить повторные привязки",
+  "Signaler les associations en double"
+ ],
+ "标出待核对选手": [
+  "Highlight players to review",
+  "要確認の選手を表示",
+  "Выделить игроков для проверки",
+  "Signaler les joueurs à vérifier"
+ ],
+ "解锁阵容": [
+  "Unlock roster",
+  "ロスターのロックを解除",
+  "Разблокировать состав",
+  "Déverrouiller l’effectif"
+ ],
+ "锁定阵容": [
+  "Lock roster",
+  "ロスターをロック",
+  "Заблокировать состав",
+  "Verrouiller l’effectif"
+ ],
+ "快速匹配": [
+  "Quick match",
+  "クイック照合",
+  "Быстрая привязка",
+  "Association rapide"
+ ],
+ "双方": [
+  "Both sides",
+  "両陣営",
+  "Обе стороны",
+  "Les deux camps"
+ ],
+ "名单": [
+  "Roster",
+  "名簿",
+  "Список игроков",
+  "Liste des joueurs"
+ ],
+ "每行一个 SteamID，前面可加昵称\n昵称  7656119…": [
+  "One SteamID per line. Optional nickname first.\nNickname  7656119…",
+  "1 行に 1 つの SteamID。先頭にニックネームを追加できます\nニックネーム  7656119…",
+  "Один SteamID в строке. Перед ним можно указать ник.\nНик  7656119…",
+  "Un SteamID par ligne, précédé d’un pseudo facultatif.\nPseudo  7656119…"
+ ],
+ "前 5 行 CT，后 5 行 T。": [
+  "First 5 rows for CT, next 5 for T.",
+  "最初の 5 行は CT、次の 5 行は T です。",
+  "Первые 5 строк — CT, следующие 5 — T.",
+  "5 premières lignes pour les CT, 5 suivantes pour les T."
+ ],
+ "已识别": [
+  "Detected",
+  "認識済み",
+  "Распознано",
+  "Détectés"
+ ],
+ "第": [
+  "Rows",
+  "対象行",
+  "Строки",
+  "Lignes"
+ ],
+ "行 ID 缺失、格式错误或重复": [
+  "· Missing, invalid or duplicate ID",
+  "行目の ID が未入力、無効、または重複しています",
+  "· ID отсутствует, неверен или повторяется",
+  "· Identifiant manquant, invalide ou en double"
+ ],
+ "名单超出本场人数": [
+  "Too many players for this match",
+  "この試合の選手数を超えています",
+  "В списке слишком много игроков для этого матча",
+  "Trop de joueurs pour ce match"
+ ],
+ "填入队伍": [
+  "Assign team",
+  "チームを割り当て",
+  "Назначить команду",
+  "Affecter à une équipe"
+ ],
+ "保留已关联的选手，重新建议同名档案": [
+  "Keep existing links and suggest matching names again",
+  "既存のリンクを保持し、同名の候補を再検索",
+  "Сохранить привязки и снова найти профили по нику",
+  "Conserver les associations et rechercher à nouveau les pseudos identiques"
+ ],
+ "重新识别": [
+  "Match again",
+  "再照合",
+  "Повторить поиск",
+  "Relancer"
+ ],
+ "按队内顺序": [
+  "Roster order",
+  "ロスター順",
+  "По составу",
+  "Ordre de l’effectif"
+ ],
+ "更换匹配档案": [
+  "Change linked profile",
+  "リンク先を変更",
+  "Сменить профиль",
+  "Changer le profil associé"
+ ],
+ "档案重复": [
+  "Duplicate profile",
+  "プロフィール重複",
+  "Дубликат профиля",
+  "Profil en double"
+ ],
+ "本场临时": [
+  "This match only",
+  "この試合のみ",
+  "Только на матч",
+  "Ce match uniquement"
+ ],
+ "已关联": [
+  "Linked",
+  "連携済み",
+  "Привязан",
+  "Associé"
+ ],
+ "原": [
+  "Previous",
+  "変更前",
+  "Было",
+  "Ancien"
+ ],
+ "暂不写入": [
+  "Skip for now",
+  "今回は保留",
+  "Пропустить",
+  "Ignorer pour l’instant"
+ ],
+ "选择右侧档案后确认写入": [
+  "Select profiles on the right, then confirm to save",
+  "右側のプロフィールを選択し、確定して保存してください",
+  "Выберите профили справа и подтвердите сохранение",
+  "Choisissez les profils à droite et confirmez pour enregistrer"
+ ],
+ "预览匹配": [
+  "Review matches",
+  "照合結果を確認",
+  "Проверить привязки",
+  "Vérifier les associations"
+ ],
+ "保存中": [
+  "Saving",
+  "保存中",
+  "Сохранение",
+  "Enregistrement"
+ ],
+ "写入 SteamID ·": [
+  "Save SteamIDs ·",
+  "SteamID を保存 ·",
+  "Сохранить SteamID ·",
+  "Enregistrer les SteamID ·"
+ ],
+ "请拖入 PNG、JPEG 或 WebP": [
+  "Drop a PNG, JPEG or WebP image",
+  "PNG、JPEG、WebP 画像をドロップしてください",
+  "Перетащите изображение PNG, JPEG или WebP",
+  "Déposez une image PNG, JPEG ou WebP"
+ ],
+ "还原本场构图": [
+  "Reset framing for this match",
+  "この試合の構図をリセット",
+  "Сбросить кадрирование на этот матч",
+  "Réinitialiser le cadrage du match"
+ ],
+ "撤销赛前选择": [
+  "Undo pre-match selection",
+  "試合前の選択を取り消す",
+  "Отменить предматчевый выбор",
+  "Annuler la sélection d’avant-match"
+ ],
+ "撤销本场临时修改": [
+  "Undo temporary match edits",
+  "この試合の一時変更を取り消す",
+  "Отменить временные изменения матча",
+  "Annuler les modifications temporaires du match"
+ ],
+ "临时编辑失败，请检查图片或重启 Mew HUD 服务": [
+  "Temporary edit failed. Check the image or restart the Mew HUD service.",
+  "一時編集できません。画像を確認するか、Mew HUD サービスを再起動してください",
+  "Ошибка временной правки. Проверьте изображение или перезапустите службу Mew HUD.",
+  "Échec de la modification temporaire. Vérifiez l’image ou redémarrez le service Mew HUD."
+ ],
+ "恢复失败": [
+  "Couldn’t restore",
+  "復元できませんでした",
+  "Не удалось восстановить",
+  "Échec de la restauration"
+ ],
+ "构图保存失败，请检查 Mew HUD 服务": [
+  "Couldn’t save framing. Check the Mew HUD service.",
+  "構図を保存できません。Mew HUD サービスを確認してください",
+  "Не удалось сохранить кадрирование. Проверьте службу Mew HUD.",
+  "Impossible d’enregistrer le cadrage. Vérifiez le service Mew HUD."
+ ],
+ "· 调整 HUD 构图": [
+  "· Adjust HUD framing",
+  "· HUD の構図を調整",
+  "· Настроить кадрирование HUD",
+  "· Ajuster le cadrage du HUD"
+ ],
+ "调整 HUD 构图 · 可拖入图片": [
+  "Adjust HUD framing · Drop an image here",
+  "HUD の構図を調整 · 画像をドロップ可能",
+  "Настроить кадрирование HUD · Перетащите сюда изображение",
+  "Ajuster le cadrage du HUD · Déposez une image ici"
+ ],
+ "选手 ID": [
+  "Player ID",
+  "選手 ID",
+  "ID игрока",
+  "ID du joueur"
+ ],
+ "· 编辑 ID": [
+  "· Edit ID",
+  "· ID を編集",
+  "· Изменить ID",
+  "· Modifier l’ID"
+ ],
+ "编辑选手 ID": [
+  "Edit player ID",
+  "選手 ID を編集",
+  "Изменить ID игрока",
+  "Modifier l’ID du joueur"
+ ],
+ "填入选手 ID": [
+  "Enter player ID",
+  "選手 ID を入力",
+  "Введите ID игрока",
+  "Saisir l’ID du joueur"
+ ],
+ "匹配选手档案": [
+  "Link player profile",
+  "選手プロフィールを連携",
+  "Привязать профиль игрока",
+  "Associer un profil de joueur"
+ ],
+ "· 匹配选手档案": [
+  "· Link player profile",
+  "· 選手プロフィールを連携",
+  "· Привязать профиль игрока",
+  "· Associer un profil de joueur"
+ ],
+ "应用到本场": [
+  "Apply to this match",
+  "この試合に適用",
+  "Применить к матчу",
+  "Appliquer à ce match"
+ ],
+ "队名": [
+  "Team names",
+  "チーム名",
+  "Названия команд",
+  "Noms des équipes"
+ ],
+ "装备价值": [
+  "Equipment value",
+  "装備価値",
+  "Стоимость снаряжения",
+  "Valeur de l’équipement"
+ ],
+ "回合走势": [
+  "Round history",
+  "ラウンド履歴",
+  "История раундов",
+  "Historique des rounds"
+ ],
+ "赛程": [
+  "Schedule",
+  "試合日程",
+  "Расписание",
+  "Calendrier"
+ ],
+ "地图栏": [
+  "Map bar",
+  "マップバー",
+  "Панель карт",
+  "Barre des cartes"
+ ],
+ "指令": [
+  "Command",
+  "コマンド",
+  "Команда",
+  "Commande"
+ ],
+ "发送失败": [
+  "Couldn’t send",
+  "送信できませんでした",
+  "Не удалось отправить",
+  "Échec de l’envoi"
+ ],
+ "本机预览": [
+  "Local preview",
+  "ローカルプレビュー",
+  "Локальное превью",
+  "Aperçu local"
+ ],
+ "预览已暂停": [
+  "Preview paused",
+  "プレビュー停止中",
+  "Превью на паузе",
+  "Aperçu en pause"
+ ],
+ "等待游戏数据": [
+  "Waiting for game data",
+  "ゲームデータ待ち",
+  "Ожидание данных игры",
+  "En attente des données du jeu"
+ ],
+ "每秒刷新一次": [
+  "Updates every second",
+  "毎秒更新",
+  "Обновление раз в секунду",
+  "Actualisation chaque seconde"
+ ],
+ "恢复预览": [
+  "Resume preview",
+  "プレビューを再開",
+  "Возобновить превью",
+  "Reprendre l’aperçu"
+ ],
+ "暂停预览": [
+  "Pause preview",
+  "プレビューを一時停止",
+  "Приостановить превью",
+  "Suspendre l’aperçu"
+ ],
+ "仅影响本机预览": [
+  "Only affects the local preview",
+  "ローカルプレビューのみに適用",
+  "Только для локального превью",
+  "Uniquement pour l’aperçu local"
+ ],
+ "覆盖层采样": [
+  "Overlay snapshot",
+  "オーバーレイのキャプチャ",
+  "Снимок оверлея",
+  "Capture de l’overlay"
+ ],
+ "等待 HUD 画面": [
+  "Waiting for HUD image",
+  "HUD 映像待ち",
+  "Ожидание изображения HUD",
+  "En attente de l’image du HUD"
+ ],
+ "播出控制": [
+  "On-air controls",
+  "送出操作",
+  "Управление эфиром",
+  "Commandes de diffusion"
+ ],
+ "锁定面板操作": [
+  "Lock panel controls",
+  "パネル操作をロック",
+  "Заблокировать управление панелями",
+  "Verrouiller les commandes des panneaux"
+ ],
+ "解锁面板操作": [
+  "Unlock panel controls",
+  "パネル操作のロックを解除",
+  "Разблокировать управление панелями",
+  "Déverrouiller les commandes des panneaux"
+ ],
+ "切换": [
+  "Toggle",
+  "切り替え",
+  "Переключить",
+  "Basculer"
+ ],
+ "面板操作已锁定": [
+  "Panel controls locked",
+  "パネル操作ロック中",
+  "Панели заблокированы",
+  "Commandes verrouillées"
+ ],
+ "等待 HUD 客户端": [
+  "Waiting for HUD client",
+  "HUD クライアント待ち",
+  "Ожидание клиента HUD",
+  "En attente du client HUD"
+ ],
+ "控制所有已连接的 HUD": [
+  "Controls all connected HUDs",
+  "接続中の全 HUD を操作",
+  "Управление всеми подключёнными HUD",
+  "Contrôle tous les HUD connectés"
+ ],
+ "预览": [
+  "Preview",
+  "プレビュー",
+  "Превью",
+  "Aperçu"
+ ],
+ "条": [
+  "items",
+  "件",
+  "шт.",
+  "éléments"
+ ],
+ "服务未连接": [
+  "Service disconnected",
+  "サービス未接続",
+  "Нет связи со службой",
+  "Service déconnecté"
+ ],
+ "调整顺序": [
+  "Reorder",
+  "並べ替え",
+  "Изменить порядок",
+  "Réordonner"
+ ],
+ "收藏": [
+  "Favorite",
+  "お気に入り",
+  "В избранное",
+  "Favori"
+ ],
+ "取消收藏": [
+  "Remove from favorites",
+  "お気に入りから削除",
+  "Убрать из избранного",
+  "Retirer des favoris"
+ ],
+ "撤销 · Ctrl Z": [
+  "Undo · Ctrl Z",
+  "元に戻す · Ctrl Z",
+  "Отменить · Ctrl Z",
+  "Annuler · Ctrl Z"
+ ],
+ "重做 · Ctrl Shift Z": [
+  "Redo · Ctrl Shift Z",
+  "やり直す · Ctrl Shift Z",
+  "Повторить · Ctrl Shift Z",
+  "Rétablir · Ctrl Shift Z"
+ ],
+ "复制": [
+  "Copy",
+  "コピー",
+  "Копировать",
+  "Copier"
+ ],
+ "已保存": [
+  "Saved",
+  "保存済み",
+  "Сохранено",
+  "Enregistré"
+ ],
+ "放弃修改": [
+  "Discard changes",
+  "変更を破棄",
+  "Отменить изменения",
+  "Ignorer les modifications"
+ ],
+ "完成": [
+  "Done",
+  "完了",
+  "Готово",
+  "Terminé"
+ ],
+ "保存失败，请检查服务状态": [
+  "Couldn’t save. Check the service status.",
+  "保存できません。サービスの状態を確認してください",
+  "Не удалось сохранить. Проверьте состояние службы.",
+  "Échec de l’enregistrement. Vérifiez l’état du service."
+ ],
+ "处理中": [
+  "Processing",
+  "処理中",
+  "Обработка",
+  "Traitement"
+ ],
+ "搜索队伍": [
+  "Search teams",
+  "チームを検索",
+  "Поиск команд",
+  "Rechercher une équipe"
+ ],
+ "放弃未保存的修改？": [
+  "Discard unsaved changes?",
+  "未保存の変更を破棄しますか？",
+  "Отменить несохранённые изменения?",
+  "Ignorer les modifications non enregistrées ?"
+ ],
+ "击杀信息": [
+  "Kill feed",
+  "キルログ",
+  "Убийства",
+  "Frags"
+ ],
+ "X 光颜色": [
+  "X-ray colors",
+  "X 線の色",
+  "Цвета X-Ray",
+  "Couleurs du mode rayons X"
+ ],
+ "投掷物轨迹": [
+  "Grenade trails",
+  "グレネードの軌跡",
+  "Траектории гранат",
+  "Trajectoires des grenades"
+ ],
+ "烟雾颜色": [
+  "Smoke colors",
+  "スモークの色",
+  "Цвета дыма",
+  "Couleurs des fumigènes"
+ ],
+ "头顶队伍 ID": [
+  "Overhead team IDs",
+  "頭上のチーム ID",
+  "ID команд над игроками",
+  "ID d’équipe au-dessus des joueurs"
+ ],
+ "工作视图": [
+  "Workspace view",
+  "作業ビュー",
+  "Рабочий вид",
+  "Vue de travail"
+ ],
+ "赛前": [
+  "Pre-match",
+  "試合前",
+  "До матча",
+  "Avant-match"
+ ],
+ "赛中": [
+  "Live",
+  "試合中",
+  "В матче",
+  "En direct"
+ ],
+ "复制失败，请手动选择文本": [
+  "Copy failed. Select the text manually.",
+  "コピーできません。テキストを手動で選択してください",
+  "Не удалось скопировать. Выделите текст вручную.",
+  "Échec de la copie. Sélectionnez le texte manuellement."
+ ],
+ "选择战队": [
+  "Select team",
+  "チームを選択",
+  "Выбрать команду",
+  "Choisir une équipe"
+ ],
+ "编辑当前赛事": [
+  "Edit current match",
+  "現在の試合を編集",
+  "Изменить текущий матч",
+  "Modifier le match en cours"
+ ],
+ "选择赛事": [
+  "Select match",
+  "試合を選択",
+  "Выбрать матч",
+  "Choisir un match"
+ ],
+ "复制 HLAE 赛事命令": [
+  "Copy HLAE match commands",
+  "HLAE 試合用コマンドをコピー",
+  "Скопировать команды HLAE для матча",
+  "Copier les commandes HLAE du match"
+ ],
+ "查看 HLAE 配色": [
+  "View HLAE colors",
+  "HLAE の配色を表示",
+  "Показать цвета HLAE",
+  "Afficher les couleurs HLAE"
+ ],
+ "HLAE 配色": [
+  "HLAE colors",
+  "HLAE 配色",
+  "Цвета HLAE",
+  "Couleurs HLAE"
+ ],
+ "复制 OBS 浏览器源地址": [
+  "Copy OBS browser source URL",
+  "OBS ブラウザソースの URL をコピー",
+  "Скопировать URL браузерного источника OBS",
+  "Copier l’URL de la source navigateur OBS"
+ ],
+ "快速配置": [
+  "Quick setup",
+  "簡単設定",
+  "Быстрая настройка",
+  "Configuration rapide"
+ ],
+ "重新载入 HUD": [
+  "Reload HUD",
+  "HUD を再読み込み",
+  "Перезагрузить HUD",
+  "Recharger le HUD"
+ ],
+ "关闭 HUD 会清空本次运行数据": [
+  "Closing the HUD clears data from this session",
+  "HUD を閉じると今回のセッションデータが消去されます",
+  "При закрытии HUD данные сеанса будут удалены",
+  "Fermer le HUD effacera les données de cette session"
+ ],
+ "打开 HUD 覆盖层": [
+  "Open HUD overlay",
+  "HUD オーバーレイを開く",
+  "Открыть оверлей HUD",
+  "Ouvrir l’overlay du HUD"
+ ],
+ "玩机器弹幕": [
+  "WanJiqi’s chat",
+  "玩机器のチャット",
+  "Чат WanJiqi",
+  "Chat de WanJiqi"
+ ],
+ "已复制": [
+  "Copied",
+  "コピーしました",
+  "Скопировано",
+  "Copié"
+ ],
+ "换一句": [
+  "Another quote",
+  "別のコメント",
+  "Ещё цитата",
+  "Autre citation"
+ ],
+ "HLAE 画面配色": [
+  "HLAE display colors",
+  "HLAE 画面の配色",
+  "Цвета изображения HLAE",
+  "Couleurs d’affichage HLAE"
+ ],
+ "复制赛事指令": [
+  "Copy match commands",
+  "試合用コマンドをコピー",
+  "Скопировать команды матча",
+  "Copier les commandes du match"
+ ],
+ "波浪": [
+  "Wave",
+  "ウェーブ",
+  "Волна",
+  "Vague"
+ ],
+ "柔和": [
+  "Soft",
+  "ソフト",
+  "Мягкий",
+  "Doux"
+ ],
+ "鲜艳": [
+  "Vivid",
+  "鮮やか",
+  "Яркий",
+  "Vif"
+ ],
+ "表现力": [
+  "Expressive",
+  "表現豊か",
+  "Выразительный",
+  "Expressif"
+ ],
+ "混搭": [
+  "Mixed",
+  "ミックス",
+  "Смешанный",
+  "Mixte"
+ ],
+ "完整": [
+  "Full",
+  "すべて",
+  "Полный",
+  "Complet"
+ ],
+ "改名": [
+  "Rename",
+  "名前変更",
+  "Переименовать",
+  "Renommer"
+ ],
+ "配色": [
+  "Colors",
+  "配色",
+  "Цвета",
+  "Couleurs"
+ ],
+ "无法检测游戏目录，请检查本地服务": [
+  "Couldn’t detect the game folder. Check the local service.",
+  "ゲームフォルダーを検出できません。ローカルサービスを確認してください",
+  "Не удалось найти папку игры. Проверьте локальную службу.",
+  "Impossible de détecter le dossier du jeu. Vérifiez le service local."
+ ],
+ "安装失败，请选择 CS2.exe": [
+  "Installation failed. Select CS2.exe.",
+  "インストールできません。CS2.exe を選択してください",
+  "Ошибка установки. Выберите CS2.exe.",
+  "Échec de l’installation. Sélectionnez CS2.exe."
+ ],
+ "GSI 已安装，重启 CS2 后生效": [
+  "GSI installed. Restart CS2 to apply.",
+  "GSI をインストールしました。CS2 の再起動後に有効になります",
+  "GSI установлен. Перезапустите CS2 для применения.",
+  "GSI installé. Redémarrez CS2 pour l’activer."
+ ],
+ "安装失败": [
+  "Installation failed",
+  "インストールに失敗しました",
+  "Ошибка установки",
+  "Échec de l’installation"
+ ],
+ "复制失败，请选中文本手动复制": [
+  "Copy failed. Select and copy the text manually.",
+  "コピーできません。テキストを選択して手動でコピーしてください",
+  "Не удалось скопировать. Выделите и скопируйте текст вручную.",
+  "Échec de la copie. Sélectionnez et copiez le texte manuellement."
+ ],
+ "正在接收数据": [
+  "Receiving data",
+  "データ受信中",
+  "Данные поступают",
+  "Réception des données"
+ ],
+ "已安装，等待对局": [
+  "Installed · Waiting for match",
+  "インストール済み · 試合待ち",
+  "Установлено · Ожидание матча",
+  "Installé · En attente du match"
+ ],
+ "已找到 CS2": [
+  "CS2 detected",
+  "CS2 を検出",
+  "CS2 найдена",
+  "CS2 détecté"
+ ],
+ "未找到 CS2": [
+  "CS2 not found",
+  "CS2 が見つかりません",
+  "CS2 не найдена",
+  "CS2 introuvable"
+ ],
+ "检测失败": [
+  "Detection failed",
+  "検出に失敗しました",
+  "Ошибка обнаружения",
+  "Échec de la détection"
+ ],
+ "安装中": [
+  "Installing",
+  "インストール中",
+  "Установка",
+  "Installation"
+ ],
+ "选择 CS2.exe": [
+  "Select CS2.exe",
+  "CS2.exe を選択",
+  "Выбрать CS2.exe",
+  "Sélectionner CS2.exe"
+ ],
+ "重新安装": [
+  "Reinstall",
+  "再インストール",
+  "Переустановить",
+  "Réinstaller"
+ ],
+ "自动安装": [
+  "Auto-install",
+  "自動インストール",
+  "Автоустановка",
+  "Installation automatique"
+ ],
+ "游戏数据": [
+  "Game data",
+  "ゲームデータ",
+  "Данные игры",
+  "Données du jeu"
+ ],
+ "配置文件": [
+  "Config file",
+  "設定ファイル",
+  "Файл настроек",
+  "Fichier de configuration"
+ ],
+ "重新检测": [
+  "Check again",
+  "再検出",
+  "Проверить снова",
+  "Revérifier"
+ ],
+ "赛事指令": [
+  "Match commands",
+  "試合用コマンド",
+  "Команды матча",
+  "Commandes du match"
+ ],
+ "换边后需重新复制": [
+  "Copy again after switching sides",
+  "陣営交代後に再度コピーしてください",
+  "Скопируйте заново после смены сторон",
+  "Recopiez après le changement de camp"
+ ],
+ "复制完整 HLAE 赛事命令": [
+  "Copy all HLAE match commands",
+  "HLAE 試合用コマンドをすべてコピー",
+  "Скопировать все команды HLAE для матча",
+  "Copier toutes les commandes HLAE du match"
+ ],
+ "复制指令": [
+  "Copy commands",
+  "コマンドをコピー",
+  "Копировать команды",
+  "Copier les commandes"
+ ],
+ "查看或分项复制指令": [
+  "View or copy individual commands",
+  "コマンドを表示して個別にコピー",
+  "Просмотр и копирование отдельных команд",
+  "Afficher ou copier chaque commande"
+ ],
+ "分项复制": [
+  "Copy individually",
+  "個別にコピー",
+  "Копировать отдельно",
+  "Copier séparément"
+ ],
+ "没有可改名的选手": [
+  "No players to rename",
+  "名前を変更できる選手がいません",
+  "Нет игроков для переименования",
+  "Aucun joueur à renommer"
+ ],
+ "生成中…": [
+  "Generating…",
+  "生成中…",
+  "Создание…",
+  "Génération…"
+ ],
+ "浏览器源": [
+  "Browser source",
+  "ブラウザソース",
+  "Браузерный источник",
+  "Source navigateur"
+ ],
+ "1920 × 1080 · 透明背景": [
+  "1920 × 1080 · Transparent background",
+  "1920 × 1080 · 背景透過",
+  "1920 × 1080 · Прозрачный фон",
+  "1920 × 1080 · Fond transparent"
+ ],
+ "复制 HUD 地址": [
+  "Copy HUD URL",
+  "HUD の URL をコピー",
+  "Скопировать URL HUD",
+  "Copier l’URL du HUD"
+ ],
+ "复制地址": [
+  "Copy URL",
+  "URL をコピー",
+  "Скопировать URL",
+  "Copier l’URL"
+ ]
+}

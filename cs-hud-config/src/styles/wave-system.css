@@ -1,0 +1,131 @@
+/* Surfaces share the wallpaper's seed. Operational colours stay independent. */
+.m3-app.md3e-app {
+  --wd-page:30px; --wd-section:22px; --wd-row:14px; --wd-join:7px; --wd-mini:12px;
+  --wd-press:95ms; --wd-hover:145ms; --wd-select:210ms; --wd-enter:295ms; --wd-page-time:315ms; --wd-shape:415ms;
+  --wd-curve:cubic-bezier(.18,.78,.18,1); --wd-change:cubic-bezier(.28,0,.08,1);
+  --wd-good:#00694f; --wd-good-bg:#c9f4de; --wd-caution:#754500; --wd-check-bg:#ffe6bd;
+  --wd-alert:#a31532; --wd-bad-bg:#ffdae1;
+  --wd-primary:var(--md-sys-color-primary);
+  --wd-tray:color-mix(in oklab,var(--md-sys-color-surface-container-low),var(--md-sys-color-surface) 32%);
+  --wd-line:color-mix(in oklab,var(--md-sys-color-surface-container-high),var(--md-sys-color-surface) 45%);
+  --wd-found:var(--md-sys-color-primary-container);
+  --wd-field:color-mix(in oklab,var(--md-sys-color-secondary-container) 23%,var(--md-sys-color-surface-container));
+}
+:root[data-color-mode=dark] .m3-app.md3e-app{
+  --wd-good:#9be9c6;--wd-good-bg:#153f33;--wd-caution:#ffce8b;--wd-check-bg:#503718;
+  --wd-alert:#ffafbb;--wd-bad-bg:#551c29;
+}
+.m3-app.md3e-app:not([data-glass]) :is(.ps-root,.ld-console,.mx-desk,.mu-desk,.tip-desk,.le-root,.pd-root){
+  --paper:var(--wd-tray);--plate:var(--wd-line);--raised:var(--wd-field);
+  --high:var(--md-sys-color-surface-container-highest);--ease:var(--wd-curve)
+}
+.md3e-app[data-glass] :is(.mu-pane,.dc-monitor,.dc-cues,.dc-roster section){
+  background-color:var(--glaze);backdrop-filter:var(--frost);box-shadow:var(--glint)
+}
+.md3e-app[data-glass] .dc-view{background-color:var(--inside)}
+.m3-app .md3e-top-app-bar .dc-tools button.md3e-top-app-status.is-running{
+  background:var(--wd-good-bg);color:var(--wd-good);box-shadow:none
+}
+.m3-app .md3e-top-app-bar .dc-tools button.md3e-top-app-status[data-fault=true]{
+  color:var(--wd-alert);background:var(--wd-bad-bg)
+}
+.m3-app .dc-tools .md3e-top-app-status:is(.is-running,[data-fault=true]) .md3e-hud-status-dot{
+  background:currentColor;box-shadow:none;opacity:1
+}
+.md3e-app .dc-row[data-state=true] i{background:var(--wd-good)}
+.md3e-app .dc-row[data-state=false] i{background:var(--wd-alert)}
+.m3-app .dc-tools .wd-shield[aria-pressed=true],.m3-app .ld-actions .wd-warnings{
+  background:var(--wd-check-bg);color:var(--wd-caution)
+}
+.m3-app .dc-tools .wd-density[aria-pressed=true],.m3-app .dc-tools .wd-result .wd-pin[aria-pressed=true]{background:var(--wd-found);color:var(--md-sys-color-on-primary-container)}
+.wd-feedback{
+  position:fixed;z-index:20;bottom:calc(10px + 9vh);left:50%;transform:translateX(-50%);pointer-events:none;max-width:90vw;overflow-wrap:anywhere;
+  background:var(--md-sys-color-inverse-surface,var(--dc-ink));color:var(--md-sys-color-inverse-on-surface,var(--dc-panel));
+  font-weight:670;font-size:14px;padding:11px 19px;border-radius:18px;box-shadow:0 5px 22px #0002
+}
+.wd-hint{display:block;margin:6px 12px;color:var(--dc-sub)}
+.wd-issues{color:var(--dc-sub);padding:9px 13px;font-size:13px}
+.wd-issues summary{cursor:pointer}
+.wd-issues p{padding:2px 0}
+.wd-pins,.wd-result{display:flex;gap:4px;align-items:center;min-width:0}
+.ld-console .wd-pins button{background:var(--plate);height:34px;width:34px;border-radius:var(--wd-mini)}
+.ld-console .wd-pins button:hover{background:var(--accent);color:var(--ink)}
+.dc-tools .dc-modal .wd-result>[role=option]{flex:1;min-width:0}
+.dc-tools .dc-modal .wd-result button.wd-pin{width:36px;height:36px;border-radius:var(--wd-mini);padding:0;justify-content:center;color:var(--dc-sub)}
+.dc-tools .dc-modal .wd-pin .material-symbols-rounded{font-size:17px}
+.m3-app .dc-tools .dc-modal .wd-result button[role=option][aria-selected=true]{background:var(--dc-pair);color:var(--dc-tone)}
+.m3-app .dc-tools .dc-modal .dc-results{padding-right:6px}
+.dc-tools .dc-results button[role=option]>span:nth-child(2){flex:1;text-align:left}
+.m3-app .ld-actions .wd-check{width:36px;height:36px;padding:0}
+.m3-app .ld-actions .wd-warnings{height:36px;padding:0 11px;gap:5px}
+.ld-rows .ld-seat[data-issue] .ld-num{color:var(--wd-caution);background:var(--wd-check-bg)}
+.ld-rows .ld-seat[data-issue="重复绑定"] .ld-num{color:var(--wd-alert);background:var(--wd-bad-bg)}
+.ld-squads[data-filter=true] .ld-seat:not([data-issue]){opacity:.42}
+.ld-squads[data-filter=true] .ld-seat:not([data-issue]):is(:hover,:focus-within){opacity:1}
+.ld-console .wd-break{background:var(--wd-check-bg);color:var(--wd-caution);padding:7px 13px;border-radius:var(--wd-mini)}
+.ld-console .wd-song{max-width:13vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.ld-console .dc-pads button:first-child{grid-column:auto;border-radius:16px var(--wd-join) var(--wd-join) var(--wd-join)}
+.ld-console .dc-pads button:nth-child(2){border-top-right-radius:16px}
+.ld-console .dc-pads button:nth-child(4){border-bottom-left-radius:var(--wd-join)}
+.ld-console .dc-pads button:nth-child(5){border-bottom-left-radius:16px}
+.m3-app :is(.md3e-main .ps-list,.ps-profile,.ps-studio,.pd-index,.mx-library,.mu-pane,.tp-left section,.tp-compose,.dc-monitor,.dc-cues,.ld-side){border-radius:var(--wd-page)}
+.m3-app :is(.mx-actions,.ld-dock,.tp-output,.dc-roster section,.le-controls,.dc-view,.ps-list .ps-records,.mu-sleeve){border-radius:var(--wd-section)}
+.m3-app .mx-list .mx-fixture:not([aria-pressed=true]){border-radius:var(--wd-row)}
+.m3-app .mx-list .mx-fixture[aria-pressed=true]{border-radius:var(--wd-section)}
+.m3-app .mx-list .mx-fixture[aria-pressed=true] .mx-mini{font-weight:760}
+.m3-app .mx-desk .mx-mode[data-active=true]{color:var(--wd-good)}
+.md3e-app .md3e-main .ps-list .pt-group .m3-record-item.is-selected{background:var(--wd-primary);color:var(--md-sys-color-on-primary)}
+.md3e-app .md3e-main .ps-list .pt-group .m3-record-item.is-selected :is(small,strong){color:inherit}
+.m3-app .ld-side .ld-seat:not(:first-child):not(:last-child){border-radius:var(--wd-join)}
+.m3-app .ld-seat:focus-within{box-shadow:inset 0 0 0 2px var(--key)}
+.md3e-app .ld-dock button:disabled{cursor:default}
+.m3-app .dc-tools .md3e-top-app-status[aria-busy=true] .md3e-hud-status-dot,.pd-save.is-saving .material-symbols-rounded{animation:wd-sync .82s ease-in-out infinite alternate}
+@keyframes wd-sync{from{opacity:.52;scale:.83}to{opacity:1;scale:1.04}}
+@keyframes wd-attend{from{opacity:.35;translate:0 5px}}
+@media(prefers-reduced-motion:no-preference){
+  .md3e-app .m3-main.md3e-main>.m3-page-transition{animation-duration:var(--wd-page-time);animation-timing-function:var(--wd-curve)}
+  .md3e-app .ui-fold{transition-duration:var(--wd-enter),var(--wd-select),var(--wd-select)}
+  .md3e-app .ld-console{transition:grid-template-rows var(--wd-shape) var(--wd-change)}
+  .md3e-app :is(.ld-squads,.dc-live,.wd-feedback){animation:wd-attend var(--wd-enter) var(--wd-curve)}
+  .md3e-app :is(.wd-result button,.dc-pads button,.dc-mode button,.mx-fixture,.tp-output button,.mu-btn,.mu-tabs button,.pd-index nav button,.ps-list .m3-record-item,.wd-pins button,.ld-actions button,.ld-dock>button){
+    transition:background-color var(--wd-hover),color var(--wd-hover),border-radius var(--wd-select) var(--wd-curve),scale var(--wd-press) var(--wd-curve),opacity var(--wd-hover)
+  }
+  .md3e-app :is(.dc-pads,.ps-list,.mx-actions,.pd-index,.wd-pins,.mu-pane,.tp-output,.ld-actions) button:enabled:active{scale:.965}
+  .md3e-app .dc-modal[open]{animation-duration:var(--wd-enter)}
+  .md3e-app .ld-seat{transition:opacity var(--wd-select),background-color var(--wd-hover),box-shadow var(--wd-hover)}
+  .m3-app input.mu-range[type=range]::-webkit-slider-thumb{transition:scale var(--wd-press),border-radius var(--wd-hover)}
+  .m3-app input.mu-range[type=range]:active::-webkit-slider-thumb{scale:1.6 1.12}
+}
+@media(max-width:950px),(max-height:660px){
+  .m3-app.md3e-app{--wd-page:21px;--wd-section:16px;--wd-row:11px;--wd-mini:10px}
+  .md3e-app .dc-tools button:is(.wd-density,.wd-shield,.dc-find){padding:0 7px}
+  .md3e-app .dc-tools .wd-shield small,.md3e-app .md3e-top-app-title .mu-mini{display:none}
+  .m3-app .ld-toolbar .ld-actions{gap:4px}
+  .ld-dock:has(.wd-pins) .ld-quote{display:none}
+  .ld-console .wd-pins button{height:30px;width:29px}
+  .ld-console .wd-pins{gap:2px}
+  .md3e-app .dc-row{padding:10px}
+  .md3e-app .dc-modal section{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .md3e-app :is(.wd-feedback,.md3e-hud-status-dot,.pd-save.is-saving .material-symbols-rounded){animation:none}
+}
+
+.m3-app .md3e-top-app-bar .dc-tools .md3e-top-app-status time{color:inherit;font-weight:720;opacity:.84}
+.md3e-app .pd-scroll[data-airlock=true] [data-locked]{opacity:.63;cursor:default}
+.md3e-app .dc-tools .wd-result .wd-pin:enabled:hover{background:var(--dc-tile)}
+.md3e-app .dc-tools .wd-result button[role=option]:not([aria-selected=true]):hover{background:var(--dc-tile)}
+.md3e-app .dc-tools .dc-modal button:disabled{cursor:default;opacity:.52}
+@media(prefers-reduced-motion:no-preference){
+  .md3e-app .mx-maps .mx-scene{transition:filter var(--wd-enter),opacity var(--wd-select),transform var(--wd-shape) var(--wd-curve)}
+  .ar-dialog .mx-veto-list>div:not(.mx-veto-empty){animation:wd-insert 245ms var(--ui-settle)}
+  .ar-dialog .mx-veto-row button{transition:background-color .15s,color .15s,border-radius .22s var(--ui-settle)}
+  .ar-dialog .mx-veto .mx-options button{transition:opacity .18s,filter .18s,background-color .15s}
+  .md3e-app .ar-head .ac-star{transition:scale var(--wd-press),background-color var(--wd-hover)}
+  .md3e-app .ac-star[aria-pressed=true] .material-symbols-rounded{animation:wd-fav .32s var(--wd-curve)}
+  .md3e-app .ps-list .ar-head{transition:background-color var(--wd-hover),border-radius var(--wd-select) var(--wd-curve)}
+  .md3e-app .ld-console .dc-mode{transition:background-color var(--wd-select)}
+  .md3e-app .dc-view>div{animation:ui-fade var(--wd-select)}
+}
+@keyframes wd-insert{from{opacity:0;translate:9px 0}}
+@keyframes wd-fav{0%{scale:.8}48%{scale:1.16;rotate:-10deg}100%{scale:1;rotate:0deg}}

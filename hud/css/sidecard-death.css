@@ -1,0 +1,120 @@
+/* Elimination in three beats: hit, confirm in the HP slot, settle the round result. */
+.side-row .card.is-dead .card__round-dmg {animation:none}
+.side-row .card.is-dead .card__char {transition:none}
+.side-row .card.is-dead .portrait-fx {visibility:hidden}
+.side-row .card.is-dead .card__hp-group {opacity:0}
+.side-row .card.is-dead .card__round-kills {animation:none}
+@media (prefers-reduced-motion:no-preference){
+  .side-row .card[data-fall] {
+    --release:cubic-bezier(.18,.78,.17,1);
+    --hit:cubic-bezier(.11,.68,.19,1);
+    --hold:405ms;
+    --result:595ms;
+  }
+  .side-row .card.is-dead[data-fall] .card__char {
+    mask-repeat:no-repeat;animation:mew-portrait-hold 805ms linear;
+  }
+  .side-row .card[data-fall] .card__char-img {
+    animation:mew-portrait-ink 805ms linear;
+  }
+  .side-row .card.is-dead[data-fall] .card__hp-group {
+    animation:mew-health-close .77s linear;
+  }
+  body .side-row .card.is-dead[data-fall] .card__hp-group .card__hp {
+    animation:mew-zero .21s linear;transition:none;
+  }
+  .side-row .card .death-emblem {
+    position:absolute;right:-12px;top:50%;margin-top:-20px;width:52px;height:40px;
+    pointer-events:none;filter:drop-shadow(0 1px 1.5px #1014276b)
+  }
+  body.wave-cards .side-row .card .death-emblem {right:50%;margin-right:-26px}
+  .side-row .death-emblem svg {display:block;width:100%;height:100%;overflow:visible}
+  .side-row .death-emblem .emblem-stroke {stroke-dasharray:1}
+  .side-row .death-emblem :is(.emblem-strokes,.emblem-strike) {
+    stroke:var(--ink,#ecedfa);transform-box:view-box;transform-origin:center
+  }
+  .side-row .death-emblem .emblem-strike {opacity:0;stroke:var(--dim,#cad9ff)}
+  .side-row .card.is-dead[data-fall] .card__kd-icon:nth-child(3) {animation:mew-kd-settle .32s ease-out .49s}
+  .side-row .card.is-dead[data-fall] .card__number-wrap {animation:mew-number-away .18s ease-out}
+  .side-row .card.is-dead[data-fall] .card__number {opacity:1}
+  .side-row .card.is-dead[data-fall] .card__round-dmg {
+    animation:mew-damage-reveal .32s var(--release) var(--result) backwards;
+  }
+  .side-row .card.is-dead[data-fall] .card__round-dmg span {
+    animation:mew-result-value .31s var(--release) calc(var(--result) + 65ms) backwards;
+  }
+  .side-row .card[data-fall] .card__kd-val.d {animation:mew-count-death .32s var(--release) .51s}
+  .side-row .card[data-fall] .card__stats {animation:mew-stats-ink .79s ease-out}
+  body.wave-cards .side-row .card.is-dead[data-fall] .card__plate {
+    transition:none;animation:mew-plate-settle .40s cubic-bezier(.36,.06,.19,1) var(--hold) backwards;
+  }
+  body.wave-cards .side-row .card.is-dead[data-fall] .card__hp-bar {
+    transition:none;animation:mew-pool-close .79s linear;
+  }
+  body.wave-cards .side-row .card.is-dead[data-fall] .card__hp-bar::before,
+  body.wave-cards .side-row .card.is-dead[data-fall] .card__hp-bar::after {
+    transition:none;
+    animation:mew-water-release .27s cubic-bezier(.38,.03,.27,.97) both;
+  }
+  body.wave-cards .side-row .card.is-dead[data-fall] .card__hp-bar::before {
+    animation-duration:.31s;animation-delay:.058s;
+  }
+  body.wave-cards .side-row .card.is-dead[data-fall] .card__shadow {
+    animation:mew-shade-away .37s ease-out var(--hold) backwards;
+  }
+  body.wave-cards .side-row .card.is-dead[data-fall] .card__name {
+    animation:mew-name-settle .34s var(--release) var(--hold) backwards;
+  }
+  .side-row .card.is-dead[data-fall] .card__round-kills[data-glyph] {
+    animation:mew-streak-settle .36s var(--release) .43s;
+  }
+  body:not(.wave-cards) .side-row .card.is-dead[data-fall] .card__plate {transition-delay:var(--hold)}
+}
+@keyframes mew-portrait-hold {
+  0%,50% {opacity:1;mask-position:0 0;animation-timing-function:cubic-bezier(.51,.03,.42,.94)}
+  100% {opacity:0;mask-position:0 -24px}
+}
+@keyframes mew-portrait-ink {
+  0% {translate:0 0;filter:none;animation-timing-function:var(--hit)}
+  9% {translate:0 4px;filter:saturate(.46) brightness(1.07);animation-timing-function:var(--release)}
+  24%,50% {translate:0 1px;filter:saturate(.09) brightness(.91);animation-timing-function:cubic-bezier(.43,0,.31,.97)}
+  100% {translate:0 57px;filter:saturate(.08) brightness(.74)}
+}
+@keyframes mew-health-close {
+  0%,98% {opacity:1}
+  100% {opacity:0}
+}
+@keyframes mew-zero {
+  0% {opacity:.86;translate:0 -4px;animation-timing-function:var(--hit)}
+  33%,62% {opacity:1;translate:0 0;scale:1;animation-timing-function:ease-in}
+  100% {opacity:0;translate:0 4px;scale:.68}
+}
+@keyframes mew-result-value {
+  from {opacity:0;translate:0 6px}
+  to {opacity:1;translate:0 0}
+}
+@keyframes mew-kd-settle {
+  0% {scale:1;opacity:.56}
+  28% {scale:1.18;opacity:1}
+  100% {scale:1;opacity:.56}
+}
+@keyframes mew-water-release {
+  0% {opacity:.92;translate:0 var(--before-hit);transform:translateX(-56px)}
+  22% {opacity:.98;translate:0 calc(var(--before-hit) - 4px);transform:translateX(-44px)}
+  65% {opacity:.78}
+  100% {opacity:0;translate:0 122px;transform:translateX(0)}
+}
+@keyframes mew-pool-close {
+  0% {opacity:.74;clip-path:inset(0 0 0 round 14px 14px 5px 5px);background:var(--pool);animation-timing-function:var(--hit)}
+  12% {opacity:.84;clip-path:inset(4px 0 0 round 17px 17px 5px 5px);background:color-mix(in srgb,var(--pool),var(--shore) 52%);animation-timing-function:var(--release)}
+  26%,51% {opacity:.83;clip-path:inset(1px 0 0 round 14px 14px 5px 5px);background:var(--pool);animation-timing-function:cubic-bezier(.39,0,.18,1)}
+  100% {opacity:0;clip-path:inset(106px 0 0 round 4px);background:var(--pool)}
+}
+@keyframes mew-plate-settle {from{top:84px;height:146px}to{top:122px;height:108px}}
+@keyframes mew-shade-away {from{opacity:.72}to{opacity:0}}
+@keyframes mew-number-away {from{opacity:1}to{opacity:0;translate:0 4px}}
+@keyframes mew-name-settle {from{top:155px;color:var(--ink)}to{top:153px;color:var(--dim)}}
+@keyframes mew-streak-settle {0%{opacity:.64;translate:0 -4px}100%{opacity:1;translate:0 0}}
+@keyframes mew-damage-reveal {0%{opacity:0;translate:0 6px;clip-path:inset(0 0 68%)}to{opacity:1;translate:0 0;clip-path:inset(0)}}
+@keyframes mew-count-death {0%,100%{translate:0 0}30%{translate:0 -1.5px}}
+@keyframes mew-stats-ink {from{opacity:1}}

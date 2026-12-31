@@ -1,0 +1,375 @@
+{
+  "de_ancient": {
+    "resolution": 4.26,
+    "offset": {
+      "x": 2590,
+      "y": 2520
+    },
+    "zRange": {
+      "min": -95,
+      "max": 220
+    },
+    "splits": [],
+    "advisoryPosition": {
+      "x": 7,
+      "y": 12
+    },
+    "survivableDistance": [
+      615,
+      574,
+      549,
+      527,
+      507,
+      490,
+      473,
+      458,
+      443,
+      429,
+      398,
+      403,
+      391,
+      380,
+      368,
+      358,
+      347,
+      337,
+      327,
+      317,
+      320
+    ]
+  },
+  "de_anubis": {
+    "resolution": 5.25,
+    "offset": {
+      "x": 2830,
+      "y": 2030
+    },
+    "zRange": {
+      "min": -85,
+      "max": 180
+    },
+    "splits": [],
+    "advisoryPosition": {
+      "x": 76,
+      "y": 12
+    },
+    "survivableDistance": null
+  },
+  "de_cache": {
+    "resolution": 5.54,
+    "offset": {
+      "x": 2020,
+      "y": 2390
+    },
+    "zRange": null,
+    "splits": [],
+    "advisoryPosition": {
+      "x": 72,
+      "y": 69
+    },
+    "survivableDistance": null
+  },
+  "de_dust2": {
+    "resolution": 4.4,
+    "offset": {
+      "x": 2470,
+      "y": 1255
+    },
+    "zRange": {
+      "min": -50,
+      "max": 185
+    },
+    "splits": [],
+    "advisoryPosition": {
+      "x": 76.6,
+      "y": 17
+    },
+    "survivableDistance": [
+      460,
+      424,
+      402,
+      383,
+      366,
+      350,
+      336,
+      323,
+      310,
+      298,
+      270,
+      276,
+      265,
+      255,
+      245,
+      236,
+      227,
+      218,
+      209,
+      201,
+      205
+    ]
+  },
+  "de_inferno": {
+    "resolution": 4.91,
+    "offset": {
+      "x": 2090,
+      "y": 1150
+    },
+    "zRange": {
+      "min": 73,
+      "max": 310
+    },
+    "splits": [],
+    "advisoryPosition": {
+      "x": 16,
+      "y": 56
+    },
+    "survivableDistance": [
+      615,
+      574,
+      549,
+      527,
+      507,
+      490,
+      473,
+      458,
+      443,
+      429,
+      398,
+      403,
+      391,
+      380,
+      368,
+      358,
+      347,
+      337,
+      327,
+      317,
+      320
+    ]
+  },
+  "de_mirage": {
+    "resolution": 5.02,
+    "offset": {
+      "x": 3240,
+      "y": 3410
+    },
+    "zRange": {
+      "min": -300,
+      "max": 20
+    },
+    "splits": [],
+    "advisoryPosition": {
+      "x": 10,
+      "y": 39.5
+    },
+    "survivableDistance": [
+      760,
+      662,
+      633,
+      610,
+      590,
+      572,
+      556,
+      541,
+      527,
+      513,
+      500,
+      488,
+      476,
+      464,
+      453,
+      441,
+      431,
+      420,
+      410,
+      400,
+      390
+    ]
+  },
+  "de_nuke": {
+    "resolution": 6.98,
+    "offset": {
+      "x": 3290,
+      "y": 5990
+    },
+    "zRange": {
+      "min": -480,
+      "max": -20
+    },
+    "splits": [
+      {
+        "bounds": {
+          "top": -482,
+          "bottom": -2500
+        },
+        "offset": {
+          "x": 0,
+          "y": -46
+        },
+        "zRange": {
+          "min": -770,
+          "max": -480
+        },
+        "survivableDistance": [
+          375,
+          349,
+          332,
+          317,
+          305,
+          293,
+          282,
+          272,
+          262,
+          253,
+          237,
+          229,
+          221,
+          214,
+          207,
+          200,
+          193,
+          187,
+          181,
+          180
+        ]
+      }
+    ],
+    "advisoryPosition": {
+      "x": 20,
+      "y": 30
+    },
+    "survivableDistance": [
+      380,
+      350,
+      333,
+      318,
+      306,
+      295,
+      284,
+      275,
+      266,
+      257,
+      240,
+      242,
+      234,
+      227,
+      220,
+      214,
+      207,
+      201,
+      195,
+      189,
+      190
+    ]
+  },
+  "de_overpass": {
+    "resolution": 5.18,
+    "offset": {
+      "x": 4830,
+      "y": 3540
+    },
+    "zRange": {
+      "min": 10,
+      "max": 500
+    },
+    "splits": [],
+    "advisoryPosition": {
+      "x": 72,
+      "y": 84
+    },
+    "survivableDistance": [
+      510,
+      474,
+      452,
+      433,
+      416,
+      401,
+      387,
+      375,
+      362,
+      351,
+      327,
+      330,
+      320,
+      310,
+      301,
+      292,
+      283,
+      275,
+      267,
+      257,
+      260
+    ]
+  },
+  "de_train": {
+    "resolution": 4.74,
+    "offset": {
+      "x": 2730,
+      "y": 2360
+    },
+    "zRange": {
+      "min": -320,
+      "max": 15
+    },
+    "splits": [],
+    "advisoryPosition": {
+      "x": 10,
+      "y": 56
+    },
+    "survivableDistance": [
+      438,
+      406,
+      386,
+      367,
+      352,
+      337,
+      323,
+      310,
+      298,
+      287,
+      263,
+      265,
+      255,
+      246,
+      236,
+      227,
+      218,
+      210,
+      202,
+      193,
+      195
+    ]
+  },
+  "de_vertigo": {
+    "resolution": 4.96,
+    "offset": {
+      "x": 3890,
+      "y": 3800
+    },
+    "zRange": {
+      "min": 11680,
+      "max": 11920
+    },
+    "splits": [
+      {
+        "bounds": {
+          "top": 11680,
+          "bottom": 0
+        },
+        "offset": {
+          "x": 0.2,
+          "y": -42.6
+        },
+        "zRange": {
+          "min": 11550,
+          "max": 11680
+        }
+      }
+    ],
+    "advisoryPosition": {
+      "x": 68,
+      "y": 84
+    },
+    "survivableDistance": null
+  }
+}

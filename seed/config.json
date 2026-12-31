@@ -1,0 +1,51 @@
+{
+  "server": { "port": 3000, "updateRateMs": 100, "staticDir": "./hud" },
+  "hud": {
+    "safeZoneX": 0,
+    "safeZoneY": 0,
+    "showAvatars": true,
+    "showADR": true,
+    "showWeaponIcons": true,
+    "showGrenadeIcons": true,
+    "showCash": true,
+    "showEquipmentValue": false,
+    "cardScale": 1.5,
+    "overlayScale": 1.25,
+    "overlayOpacity": 1,
+    "radarScale": 1,
+    "radarPlayerMode": "number",
+    "teamColorTheme": false,
+    "dataMode": "gsi",
+    "tColorScheme": "red",
+    "hudStyle": "md3",
+    "language": "zh-CN",
+    "teamNames": { "CT": "CT", "T": "T" }
+  },
+  "appearance": {
+    "dashboardBackground": "",
+    "backgroundOpacity": 0.22,
+    "backgroundBlur": 0,
+    "dashboardTheme": "md3-monet",
+    "dynamicColor": true,
+    "colorMode": "dark"
+  },
+  "application": {
+    "shortcutEnabled": true,
+    "hudToggleShortcut": "Control+Shift+H",
+    "statsBoardShortcutEnabled": true,
+    "statsBoardShortcut": "CommandOrControl+Shift+D",
+    "launchHudOnStartup": false
+  },
+  "obs": { "port": 3000, "wsHost": "localhost" },
+  "features": {
+    "bombTimer": true,
+    "roundTimer": true,
+    "scoreboard": true,
+    "playerCards": true,
+    "centerCard": true,
+    "radar": true,
+    "killFeed": false,
+    "roundWinAlerts": true,
+    "overtimeAlerts": true
+  }
+}

@@ -1,0 +1,75 @@
+@property --pointer-x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --pointer-y { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --pointer-from-left { syntax: "<number>"; inherits: true; initial-value: .5; }
+@property --pointer-from-top { syntax: "<number>"; inherits: true; initial-value: .5; }
+@property --pointer-from-center { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --card-opacity { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.ace-scene {
+  position: relative; width: 181px; height: 49px; zoom: var(--card-scale, 3);
+}
+.ace-turn, .ace-face { position: absolute; inset: 0; }
+.ace-turn { transform-style: preserve-3d; }
+.ace-scene[data-ace] .ace-turn { will-change: transform; }
+.ace-face { backface-visibility: hidden; }
+/* The outline is outside the clipped face and travels with the flip. */
+.observed-ring {
+  position: absolute; inset: -1.5px; border: 1.5px solid #fff; border-radius: 9.5px;
+  opacity: 0; pointer-events: none; transition: opacity 150ms ease;
+}
+.ace-turn:has(.card[data-observed]) .observed-ring { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .observed-ring { transition: none; } }
+.ace-front { isolation: isolate; }
+.ace-scene[data-ace]:has(.card[data-glass="dark"]) .ace-front .ace-foil {
+  opacity: calc(var(--card-opacity) * .76);
+}
+.ace-back {
+  --ace-ink: var(--team-bright);
+  --ace-ink-top: #fff;
+  --ace-ink-bottom: color-mix(in oklab, var(--ace-ink) 58%, var(--team-primary));
+  --ace-ink-rim: var(--ace-ink);
+  --ace-shadow: rgb(11 19 38 / .8);
+  transform: rotateY(180deg);
+  overflow: hidden; border-radius: 8px; isolation: isolate;
+  background: linear-gradient(117deg, var(--team-shadow) -8%, var(--team-surface) 49%, #11162a 100%);
+  box-shadow: inset 0 0 0 .55px color-mix(in oklab, var(--team-bright) 60%, transparent);
+}
+.ace-scene:has(.card[data-glass="dark"]) .ace-back {
+  background-color: var(--glass-tint);
+  background-image: linear-gradient(118deg, var(--glass-sheen), transparent 88%);
+  box-shadow: inset 0 0 0 .45px var(--glass-rim);
+}
+.ace-scene:not([data-ace]) .ace-back { visibility: hidden; }
+
+.ace-back-glint {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(119deg, transparent 34%, #9378ff24 41%, #76ffe299 47%,
+      #fff4c9b8 51%, #ff8bc280 56%, #a692ff42 61%, transparent 68%)
+    var(--pointer-x) var(--pointer-y) / 235% 145%;
+  mix-blend-mode: screen;
+  opacity: calc(var(--card-opacity) * .86);
+}
+.ace-back-lines {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  color: var(--ace-ink);
+}
+.ace-back-photo {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.ace-back-photo:has(img:not(.custom)) { mask-image: linear-gradient(#000 76%,#000b 100%); }
+.ace-back-photo img { position: absolute; left: -58px; top: -32px; width: 195px; height: 195px; }
+.ace-back-photo img.custom { inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.ace-word {
+  position: absolute; left: 76px; top: 6px; width: 94px; height: 37px; overflow: visible;
+  filter: drop-shadow(0 .65px 1px var(--ace-shadow));
+}
+.ace-letter { transform-box: fill-box; transform-origin: center 72%; }
+.ace-word-sweep { opacity: 0; }
+.ace-back-stars { opacity: .68; transform-box: fill-box; transform-origin: center; }
+
+:root[data-card-side="right"] .ace-back-lines { scale: -1 1; }
+:root[data-card-side="right"] .ace-word { left: auto; right: 76px; }
+/* Align the visible art bounds since the stock PNG has asymmetric padding. */
+:root[data-card-side="right"] .ace-back-photo img:not(.custom) { left: auto; right: -65.76px; }
+:root[data-card-side="right"] .ace-back-photo img.custom { object-position: right center; }

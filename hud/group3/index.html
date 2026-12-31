@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group 3 · CS2 player card</title>
+<style>
+@font-face {font-family:MewFredoka;src:url("../assets/mew-match/fredoka.woff2") format("woff2");font-weight:700;font-display:swap;}
+@font-face {
+  font-family:MewHan;
+  src:url("../assets/mew-match/lxgw975-sc-700.woff2") format("woff2");
+  font-weight:700;font-display:swap;size-adjust:92%;
+  unicode-range:U+2E80-2FFF,U+3000-303F,U+3100-312F,U+31A0-31BF,U+31C0-31EF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FE10-FE1F,U+FE30-FE4F,U+FF01-FF60,U+FFE0-FFEE,U+20000-323AF;
+}
+html, body { margin: 0; background: transparent; }
+body { position: relative; margin: calc(var(--canvas-padding, 0px) * var(--card-scale, 3)); }
+:root[data-preview-backdrop] body {
+  width: calc(181px * var(--card-scale, 3));
+  margin: calc((100vh - 85px * var(--card-scale, 3)) / 2) auto 0;
+}
+.preview-backdrop { display: none; }
+:root[data-preview-backdrop] .preview-backdrop {
+  display: block; position: fixed; inset: 0; pointer-events: none;
+  background: #1e1e1e center / cover;
+}
+:root[data-preview-backdrop="spin"] .preview-backdrop { background-image: url("assets/preview-spin.png"); }
+:root[data-preview-backdrop="sea"] .preview-backdrop { background-image: url("assets/preview-sea.png"); }
+:root[data-preview-backdrop="sea-trained"] .preview-backdrop { background-image: url("assets/preview-sea-trained.png"); }
+:root[data-preview-backdrop="gold"] .preview-backdrop { background-image: url("assets/preview-gold.png"); }
+:root[data-preview-backdrop="light"] .preview-backdrop { background-color: #cdd4df; }
+:root[data-preview-backdrop="checker"] .preview-backdrop {
+  background: repeating-conic-gradient(#283140 0% 25%, #171f2c 0% 50%) 0 0 / 16px 16px;
+}
+.card {
+  position: relative;
+  width: 181px;
+  height: 49px;
+  overflow: hidden;
+  color: #bbd9ff;
+  font: 700 10px MewFredoka, MewHan, "Microsoft YaHei", sans-serif;
+}
+.card > * { position: absolute; }
+.surface { inset: 0; border-radius: 8px; background: rgb(11 19 38 / .8); }
+.pattern { inset: 0; mask-image: linear-gradient(158deg, rgb(0 0 0 / .16), rgb(0 0 0 / .43)); overflow: hidden; }
+.pattern img {
+  position: absolute; left: var(--pattern-x, -212px); top: var(--pattern-y, -305px);
+  transform: rotate(var(--pattern-angle, 0deg));
+}
+.header { left: 2px; top: 2px; width: 177px; height: 16px; border-radius: 6px; background: rgb(11 121 255 / .72); }
+.name { --card-x: 6px; top: 1px; font: 700 12.5px/17px MewFredoka, MewHan, "Microsoft YaHei", sans-serif; text-transform: uppercase; }
+.health { --card-x: 115px; top: 0; width: 59px; font-size: 16px; text-align: right; opacity: .78; mask: url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4MSIgaGVpZ2h0PSI0OSIgdmlld0JveD0iMCAwIDE4MSA0OSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgaWQ9IlJlY3RhbmdsZSA0IiB3aWR0aD0iMTgxIiBoZWlnaHQ9IjQ5IiByeD0iOCIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzBfMjQpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfMF8yNCIgeDE9IjEzOS4wMjkiIHkxPSI2LjYxMTExIiB4Mj0iLTkwLjA2NCIgeTI9Ijk2LjQ0MzYiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzBDMTUxOCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMTQxNEQiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K") -115px 0 no-repeat; }
+.money { color: #72ffa4; }
+.portrait { inset: 0; overflow: hidden; pointer-events: none; }
+.portrait img { position: absolute; left: 15px; top: -27px; width: 169.936172px; height: 169.936172px; }
+.flash { --card-x: 131px; top: 34px; width: 14.222222px; height: 14.222222px; overflow: hidden; }
+.flash img { position: absolute; }
+.weapon { --card-x: 131px; top: 20px; width: 47px; height: 14px; overflow: hidden; }
+.weapon img { position: absolute; top: 2.1154px; }
+</style>
+<link rel="stylesheet" href="card-motion.css">
+<link rel="stylesheet" href="ace-card.css">
+<link rel="stylesheet" href="assets/poke-holo/rainbow-holo.css">
+<script defer src="kill-fan-art.js"></script>
+<script defer src="kill-fan.js"></script>
+<script defer src="equipment-drop.js"></script>
+<script defer src="death-emblem.js"></script>
+<link rel="stylesheet" href="../css/portrait-effects.css">
+<link rel="stylesheet" href="vertical-avatar.css">
+<script defer src="../js/portrait-effects.js"></script>
+<script defer src="../js/hct-team-theme.js"></script>
+<script defer src="team-theme.js"></script>
+<script defer src="ace-card.js"></script>
+<script defer src="card.js"></script>
+<script defer src="mew-player.js"></script>
+<script>
+  document.documentElement.dataset.mewEmbed = "";
+  const params = new URLSearchParams(location.search);
+  const scale = Number(params.get("scale"));
+  if (Number.isFinite(scale) && scale > 0) {
+    document.documentElement.style.setProperty("--card-scale", scale);
+  }
+  const padding = Number(params.get("padding"));
+  if (Number.isFinite(padding) && padding > 0) {
+    document.documentElement.style.setProperty("--canvas-padding", `${padding}px`);
+  }
+  const pattern = Number(params.get("pattern") ?? -1);
+  if (Number.isInteger(pattern) && pattern >= 0 && pattern < 10) {
+    const style = document.documentElement.style;
+    // Give the ten card slots distinct crops and rotations of the same art.
+    style.setProperty("--pattern-x", -(96 + pattern * 73 % 177) + "px");
+    style.setProperty("--pattern-y", -(166 + pattern * 67 % 171) + "px");
+    style.setProperty("--pattern-angle", (pattern * 11 % 29 - 14) + "deg");
+  }
+  if (params.has("backdrop")) {
+    document.documentElement.dataset.previewBackdrop = params.get("backdrop");
+  }
+</script>
+<script src="../js/mew-type.js"></script></head>
+<body>
+<div class="preview-backdrop" aria-hidden="true"></div>
+<div class="surface-frost" aria-hidden="true"></div>
+<div class="ace-scene">
+  <div class="ace-turn">
+    <div class="ace-face ace-front">
+<main class="card" aria-label="CS2 player card for LOCKASAHI">
+  <svg class="hud-color-filters" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="hud-gear-ink" color-interpolation-filters="sRGB">
+        <feFlood class="hud-gear-color"/><feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="hud-stat-ink" color-interpolation-filters="sRGB">
+        <feFlood class="hud-stat-color"/><feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="hud-texture-ink" color-interpolation-filters="sRGB">
+        <feFlood class="hud-texture-color"/><feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="hud-fire-ink" color-interpolation-filters="sRGB">
+        <!-- The GIF's green channel separates the orange edges from the yellow core. -->
+        <feColorMatrix in="SourceGraphic" type="matrix" values="
+          0 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0 0
+          0 2.2 0 0 -.85" result="fireHighlight"/>
+        <feFlood class="hud-fire-highlight"/>
+        <feComposite in2="fireHighlight" operator="in" result="fireLight"/>
+        <feFlood class="hud-fire-color" result="fireBase"/>
+        <feComposite in="fireLight" in2="fireBase" operator="over"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="surface"></div>
+  <div class="pattern"><img src="assets/imgHudRandomShapesPattern40962.png" width="500" height="500" alt=""></div>
+  <div class="header"><div class="health-fill"></div><div class="health-trail" aria-hidden="true"><div></div></div></div>
+  <div class="portrait">
+    <div class="portrait-photo">
+      <img src="assets/imgLock2.png" alt="LOCK">
+      <img class="portrait-flash" src="assets/imgLock2.png" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <span class="name">LOCKasahi</span>
+  <span class="health"><span data-number="hp" aria-label="Health: 100">100</span></span>
+  <div class="combat-stat combat-kills">
+    <img class="stat-icon" src="assets/img01Kill1.svg" alt="Kills">
+    <span data-number="kills">0</span>
+  </div>
+  <div class="combat-stat combat-deaths">
+    <img class="stat-icon" src="assets/img02Death1.svg" alt="Deaths">
+    <span data-number="deaths">0</span>
+  </div>
+  <img class="stat-icon money-icon" src="assets/img03Money1.svg" alt="Money" style="--card-x:4px;top:32px">
+  <span class="money" data-number="money" style="--card-x:19px;top:33.85px">16000</span>
+  <div class="flash" data-slot="flash">
+    <img src="assets/imgVector.svg" alt="Flashbang" style="top:2.222222px">
+    <span class="flash-count" hidden>2</span>
+  </div>
+  <img data-slot="smoke" src="assets/img04SmokeGrenade1.svg" alt="Smoke grenade" style="--card-x:141.666672px;top:34px">
+  <img data-slot="frag" src="assets/img07RoundFragGrenade2.svg" alt="Frag grenade" style="--card-x:151.444443px;top:34.888901px">
+  <img data-slot="utility" src="assets/imgIncendiaryGrenadeVector1.svg" alt="Incendiary grenade" style="--card-x:164.777779px;top:34px">
+  <img data-slot="utility2" alt="Grenade" style="top:34px" hidden>
+  <div class="gear" data-slot="gear"><img src="assets/img10DefusePliers1.svg" alt="Defuse kit"></div>
+  <div class="weapon" data-slot="weapon" data-held><img src="assets/imgSelectedItems3.svg" alt="AWP"></div>
+  <div class="armor"><img src="assets/imgVector1.svg" alt="Armor and helmet"></div>
+  <div class="kill-mark" aria-label="ACE"><img src="assets/img5Kill1.svg" alt=""></div>
+  <div class="death-emblem" role="img" aria-label="Eliminated" hidden>
+  </div>
+</main>
+      <div class="ace-foil" aria-hidden="true"></div>
+      <div class="ace-glare" aria-hidden="true"></div>
+    </div>
+    <div class="ace-face ace-back" aria-hidden="true">
+      <div class="ace-foil"></div>
+      <div class="ace-back-glint" aria-hidden="true"></div>
+      <svg class="ace-back-lines" viewBox="0 0 181 49" aria-hidden="true">
+        <path d="M47 49L83 0M53 49L89 0M150 49L181 7" stroke="currentColor" stroke-width=".5" opacity=".21"/>
+        <path d="M60 45H77M161 5H172" stroke="currentColor" stroke-width=".8" stroke-linecap="round" opacity=".46"/>
+        <g class="ace-back-stars" fill="currentColor">
+          <path d="M12 7Q12.4 9.6 15 10Q12.4 10.4 12 13Q11.6 10.4 9 10Q11.6 9.6 12 7Z"/>
+          <path d="M64 4Q64.3 5.7 66 6Q64.3 6.3 64 8Q63.7 6.3 62 6Q63.7 5.7 64 4Z" opacity=".64"/>
+          <path d="M173 29Q173.5 32.5 177 33Q173.5 33.5 173 37Q172.5 33.5 169 33Q172.5 32.5 173 29Z"/>
+        </g>
+      </svg>
+      <div class="ace-back-photo"><img src="assets/imgLock2.png" alt=""></div>
+      <svg class="ace-word" viewBox="0 0 264 104" role="img" aria-label="ACE">
+        <defs>
+          <path id="ace-glyph-a" d="M62.66 13.37 93.44 76.98Q95.38 80.85 95.38 82.79Q95.38 86.9 88.77 90.2Q84.89 92.14 82.67 92.14Q80.45 92.14 79.02 91.11Q77.6 90.09 76.97 88.95Q76.34 87.81 75.2 85.53L69.28 73.22H37.7L31.77 85.53Q30.63 87.81 30 88.83Q29.37 89.86 27.95 90.94Q26.52 92.03 24.3 92.03Q22.08 92.03 18.2 90.09Q11.59 86.9 11.59 82.79Q11.59 80.85 13.53 76.98L44.31 13.25Q45.56 10.63 48.13 9.03Q50.69 7.44 53.54 7.44Q59.7 7.44 62.66 13.37ZM53.43 40.73 45.9 56.34H61.07Z"/>
+          <path id="ace-glyph-c" d="M159.3 69.11 161.36 67.63Q165.23 65.35 166.83 65.35Q170.36 65.35 174.47 71.73Q176.97 75.72 176.97 78.12Q176.97 80.51 175.43 82.11Q173.9 83.7 171.84 84.96Q169.79 86.21 167.91 87.35Q166.03 88.49 160.22 90.32Q154.4 92.14 148.99 92.14Q143.57 92.14 138.04 90.72Q132.51 89.29 126.64 85.93Q120.77 82.56 116.1 77.72Q111.42 72.87 108.4 65.29Q105.38 57.71 105.38 48.82Q105.38 39.93 108.34 32.69Q111.31 25.45 115.93 20.72Q120.54 15.99 126.47 12.8Q137.64 6.64 148.93 6.64Q154.29 6.64 159.82 8.29Q165.34 9.95 168.19 11.66L170.93 13.25Q172.98 14.51 174.12 15.3Q177.09 17.7 177.09 20.72Q177.09 23.74 174.69 27.05Q170.25 33.2 166.71 33.2Q164.66 33.2 160.9 30.69Q156.11 26.82 148.13 26.82Q140.72 26.82 133.54 31.95Q130.12 34.46 127.84 39.02Q125.56 43.58 125.56 49.33Q125.56 55.09 127.84 59.65Q130.12 64.21 133.65 66.83Q140.61 71.85 148.13 71.85Q151.67 71.85 154.8 70.94Q157.94 70.02 159.3 69.11Z"/>
+          <path id="ace-glyph-e" d="M207.26 70.82H242.38Q245 70.82 246.31 70.99Q247.62 71.16 249.33 72.08Q252.41 73.67 252.41 80.97Q252.41 88.95 248.19 90.32Q246.25 91 242.26 91H197.12Q189.14 91 187.77 86.67Q187.09 84.84 187.09 80.85V17.47Q187.09 11.66 189.25 9.55Q191.42 7.44 197.46 7.44H242.38Q245 7.44 246.31 7.61Q247.62 7.78 249.33 8.69Q252.41 10.29 252.41 17.58Q252.41 25.56 248.19 26.93Q246.25 27.62 242.26 27.62H207.26V39.13H229.84Q232.46 39.13 233.77 39.3Q235.08 39.47 236.79 40.38Q239.87 41.98 239.87 49.28Q239.87 57.26 235.54 58.62Q233.6 59.31 229.61 59.31H207.26Z"/>
+          <linearGradient id="ace-ink" gradientUnits="userSpaceOnUse" x1="0" y1="9" x2="0" y2="94">
+            <stop style="stop-color:var(--ace-ink-top)"/>
+            <stop offset=".58" style="stop-color:var(--ace-ink)"/>
+            <stop offset="1" style="stop-color:var(--ace-ink-bottom)"/>
+          </linearGradient>
+          <linearGradient id="ace-ink-glare">
+            <stop stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#fff"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="ace-word-clip">
+            <use href="#ace-glyph-a"/><use href="#ace-glyph-c"/><use href="#ace-glyph-e"/>
+          </clipPath>
+        </defs>
+        <g fill="url(#ace-ink)" stroke="var(--ace-ink-rim)" stroke-opacity=".64" stroke-width=".75" stroke-linejoin="round">
+          <use class="ace-letter" href="#ace-glyph-a"/>
+          <use class="ace-letter" href="#ace-glyph-c"/>
+          <use class="ace-letter" href="#ace-glyph-e"/>
+        </g>
+        <g clip-path="url(#ace-word-clip)">
+          <path class="ace-word-sweep" d="M-33 0H5L-42 104H-80Z" fill="url(#ace-ink-glare)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="observed-ring" aria-hidden="true"></div>
+  </div>
+</div>
+<div class="drop-field" aria-hidden="true"></div>
+</body>
+</html>

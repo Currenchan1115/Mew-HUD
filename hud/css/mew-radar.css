@@ -1,0 +1,83 @@
+@font-face{font-family:RadarFred;src:url('../assets/mew-match/fredoka.woff2') format('woff2');font-weight:700;font-display:swap}
+#radar-container.mew-radar{height:auto;filter:none;transition:none;width:388px;--radar-ct:#94c4ff;--radar-t:#ffa69e}
+#radar-container.mew-radar .md3-radar__surface{border:0;border-radius:0;height:auto;overflow:visible}
+#radar-container.mew-radar .md3-radar__viewport{display:block;width:100%;height:auto;aspect-ratio:520/441;background:none;overflow:hidden;transition:none;border-radius:0 0 20px 20px}
+#radar-container.mew-radar.is-map-bar-collapsed .md3-radar__viewport{border-radius:20px}
+#radar-container.mew-radar .md3-radar__map{filter:drop-shadow(0 1px 2px #0c12219e)}
+/* Let Chromium resample the full-resolution map during close-ups. */
+#radar-container.mew-radar .md3-radar__scene{will-change:auto}
+#radar-container.mew-radar .md3-radar__grid{display:none}
+#radar-container.mew-radar .radar-player:not(.is-dead) .radar-player__core{background:var(--team-color);color:#112848;border:1.5px solid #121b2d;box-sizing:border-box;box-shadow:0 1px 2px #0b102632;transform:none}
+#radar-container.mew-radar .radar-player.is-t:not(.is-dead) .radar-player__core{color:#4b1c2c}
+#radar-container.mew-radar .radar-player.is-observed:not(.is-dead) .radar-player__core{box-shadow:0 0 0 1.7px #e7efff,0 0 0 3px #121b2d}
+#radar-container.mew-radar .radar-player.is-flashed:not(.is-dead) .radar-player__core{background:#fff6de;box-shadow:0 0 0 2px #fff5de,0 0 12px #fff4ca}
+#radar-container.mew-radar .radar-player.is-t.has-c4{--team-color:#ff5268}
+#radar-container.mew-radar .radar-player.is-t.has-c4:not(.is-dead):not(.is-flashed) .radar-player__core{color:#310b20;border-color:#35152c}
+#radar-container.mew-radar .radar-player__label{font:700 15.5px/1 RadarFred,sans-serif;transform:translateY(-.45px)}
+#radar-container.mew-radar .radar-player__direction{background:none;clip-path:none;filter:none;display:grid;justify-items:center;color:var(--team-color);transform:rotate(var(--player-angle,0deg))}
+#radar-container.mew-radar .radar-player.is-dead .radar-player__direction{display:none}
+#radar-container.mew-radar .radar-player__direction svg{position:absolute;width:16px;height:10px;left:50%;margin-left:-8px;top:calc(6.9px - var(--marker-radius,12px));overflow:visible}
+#radar-container.mew-radar .is-observed .radar-player__direction{--marker-radius:15px}
+.mew-radar .radar-tracer{position:absolute;width:0;height:0;z-index:3;pointer-events:none}
+.mew-radar .radar-tracer i{
+  position:absolute;left:-1px;bottom:23px;width:2px;height:18px;opacity:0;
+  transform-origin:50% 100%;border-radius:2px;
+  background:linear-gradient(to top,transparent,#ffbf65 52%,#fff3bb 84%,#fff9dc);
+  filter:drop-shadow(0 0 .8px #42210dcc)
+}
+/* Keep Mew's calibrated crop, using the entire disk for the portrait. */
+#radar-container.mew-radar .radar-player.is-photo:not(.is-dead):has(.is-loaded) .radar-player__core{
+  width:28px;height:28px;left:2.5px;top:2.5px;border:0;outline:0 none;
+  background:var(--team-color);transform:none;box-shadow:none;
+}
+#radar-container.mew-radar .radar-player.is-photo.is-observed:not(.is-dead):has(.is-loaded) .radar-player__core{
+  width:32px;height:32px;left:.5px;top:.5px;box-shadow:0 0 0 1.8px #f4f6ff;
+}
+#radar-container.mew-radar .radar-player.is-photo.is-flashed:not(.is-dead):has(.is-loaded) .radar-player__core{background:#fff6de}
+#radar-container.mew-radar .radar-player.is-photo.is-flashed .radar-player__portrait{opacity:.38}
+#radar-container.mew-radar .radar-player.is-photo:has(.is-loaded) .radar-player__direction{--marker-radius:14px}
+#radar-container.mew-radar .radar-player.is-photo.is-observed:has(.is-loaded) .radar-player__direction{--marker-radius:17.8px}
+#radar-container.mew-radar .radar-player__portrait.is-loaded+.radar-player__label{display:none}
+#radar-container.mew-radar .radar-entity:is(.is-smoke,.is-flame){
+  transform:none;will-change:opacity;mask:none;background:transparent;color:#b1bbd3;
+  filter:drop-shadow(0 .65px 1px #0e142590)
+}
+#radar-container.mew-radar .radar-entity.is-ct{color:#91caff}
+#radar-container.mew-radar .radar-entity.is-t{color:#ffa196}
+#radar-container.mew-radar .radar-entity svg{display:block;width:100%;height:100%}
+#radar-container.mew-radar .radar-entity.is-smoke svg{transition:transform .32s cubic-bezier(.16,.85,.22,1)}
+#radar-container.mew-radar .is-smoke.is-entering svg{transform:scale(.48)}
+.mew-radar .is-smoke :is(.smoke-wind,.smoke-pie){transition:opacity 110ms ease-out}
+.mew-radar .is-smoke[data-countdown] .smoke-wind{opacity:0}
+.mew-radar .is-smoke[data-countdown] .smoke-pie{opacity:1}
+.mew-radar .is-smoke[data-countdown="gsi"] .smoke-remaining{transition:stroke-dashoffset 85ms linear}
+#radar-container.mew-radar .is-smoke[data-countdown="expired"]{opacity:0}
+#radar-container.mew-radar .is-flame img{
+  position:absolute;left:0;top:0;width:34px;height:34px;transform-origin:50% 69%;
+  /* Keep the base anchored and inherit the full map zoom, independent of player scale. */
+  transform:translate(-50%,-69%);
+  mask-image:linear-gradient(transparent 17%,#000 34% 86%,transparent 99%)
+}
+#radar-container.mew-radar .is-flame.is-ct img,
+#radar-container.mew-radar .is-hegrenade.is-ct::before{filter:url(#mew-fire-ct)}
+#radar-container.mew-radar .is-flame.is-t img,
+#radar-container.mew-radar .is-hegrenade.is-t::before{filter:url(#mew-fire-t)}
+
+/* Keep the map artwork and observation ring independent from the two sides. */
+body.team-color-theme #radar-container.mew-radar {
+  --radar-ct:var(--mew-ct-light);
+  --radar-t:var(--mew-t-light);
+}
+body.team-color-theme #radar-container.mew-radar .radar-player.is-ct {--marker-ink:var(--mew-ct-paper);--disk:var(--mew-ct-score)}
+body.team-color-theme #radar-container.mew-radar .radar-player.is-t {--marker-ink:var(--mew-t-paper);--disk:var(--mew-t-score)}
+body.team-color-theme #radar-container.mew-radar .radar-player.is-t.has-c4 {
+  --team-color:var(--mew-t-soft);
+  --disk:var(--mew-t-panel);
+}
+body.team-color-theme #radar-container.mew-radar .radar-player:is(.is-ct,.is-t):not(.is-dead):not(.is-flashed) .radar-player__core {
+  color:var(--marker-ink);
+  background-color:var(--disk);
+  border-color:var(--team-color);
+}
+body.team-color-theme #radar-container.mew-radar .radar-entity.is-ct {color:var(--mew-ct-light)}
+body.team-color-theme #radar-container.mew-radar .radar-entity.is-t {color:var(--mew-t-light)}

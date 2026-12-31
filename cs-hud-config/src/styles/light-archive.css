@@ -1,0 +1,435 @@
+/*
+ * PALE SURVEILLANCE BUREAU
+ * Material 3 supplies hierarchy and state roles; the archive composition stays irregular.
+ */
+:root {
+  --ink: #171b19;
+  --ink-dim: #5e6661;
+  --paper: #f2f4f1;
+  --void: #d9dedb;
+  --panel: #e6eae6;
+  --panel-raised: #f4f6f3;
+  --panel-wash: #cbd1cd;
+  --line: #7b847f;
+  --line-soft: #aab2ad;
+  --alert: #9b315d;
+  --ok: #23736f;
+  --signal: #1d7778;
+  --md-surface: #d9dedb;
+  --md-on-surface: #171b19;
+  --md-on-surface-variant: #56605a;
+  --md-surface-container-low: #e8ece8;
+  --md-surface-container: #eef1ed;
+  --md-surface-container-high: #f5f7f4;
+  --md-surface-container-highest: #ffffff;
+  --md-primary: #176f71;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #b9dcda;
+  --md-on-primary-container: #073f40;
+  --md-secondary: #586963;
+  --md-secondary-container: #d7e2dc;
+  --md-tertiary: #96345f;
+  --md-tertiary-container: #f5d9e4;
+  --md-outline: #747d78;
+  --md-outline-variant: #c1c8c3;
+  --md-error: #a12b45;
+  --md-error-container: #f4d9df;
+  --m3-state-hover: rgba(23, 111, 113, .08);
+  --m3-state-press: rgba(23, 111, 113, .14);
+  --shadow-ink: rgba(41, 48, 44, .24);
+  --shadow-offset: #8f9893;
+}
+
+body { background: var(--md-surface); color: var(--md-on-surface); }
+
+.archive-shell {
+  background:
+    linear-gradient(113deg, rgba(255,255,255,.4) 0 1px, transparent 1px 42%),
+    linear-gradient(67deg, transparent 0 69%, rgba(58,69,63,.06) 69% 69.12%, transparent 69.12%),
+    repeating-linear-gradient(0deg, rgba(40,48,44,.026) 0 1px, transparent 1px 7px),
+    #d9dedb;
+  background-size: 89px 89px, 131px 131px, auto, auto;
+}
+
+.scanlines { opacity: .026; background: repeating-linear-gradient(0deg, transparent 0 4px, rgba(20,26,23,.64) 5px); }
+.fax-noise { opacity: .012; mix-blend-mode: multiply; filter: invert(1); }
+.is-offline .fax-noise { opacity: .04; }
+.dashboard-backdrop::after {
+  background:
+    linear-gradient(90deg, rgba(217,222,219,.84), rgba(217,222,219,.42) 42%, rgba(217,222,219,.8)),
+    repeating-linear-gradient(0deg, transparent 0 6px, rgba(22,30,26,.07) 7px);
+}
+
+.top-console { color: var(--ink); }
+.brand-plate { border-color: #909994; background: #f5f7f4; color: #141816; }
+.brand-copy strong { color: #141816; }
+.brand-copy small { color: #5b645f; }
+.brand-aperture { border-color: #4d5651; background: #dce2de; box-shadow: inset 0 0 0 6px #f5f7f4; }
+.brand-aperture::before, .brand-aperture::after, .brand-aperture i { background: #28302c; }
+
+.channel-key {
+  border-color: #aab2ad;
+  border-bottom-color: #929b96;
+  background: #d3d8d4;
+  color: #4d5751;
+  box-shadow: inset 0 1px rgba(255,255,255,.62), 0 2px 2px rgba(42,49,45,.12);
+}
+.channel-key:hover { color: #103f40; background: #dce5e0; }
+.channel-key:active { box-shadow: inset 0 2px 4px rgba(39,47,42,.17); }
+.channel-key.is-active { color: var(--md-on-primary-container); background: var(--md-primary-container); border-color: #8db7b5; }
+.channel-key.is-active::before { background: var(--md-primary); }
+.channel-index { color: #6f7873; }
+
+.system-readout { border-color: #87918b; background: #515b56; color: #dbe1dd; }
+.system-readout time { color: #fff; }
+.clearance { border-color: rgba(255,255,255,.2); }
+.signal-state i { background: var(--alert); box-shadow: 0 0 0 3px rgba(155,49,93,.15); }
+.signal-state.online i { background: #73b6a8; box-shadow: 0 0 0 3px rgba(115,182,168,.16); }
+.archive-main::before { background: radial-gradient(ellipse at 50% 44%, rgba(255,255,255,.5), transparent 63%); }
+.terminal-footer { border-color: #aab2ad; background: #c8ceca; color: #59625d; }
+.redacted { color: #343b37; }
+.eyebrow { color: #53605a; }
+.page-title { color: #161a18; }
+.page-title::after { background: var(--md-primary); }
+.page-meta { color: #56605a; }
+
+.dossier-workbench { border-color: #929b96; background: rgba(232,236,232,.78); box-shadow: 0 18px 42px rgba(45,53,49,.14); }
+.record-index { border-color: #88918c; background: #d5dad6; }
+.index-toolbar { border-color: #a6aea9; background: #e9ece9; }
+.index-heading { border-color: #aab2ad; background: #c8ceca; color: #505a54; }
+.record-list { scrollbar-color: #78827c transparent; }
+.record-row { border-bottom-color: #b5bdb8; color: #262c29; }
+.record-row:hover { background: var(--m3-state-hover); }
+.record-row.is-active { background: #f8faf7; color: #102f2f; border-color: #8eb7b5; }
+.record-row.is-active::after { background: var(--md-primary); }
+.record-thumb { background: #bdc5c0; border-color: #8d9691; }
+.record-row.is-active .record-thumb { border-color: #347f7e; }
+.record-copy small, .record-mark { color: #66706a; }
+.record-row.is-active small { color: #376461; }
+.dossier-detail { background: rgba(239,242,238,.72); }
+.dossier-stampbar { border-color: #939c97; background: #5b6560; color: #e5eae7; }
+.classification { color: #fff; border-color: rgba(255,255,255,.72); }
+.classification.alert { color: #ffdce8; border-color: #d989a8; }
+
+.projection-frame { border-color: #a3aca7; background: #c9d0cc; box-shadow: 7px 8px 0 var(--shadow-offset), 0 14px 30px var(--shadow-ink); }
+.projection-frame::before { opacity: .44; }
+.projection-placeholder { color: #59635e; }
+.frame-code { color: #f1f4f1; background: rgba(42,50,46,.82); }
+.data-sheet { border-color: #9da6a1; background: #f4f6f3; color: #191d1b; box-shadow: 0 16px 34px rgba(42,50,46,.12); }
+.data-sheet::after { color: rgba(20,27,23,.055); }
+.sheet-header { border-color: #c1c8c3; }
+.sheet-header span, .field-label { color: #56615b; }
+.field-help { color: #6f7873; }
+
+input[type='text'], input[type='datetime-local'], input[type='number'], select, textarea {
+  border-color: #939d97;
+  background: #fbfcfa;
+  color: #171b19;
+  caret-color: var(--md-primary);
+}
+input:hover, select:hover, textarea:hover { border-color: #67736d; }
+input:focus, select:focus, textarea:focus { border-color: var(--md-primary); box-shadow: inset 3px 0 var(--md-primary), 0 0 0 2px rgba(23,111,113,.09); }
+input::placeholder { color: #89928d; }
+input[type='file'] { color: #5e6862; }
+input[type='file']::file-selector-button { border-color: #83908a; background: #e1e6e2; color: #27302b; }
+.color-swatch { border-color: #75807a; }
+.sheet-actions { border-color: #c0c7c2; background: #e4e8e4; }
+.mechanical-btn {
+  border-color: #78847d;
+  background: #e0e5e1;
+  color: #24302b;
+  box-shadow: 0 2px 0 #87918b;
+  transition: background 120ms steps(3), color 120ms steps(3), transform 90ms steps(2), box-shadow 90ms steps(2);
+}
+.mechanical-btn:hover { border-color: #4e6259; background: #d2ddd7; }
+.mechanical-btn.primary { border-color: #176f71; background: var(--md-primary); color: #fff; }
+.mechanical-btn.primary:hover { background: #0c6163; }
+.mechanical-btn.danger { border-color: #b36a83; background: #f3dce4; color: #772345; }
+.mechanical-btn:focus-visible, .channel-key:focus-visible, .record-row:focus-visible, .directive:focus-visible,
+.segment-control button:focus-visible, .relay-toggle:focus-visible, .ratio-lock:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 3px;
+}
+
+.calibration-deck { border-color: #87918b; background: #dce1dd; box-shadow: 0 14px 30px var(--shadow-ink); }
+.deck-title { border-color: #a7afaa; color: #56615b; background: #cbd1cd; }
+.deck-title strong { color: #1b211e; }
+.toast-strip { border-color: #78938b; background: #f4f7f3; color: #18201c; box-shadow: 0 10px 28px rgba(39,47,43,.22); }
+.toast-strip.error { border-color: var(--alert); background: #f8e7ed; color: #6e2040; }
+.empty-state, .loading-state { color: #65706a; }
+
+.transmission-hero { border-color: #8f9993; background: #f3f5f2; color: #141816; }
+.hero-title span { color: #fff; background: #3e4a44; }
+.hero-actions .mechanical-btn { border-color: #365e5a; background: #d2e4df; color: #173d3b; }
+.hero-actions .mechanical-btn.primary { background: var(--md-primary); color: #fff; }
+.hero-actions .hud-toggle.is-running { background: #d8e6dd; color: #1d4a3b; }
+.hud-state { border-color: #84918b; color: #4d5a54; }
+
+.signal-scope { border-color: #727d77; background: #4f5a54; box-shadow: 0 14px 28px rgba(41,48,44,.18); }
+.scope-line { color: #e0e6e2; }
+.scope-wave { border-color: #7e8983; background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(255,255,255,.08) 19px); }
+.scope-wave::after {
+  background: #a9d7d1;
+  box-shadow: 35px -8px #a9d7d1, 71px 12px #a9d7d1, 104px -17px #a9d7d1, 142px 8px #a9d7d1, 181px -4px #a9d7d1, 225px 15px #a9d7d1;
+}
+.count-tile { border-color: #a8b0ab; background: #e7ebe7; }
+.count-tile strong { color: #1b211e; }
+.count-tile span { color: #59635e; }
+.count-tile .material-symbols-rounded { color: #85908a; }
+.directive-strip { border-color: #9da6a1; background: #9da6a1; }
+.directive { background: #e4e9e5; color: #202824; }
+.directive:hover { background: var(--md-primary-container); color: #113f3f; }
+.directive small { color: #65706a; }
+
+.match-strip { border-color: #9da6a1; background: #edf0ed; color: #1a201d; box-shadow: 0 12px 27px rgba(43,51,47,.14); }
+.match-strip::before { background: #78827c; }
+.match-strip.is-active { border-color: var(--md-primary); box-shadow: inset 0 0 0 1px rgba(23,111,113,.14), 0 12px 27px rgba(43,51,47,.14); }
+.match-strip.is-active::before { background: var(--md-primary); }
+.match-live-state { border-color: #7aa5a2; background: #d1e8e4; color: #164744; }
+.match-team-logo { border-color: #a7b0aa; background: #f8faf7; }
+.match-vs { color: #64706a; }
+.match-format { border-color: #929c96; color: #4d5852; }
+.transmission-panel { border-color: #9da6a1; background: #f1f4f0; color: #171c19; }
+.segment-control { border-color: #89948e; background: #d5dbd7; }
+.segment-control button { border-color: #89948e; background: #dfe4e0; color: #53605a; }
+.segment-control button:hover { background: #d5e2dd; }
+.segment-control button.is-active { background: var(--md-primary-container); color: var(--md-on-primary-container); box-shadow: inset 0 -3px var(--md-primary); }
+
+.photo-editor-stage, .hud-calibration-screen { border-color: #65716a; background-color: #424d47; }
+.calibration-readout, .image-size-control { border-color: #a3aca7; background: #f1f4f0; }
+.calibration-value { border-color: #c1c8c3; color: #58645e; }
+.calibration-value strong { color: #202824; }
+.calibration-value input[type='number'] { border-color: #8b9690; background: #fff; color: #18201c; }
+.size-control-head, .size-slider { color: #53605a; }
+.size-slider output { color: #1f2924; }
+.size-slider input[type='range']::-webkit-slider-runnable-track { background: #8d9892; }
+.size-slider input[type='range']::-webkit-slider-thumb { background: var(--md-primary); box-shadow: 3px 0 0 #8d9892; }
+.ratio-lock { border-color: #83908a; background: #e1e6e2; color: #59655e; }
+.ratio-lock.is-locked { border-color: var(--md-primary); background: var(--md-primary); color: #fff; }
+
+.settings-desktop-warning { border-color: #87918b; background: #eef2ee; color: #202724; }
+.settings-module { border-color: #8f9993; background: #edf1ed; color: #19201c; box-shadow: 8px 9px 0 #929b96, 0 16px 30px rgba(44,52,48,.15); }
+.settings-module::after { background: #b9c1bc; }
+.module-label { border-color: #b4bcb7; }
+.module-label span { color: #68736d; }
+.module-label strong { color: #1b211e; }
+.background-viewfinder { border-color: #f5f7f4; box-shadow: 7px 8px 0 #89938d; }
+.background-file { border-color: #8c9690; background: #f4f6f3; color: #1b211e; }
+.background-file small { color: #66706a; }
+.settings-sliders { border-color: #adb5b0; background: #e1e6e2; }
+.settings-sliders label, .hud-style-switch > span { color: #53605a; }
+.settings-sliders output { color: #163f3d; }
+.settings-sliders input[type='range']::-webkit-slider-runnable-track { background: #8d9892; }
+.settings-sliders input[type='range']::-webkit-slider-thumb { background: var(--md-primary); box-shadow: 4px 0 #95a09a; }
+.relay-line strong { color: #202724; }
+.relay-line small { color: #65706a; }
+.relay-toggle { border-color: #85908a; background: #d8deda; }
+.relay-toggle::before { background: #8d9791; }
+.relay-toggle span { background: #707b75; }
+.relay-toggle.is-on { border-color: #6a9994; background: var(--md-primary-container); }
+.relay-toggle.is-on span { background: var(--md-primary); }
+.shortcut-recorder > span { color: #53605a; }
+.shortcut-recorder input { border-color: #87928c; background: #fbfcfa; color: #19211d; }
+.shortcut-recorder i { color: #65706a; }
+.shortcut-recorder.is-recording input { border-color: var(--md-primary); box-shadow: inset 4px 0 var(--md-primary); }
+.settings-commandbar { border-color: #77918a; background: #e7eeea; color: #17201c; box-shadow: 7px 8px 0 #8e9892, 0 12px 26px rgba(44,52,48,.15); }
+.command-status small { color: #5d6862; }
+.hud-live-tag { color: #67716c; }
+.hud-live-tag.is-running { color: #1e665c; }
+.hud-live-tag.is-running i { background: #2d8b7d; box-shadow: 0 0 0 3px rgba(45,139,125,.14); }
+
+::-webkit-scrollbar-track { background: #d5dad6; }
+::-webkit-scrollbar-thumb { background: #838d87; border-color: #d5dad6; }
+::selection { background: var(--md-primary-container); color: #0d3838; }
+
+@media (min-width: 981px) {
+  .archive-shell {
+    background:
+      linear-gradient(116deg, rgba(255,255,255,.38) 0 1px, transparent 1px 44%),
+      linear-gradient(64deg, transparent 0 67%, rgba(44,53,48,.06) 67% 67.15%, transparent 67.15%),
+      repeating-linear-gradient(0deg, rgba(42,50,46,.024) 0 1px, transparent 1px 7px),
+      #d9dedb;
+    background-size: 83px 83px, 127px 127px, auto, auto;
+  }
+
+  .top-console::before { background: #c8ceca; border-color: #8e9892; box-shadow: 0 8px 24px rgba(44,52,48,.15); }
+  .top-console::after { background: var(--md-primary); opacity: .9; }
+  .brand-plate { background: #f8faf7; color: #131715; box-shadow: 7px 7px 0 #909994; }
+  .brand-copy strong { color: #131715; }
+  .brand-aperture { border-color: #24302a; background: #24302a; box-shadow: inset 0 0 0 6px #f8faf7; }
+  .brand-aperture::before, .brand-aperture::after, .brand-aperture i { background: #f8faf7; }
+
+  .channel-key { background: #d6dcd8; color: #4d5852; }
+  .channel-key::before { background: #b8c0bb; }
+  .channel-key::after { color: rgba(28,36,32,.08); }
+  .channel-key:hover { color: #164a48; background: #e5ebe7; }
+  .channel-key.is-active { color: #fff; background: var(--md-primary); box-shadow: 7px 7px 0 #f5f7f4; }
+  .channel-key.is-active::before { background: #d2e6e2; }
+  .channel-key.is-active::after { color: rgba(255,255,255,.15); }
+  .system-readout { background: #59635e; }
+
+  .page-title { color: #171b19; background: #f5f7f4; box-shadow: 8px 8px 0 #929b96; }
+  .page-title::after { background: var(--md-primary); }
+  .page-meta { border-color: #929c96; background: #e8ece8; color: #47534d; box-shadow: 6px 6px 0 #a5ada8; }
+
+  .record-index { border-color: #89938d; background: #d6dcd8; box-shadow: 7px 9px 0 #8f9893, 0 16px 28px rgba(45,53,49,.15); }
+  .index-toolbar { background: #f2f5f1; }
+  .index-search { background: #fff; color: #18201c; }
+  .index-search input { color: #18201c; }
+  .record-row { background: #e1e6e2; }
+  .record-row:hover { background: #edf2ee; }
+  .record-row.is-active { background: #f9fbf8; box-shadow: 6px 6px 0 var(--md-primary); }
+  .dossier-stampbar { border-color: #69746e; background: #56605a; }
+
+  .personnel-page .evidence-surface {
+    background:
+      linear-gradient(102deg, rgba(255,255,255,.45), transparent 31%),
+      repeating-linear-gradient(-12deg, transparent 0 34px, rgba(49,59,53,.025) 35px 36px);
+  }
+  .personnel-page .projection-frame,
+  .teams-page .projection-frame { box-shadow: 8px 9px 0 #8d9691, 0 18px 32px rgba(42,50,46,.17); }
+  .personnel-page .data-sheet,
+  .teams-page .data-sheet { box-shadow: 9px 10px 0 #a0a8a3, 0 18px 34px rgba(42,50,46,.16); }
+  .personnel-page .data-sheet { border-color: #a0a9a4; background: #f4f6f3; color: #181d1a; }
+  .personnel-page .data-sheet::before,
+  .teams-page .data-sheet::before { background: rgba(178,192,184,.74); }
+  .personnel-page .data-sheet .sheet-header,
+  .teams-page .data-sheet .sheet-header { border-color: #bdc5c0; }
+  .personnel-page .data-sheet .sheet-header h2,
+  .personnel-page .data-sheet .sheet-header span,
+  .personnel-page .data-sheet .field-label,
+  .personnel-page .data-sheet .field-help,
+  .teams-page .data-sheet .sheet-header h2,
+  .teams-page .data-sheet .sheet-header span,
+  .teams-page .data-sheet .field-label { color: #26302b; }
+  .personnel-page .data-sheet input[type='text'],
+  .personnel-page .data-sheet select,
+  .teams-page .data-sheet input:not([type='file']) { border-color: #8b9690; background: #fff; color: #171c19; }
+  .personnel-page .data-sheet .sheet-actions,
+  .teams-page .data-sheet .sheet-actions { border-color: #bdc5c0; background: #e1e6e2; }
+  .personnel-page .data-sheet .mechanical-btn.primary { border-color: #176f71; background: var(--md-primary); color: #fff; }
+  .steam-verification { background: var(--md-primary); color: #fff; }
+  .routing-slip { border-color: #8c9690; background: #dbe2dd; color: #26302b; box-shadow: 7px 8px 0 #9ca5a0; }
+  .routing-slip::after { background: #3f4944; }
+  .personnel-page .calibration-deck,
+  .teams-page .calibration-deck { box-shadow: 9px 10px 0 #929b96, 0 18px 34px rgba(42,50,46,.15); }
+  .teams-page .data-sheet { border-color: #9da6a1; background: #eef2ee; color: #171c19; }
+
+  .matches-page .match-strip { background: #edf1ed; color: #19201c; box-shadow: 7px 8px 0 #9ba49f, 0 16px 28px rgba(42,50,46,.13); }
+  .matches-page .match-vs { color: #42504a; }
+  .matches-page .match-team-logo { background: #f8faf7; }
+  .matches-page .transmission-panel { border-color: #98a29c; background: #f3f6f2; color: #171c19; box-shadow: 8px 9px 0 #9ba49f, 0 18px 32px rgba(42,50,46,.14); }
+  .matches-page .transmission-panel::before { color: #75817b; opacity: .35; }
+  .matches-page .transmission-panel .sheet-header { border-color: #bdc5c0; }
+  .matches-page .transmission-panel .sheet-header h2,
+  .matches-page .transmission-panel .sheet-header span,
+  .matches-page .transmission-panel .field-label { color: #26302b; }
+  .matches-page .transmission-panel input,
+  .matches-page .transmission-panel select { border-color: #89948e; background: #fff; color: #171c19; }
+  .matches-page .transmission-panel .sheet-actions { border-color: #bdc5c0; background: #e2e7e3; }
+  .matches-page .segment-control button { background: #dde3df; color: #4e5a54; }
+  .matches-page .segment-control button.is-active { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+
+  .overview-page .transmission-hero { background: #f4f6f3; box-shadow: 9px 10px 0 #929b96, 0 20px 36px rgba(42,50,46,.16); }
+  .overview-page .hero-title span { background: var(--md-primary); color: #fff; }
+  .overview-page .signal-scope { box-shadow: 7px 8px 0 #929b96, 0 16px 28px rgba(42,50,46,.14); }
+  .overview-page .count-tile { background: #e7ece8; }
+  .overview-page .count-tile:nth-child(2) { background: #dce4df; }
+  .overview-page .count-tile:nth-child(3) { background: #f2f4f1; }
+  .overview-page .count-tile:nth-child(4) { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  .overview-page .count-tile:nth-child(4) strong,
+  .overview-page .count-tile:nth-child(4) span { color: var(--md-on-primary-container); }
+  .overview-page .directive:nth-child(1) { background: #f4f6f3; color: #1a211d; }
+  .overview-page .directive:nth-child(2) { background: #dbe3de; }
+  .overview-page .directive:nth-child(3) { background: #5b6660; color: #fff; }
+  .overview-page .directive:nth-child(3) small { color: #d1d9d4; }
+}
+
+@media (max-width: 980px) {
+  .top-console { background: #c8ceca; border-color: #909994; box-shadow: 0 6px 18px rgba(44,52,48,.14); }
+  .brand-plate { background: #edf1ed; }
+  .channel-strip { background: #c0c7c2; }
+  .channel-key { background: #d9dedb; }
+  .channel-key.is-active { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  .page-frame { width: min(100% - 18px, 760px); }
+  .page-head { min-width: 0; }
+  .page-meta { color: #52605a; }
+  .record-index { border-color: #8f9993; background: #d8ded9; box-shadow: 0 10px 24px rgba(44,52,48,.13); }
+  .dossier-detail { background: transparent; }
+  .personnel-page .data-sheet,
+  .teams-page .data-sheet,
+  .transmission-panel { background: #f3f6f2; color: #181d1a; }
+  .overview-main .transmission-hero { background: #f4f6f3; }
+  .overview-main .count-tile { background: #e4e9e5; }
+  .overview-main .directive { background: #e5eae6; color: #1c2420; }
+  .settings-module,
+  .settings-commandbar { box-shadow: 6px 7px 0 #939c97, 0 13px 24px rgba(44,52,48,.13); }
+}
+
+@keyframes shortcutPulse {
+  0%, 49% { background: #fbfcfa; }
+  50%, 100% { background: #d6e8e4; }
+}
+
+/* Toner grain: texture instead of heavier brutalist structure. */
+:root {
+  --toner-grain: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjgyJyBudW1PY3RhdmVzPSczJyBzZWVkPScxNycgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHR5cGU9J3NhdHVyYXRlJyB2YWx1ZXM9JzAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9Jy41Jy8+PC9zdmc+);
+}
+
+.archive-shell::before {
+  content: '';
+  position: fixed;
+  z-index: 98;
+  inset: -12%;
+  pointer-events: none;
+  background-image: var(--toner-grain);
+  background-size: 150px 150px;
+  mix-blend-mode: multiply;
+  opacity: .055;
+  animation: tonerDrift 820ms steps(3) infinite;
+}
+
+.data-sheet, .transmission-hero, .record-index, .count-tile, .directive,
+.match-strip, .transmission-panel, .settings-module, .settings-commandbar, .background-file {
+  background-image: var(--toner-grain);
+  background-blend-mode: multiply;
+  background-size: 230px 230px;
+}
+
+.projection-frame::before,
+.background-viewfinder::after {
+  background-image:
+    var(--toner-grain),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(14,20,17,.11) 6px);
+  background-size: 190px 190px, auto;
+  background-blend-mode: multiply;
+  mix-blend-mode: multiply;
+}
+
+.photo-editor-stage {
+  background-image:
+    var(--toner-grain),
+    linear-gradient(rgba(255,255,255,.04), rgba(255,255,255,.04));
+  background-blend-mode: soft-light, normal;
+  background-size: 180px 180px, auto;
+}
+
+.dossier-switch .data-sheet,
+.dossier-switch .projection-frame,
+.dossier-switch .dossier-stampbar { animation: tonerRegister 360ms steps(4) both; }
+.dossier-switch .data-sheet { animation-delay: 35ms; }
+.dossier-switch .projection-frame { animation-delay: 70ms; }
+
+@keyframes tonerDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  34% { transform: translate3d(1.5%, -1%, 0); }
+  67% { transform: translate3d(-1%, 1.5%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes tonerRegister {
+  0% { filter: contrast(1.55) saturate(.65); opacity: .42; }
+  26% { filter: contrast(1.2) saturate(.82); opacity: .88; }
+  54% { filter: contrast(1.08) saturate(.94); opacity: .72; }
+  100% { filter: none; opacity: 1; }
+}

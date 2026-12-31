@@ -1,0 +1,1916 @@
+{
+ "头像音效播放失败": [
+  "Couldn’t play avatar sound",
+  "アイコンの効果音を再生できません",
+  "Не удалось воспроизвести звук аватара",
+  "Lecture du son de l’avatar impossible"
+ ],
+ "播放随机语音": [
+  "Play a random voice line",
+  "ボイスをランダム再生",
+  "Случайная реплика",
+  "Réplique aléatoire"
+ ],
+ "复制 Mew HUD 版本号": [
+  "Copy Mew HUD version",
+  "Mew HUD のバージョン番号をコピー",
+  "Скопировать версию Mew HUD",
+  "Copier la version de Mew HUD"
+ ],
+ "复制版本信息": [
+  "Copy version info",
+  "バージョン情報をコピー",
+  "Скопировать сведения о версии",
+  "Copier les infos de version"
+ ],
+ "已复制版本信息": [
+  "Version info copied",
+  "バージョン情報をコピーしました",
+  "Сведения о версии скопированы",
+  "Infos de version copiées"
+ ],
+ "复制失败": [
+  "Copy failed",
+  "コピーできませんでした",
+  "Не удалось скопировать",
+  "Échec de la copie"
+ ],
+ "无法打开浏览器，已复制链接": [
+  "Couldn’t open the browser. Link copied.",
+  "ブラウザを開けなかったため、リンクをコピーしました",
+  "Браузер не открылся. Ссылка скопирована.",
+  "Navigateur indisponible. Lien copié."
+ ],
+ "无法打开链接": [
+  "Couldn’t open link",
+  "リンクを開けません",
+  "Не удалось открыть ссылку",
+  "Impossible d’ouvrir le lien"
+ ],
+ "或者请作者喝杯咖啡？": [
+  "Or buy the creator a coffee?",
+  "作者にコーヒーをおごりませんか？",
+  "Угостить автора кофе?",
+  "Offrir un café à l’auteur ?"
+ ],
+ "缩小微信赞赏码": [
+  "Shrink WeChat tip code",
+  "WeChat の支援用コードを縮小",
+  "Уменьшить QR-код для поддержки в WeChat",
+  "Réduire le code de don WeChat"
+ ],
+ "放大微信赞赏码": [
+  "Enlarge WeChat tip code",
+  "WeChat の支援用コードを拡大",
+  "Увеличить QR-код для поддержки в WeChat",
+  "Agrandir le code de don WeChat"
+ ],
+ "微信赞赏码": [
+  "WeChat tip code",
+  "WeChat 支援用コード",
+  "QR-код для поддержки в WeChat",
+  "Code de don WeChat"
+ ],
+ "关于": [
+  "About",
+  "アプリ情報",
+  "О программе",
+  "À propos"
+ ],
+ "版本记录": [
+  "Release notes",
+  "更新履歴",
+  "История версий",
+  "Notes de version"
+ ],
+ "作者 · 哔哩哔哩": [
+  "Creator · Bilibili",
+  "作者 · Bilibili",
+  "Автор · Bilibili",
+  "Auteur · Bilibili"
+ ],
+ "赞助": [
+  "Support",
+  "支援",
+  "Поддержать",
+  "Soutenir"
+ ],
+ "夸克网盘": [
+  "Quark Drive",
+  "Quark クラウド",
+  "Quark Drive",
+  "Quark Drive"
+ ],
+ "你的一次转存能为项目产生收益": [
+  "Saving a copy to your drive helps fund the project",
+  "クラウドへの保存がプロジェクトの収益になります",
+  "Сохраняя копию на диске, вы помогаете проекту финансово",
+  "Enregistrer une copie sur votre cloud aide à financer le projet"
+ ],
+ "（用手机端转存会更好！感谢大家的支持）": [
+  "(Saving from mobile helps even more. Thanks for your support!)",
+  "（スマホから保存するとさらに助かります。ご支援ありがとうございます！）",
+  "(Лучше с телефона. Спасибо за поддержку!)",
+  "(De préférence sur mobile. Merci pour votre soutien !)"
+ ],
+ "HUD 实际组件": [
+  "Live HUD components",
+  "実際の HUD パーツ",
+  "Компоненты HUD",
+  "Éléments réels du HUD"
+ ],
+ "未能写入本地方案，请检查存储空间": [
+  "Couldn’t save preset locally. Check available space.",
+  "プリセットを保存できません。空き容量を確認してください",
+  "Не удалось сохранить профиль. Проверьте свободное место.",
+  "Enregistrement local impossible. Vérifiez l’espace disponible."
+ ],
+ "布局方案": [
+  "Layout presets",
+  "レイアウトプリセット",
+  "Профили макета",
+  "Préréglages de disposition"
+ ],
+ "此名称已使用": [
+  "Name already in use",
+  "この名前は使用中です",
+  "Имя уже занято",
+  "Nom déjà utilisé"
+ ],
+ "方案名称": [
+  "Preset name",
+  "プリセット名",
+  "Имя профиля",
+  "Nom du préréglage"
+ ],
+ "为当前布局和字体命名": [
+  "Name this layout and font set",
+  "レイアウトとフォントのセット名",
+  "Название для макета и шрифтов",
+  "Nom de la disposition et des polices"
+ ],
+ "存为方案": [
+  "Save preset",
+  "プリセットに保存",
+  "Сохранить профиль",
+  "Créer un préréglage"
+ ],
+ "载入编辑器": [
+  "Load in editor",
+  "エディターに読み込む",
+  "Загрузить в редактор",
+  "Ouvrir dans l’éditeur"
+ ],
+ "确认删除": [
+  "Confirm deletion",
+  "削除する",
+  "Удалить",
+  "Confirmer la suppression"
+ ],
+ "横版": [
+  "Horizontal",
+  "横型",
+  "Горизонтальные",
+  "Horizontal"
+ ],
+ "侧卡 · 载入后保存布局才会更新 HUD": [
+  "cards · Save the layout after loading to update the HUD",
+  "サイドカード · 読み込み後、保存すると HUD に反映されます",
+  "карточки · После загрузки сохраните макет для обновления HUD",
+  "· Cartes latérales. Enregistrez pour mettre le HUD à jour."
+ ],
+ "粘贴到": [
+  "Paste into ",
+  "貼り付け先　",
+  "Вставить в ",
+  "Coller dans "
+ ],
+ "最近复制": [
+  "Last copied",
+  "最新のコピー",
+  "Последняя копия",
+  "Dernière copie"
+ ],
+ "请在桌面端导入字体": [
+  "Import fonts in the desktop app",
+  "デスクトップ版からフォントを読み込んでください",
+  "Импортируйте шрифты в настольном приложении",
+  "Importez les polices dans l’application de bureau"
+ ],
+ "单个字体不能超过 24 MB": [
+  "Each font must be 24 MB or smaller",
+  "フォントは 1 ファイル 24 MB までです",
+  "Максимум 24 МБ на шрифт",
+  "Maximum 24 Mo par police"
+ ],
+ "字体库读取失败": [
+  "Couldn’t read the font library",
+  "フォント一覧を読み込めません",
+  "Не удалось открыть библиотеку шрифтов",
+  "Bibliothèque de polices inaccessible"
+ ],
+ "部分字体不可用，已回退原字体": [
+  "Some fonts were unavailable. Original fonts restored.",
+  "一部のフォントが使えないため、標準フォントに戻しました",
+  "Вместо недоступных шрифтов используются исходные",
+  "Polices d’origine rétablies pour les polices indisponibles"
+ ],
+ "原版字体": [
+  "Original font",
+  "標準フォント",
+  "Исходный шрифт",
+  "Police d’origine"
+ ],
+ "字体缺失": [
+  "Missing font",
+  "フォントなし",
+  "Шрифт не найден",
+  "Police manquante"
+ ],
+ "文件无法读取，请检查格式": [
+  "Can’t read file. Check the format.",
+  "ファイルを読み込めません。形式を確認してください",
+  "Не удалось прочитать файл. Проверьте формат.",
+  "Fichier illisible. Vérifiez le format."
+ ],
+ "方案超过容量上限，请减少大体积字体": [
+  "Preset too large. Remove some large fonts.",
+  "容量を超えました。サイズの大きなフォントを減らしてください",
+  "Профиль слишком большой. Уберите часть крупных шрифтов.",
+  "Préréglage trop volumineux. Retirez les polices les plus lourdes."
+ ],
+ "方案文件过大": [
+  "Preset file too large",
+  "プリセットファイルが大きすぎます",
+  "Файл профиля слишком большой",
+  "Fichier de préréglage trop lourd"
+ ],
+ "无法识别字体方案": [
+  "Unrecognized font preset",
+  "フォントプリセットを認識できません",
+  "Неизвестный формат набора шрифтов",
+  "Préréglage de polices non reconnu"
+ ],
+ "字体方案内容不完整": [
+  "Incomplete font preset",
+  "フォントプリセットに不足があります",
+  "Неполный набор шрифтов",
+  "Préréglage de polices incomplet"
+ ],
+ "方案缺少字体文件": [
+  "Preset is missing a font file",
+  "フォントファイルが含まれていません",
+  "В профиле нет файла шрифта",
+  "Fichier de police manquant dans le préréglage"
+ ],
+ "字体文件不完整": [
+  "Incomplete font file",
+  "フォントファイルが不完全です",
+  "Неполный файл шрифта",
+  "Fichier de police incomplet"
+ ],
+ "已载入字体方案": [
+  "Font preset loaded",
+  "フォントプリセットを読み込みました",
+  "Набор шрифтов загружен",
+  "Préréglage de polices chargé"
+ ],
+ "还原": [
+  "Reset",
+  "元に戻す",
+  "Сбросить",
+  "Réinitialiser"
+ ],
+ "导入方案": [
+  "Import preset",
+  "読み込み",
+  "Импорт",
+  "Importer"
+ ],
+ "包含已使用的字体文件，仅分享可分发的字体": [
+  "Includes font files. Only share fonts you’re allowed to redistribute.",
+  "使用中のフォントを含みます。再配布可能なものだけ共有してください",
+  "Включает файлы шрифтов. Делитесь только теми, которые разрешено распространять.",
+  "Inclut les fichiers de polices. Ne partagez que celles dont la redistribution est autorisée."
+ ],
+ "导出方案": [
+  "Export preset",
+  "書き出し",
+  "Экспорт",
+  "Exporter"
+ ],
+ "恢复全局默认": [
+  "Restore global defaults",
+  "全体設定を初期化",
+  "Сбросить общие настройки",
+  "Rétablir les réglages généraux"
+ ],
+ "跟随全局": [
+  "Use global",
+  "全体設定を使用",
+  "Общий шрифт",
+  "Réglage global"
+ ],
+ "试字": [
+  "Sample text",
+  "試し書き",
+  "Пример текста",
+  "Texte d’essai"
+ ],
+ "点击试字，清空后恢复示例": [
+  "Click to try text. Clear to restore the sample.",
+  "クリックして試し書き。空欄でサンプルに戻ります",
+  "Введите текст. Очистите поле, чтобы вернуть пример.",
+  "Cliquez pour tester. Effacez le texte pour rétablir l’exemple."
+ ],
+ "搜索字体": [
+  "Find a font",
+  "フォントを検索",
+  "Поиск шрифта",
+  "Rechercher une police"
+ ],
+ "自动适配": [
+  "Auto-fit",
+  "自動調整",
+  "Автоподбор",
+  "Ajuster auto."
+ ],
+ "大小": [
+  "Size",
+  "サイズ",
+  "Размер",
+  "Taille"
+ ],
+ "水平": [
+  "Horizontal",
+  "横位置",
+  "По X",
+  "Horizontal"
+ ],
+ "垂直": [
+  "Vertical",
+  "縦位置",
+  "По Y",
+  "Vertical"
+ ],
+ "导入中": [
+  "Importing…",
+  "読み込み中…",
+  "Импорт…",
+  "Importation…"
+ ],
+ "导入字体": [
+  "Import font",
+  "フォントを追加",
+  "Добавить шрифт",
+  "Importer une police"
+ ],
+ "常规": [
+  "Normal",
+  "通常",
+  "Обычный",
+  "Normal"
+ ],
+ "阵亡": [
+  "Death",
+  "死亡",
+  "Гибель",
+  "Élimination"
+ ],
+ "闪白": [
+  "Flashed",
+  "フラッシュ",
+  "Ослепление",
+  "Aveuglement"
+ ],
+ "残局": [
+  "Clutch",
+  "クラッチ",
+  "Клатч",
+  "Clutch"
+ ],
+ "左对齐": [
+  "Align left",
+  "左揃え",
+  "По левому краю",
+  "Aligner à gauche"
+ ],
+ "水平居中": [
+  "Center horizontally",
+  "左右中央揃え",
+  "По центру горизонтали",
+  "Centrer horizontalement"
+ ],
+ "右对齐": [
+  "Align right",
+  "右揃え",
+  "По правому краю",
+  "Aligner à droite"
+ ],
+ "顶部对齐": [
+  "Align top",
+  "上揃え",
+  "По верхнему краю",
+  "Aligner en haut"
+ ],
+ "垂直居中": [
+  "Center vertically",
+  "上下中央揃え",
+  "По центру вертикали",
+  "Centrer verticalement"
+ ],
+ "底部对齐": [
+  "Align bottom",
+  "下揃え",
+  "По нижнему краю",
+  "Aligner en bas"
+ ],
+ "原版": [
+  "Original",
+  "標準",
+  "Исходный",
+  "D’origine"
+ ],
+ "% · 不透明度": [
+  "% · Opacity",
+  "% · 不透明度",
+  "% · Непрозрачность",
+  "% · Opacité"
+ ],
+ "已载入方案": [
+  "Preset loaded",
+  "プリセットを読み込みました",
+  "Профиль загружен",
+  "Préréglage chargé"
+ ],
+ "HUD 整体": [
+  "Overall HUD",
+  "HUD 全体",
+  "Весь HUD",
+  "HUD global"
+ ],
+ "· 叠加后": [
+  "· Effective",
+  "· 適用後",
+  "· Итог",
+  "· Résultat"
+ ],
+ "不透明度": [
+  "Opacity",
+  "不透明度",
+  "Непрозр.",
+  "Opacité"
+ ],
+ "组件不透明度": [
+  "Component opacity",
+  "パーツの不透明度",
+  "Непрозрачность элемента",
+  "Opacité de l’élément"
+ ],
+ "多种不透明度": [
+  "Mixed opacity",
+  "不透明度が混在",
+  "Разная непрозрачность",
+  "Opacités différentes"
+ ],
+ "不透明度百分比": [
+  "Opacity percentage",
+  "不透明度（%）",
+  "Непрозрачность в процентах",
+  "Opacité en pourcentage"
+ ],
+ "播出已锁定": [
+  "On-air lock",
+  "送出ロック中",
+  "Эфир защищён",
+  "Régie verrouillée"
+ ],
+ "布局已保存": [
+  "Layout saved",
+  "レイアウトを保存しました",
+  "Макет сохранён",
+  "Disposition enregistrée"
+ ],
+ "未能保存布局": [
+  "Couldn’t save layout",
+  "レイアウトを保存できません",
+  "Не удалось сохранить макет",
+  "Échec de l’enregistrement de la disposition"
+ ],
+ "剪贴板 · Ctrl Shift V": [
+  "Clipboard · Ctrl Shift V",
+  "クリップボード · Ctrl Shift V",
+  "Буфер обмена · Ctrl Shift V",
+  "Presse-papiers · Ctrl Shift V"
+ ],
+ "按住查看上次保存的布局": [
+  "Hold to see the last saved layout",
+  "長押しで前回保存したレイアウトを表示",
+  "Удерживайте для просмотра сохранённого макета",
+  "Maintenez pour voir la dernière disposition enregistrée"
+ ],
+ "按住对比": [
+  "Hold to compare",
+  "長押しで比較",
+  "Удерж. для сравнения",
+  "Maintenir pour comparer"
+ ],
+ "恢复所有字体": [
+  "Restore all fonts",
+  "全フォントを初期化",
+  "Восстановить все шрифты",
+  "Rétablir toutes les polices"
+ ],
+ "恢复全部组件的默认位置和比例": [
+  "Reset all component positions and scales",
+  "全パーツの位置と倍率を初期化",
+  "Сбросить положение и масштаб всех элементов",
+  "Réinitialiser la position et la taille de tous les éléments"
+ ],
+ "重置字体": [
+  "Reset fonts",
+  "フォント初期化",
+  "Сброс шрифтов",
+  "Réinit. polices"
+ ],
+ "重置布局": [
+  "Reset layout",
+  "配置を初期化",
+  "Сброс макета",
+  "Réinit. position"
+ ],
+ "正在保存": [
+  "Saving…",
+  "保存中…",
+  "Сохранение…",
+  "Enregistrement…"
+ ],
+ "保存布局": [
+  "Save layout",
+  "配置を保存",
+  "Сохранить",
+  "Enregistrer"
+ ],
+ "放大当前文字所在组件": [
+  "Zoom to the current text’s component",
+  "選択中の文字を含むパーツを拡大",
+  "Приблизить элемент с выбранным текстом",
+  "Zoomer sur l’élément du texte actif"
+ ],
+ "网格": [
+  "Grid",
+  "グリッド",
+  "Сетка",
+  "Grille"
+ ],
+ "安全区 · 5%": [
+  "Safe area · 5%",
+  "セーフエリア · 5%",
+  "Безопасная зона · 5%",
+  "Zone sûre · 5%"
+ ],
+ "智能吸附 · Alt 暂停": [
+  "Snap to guides · Hold Alt to pause",
+  "自動吸着 · Alt で一時解除",
+  "Привязка · Удерживайте Alt для отключения",
+  "Magnétisme · Maintenir Alt pour suspendre"
+ ],
+ "计分板预览": [
+  "Scorebar preview",
+  "スコアバーのプレビュー",
+  "Просмотр панели счёта",
+  "Aperçu du bandeau de score"
+ ],
+ "收起地图栏": [
+  "Collapse map bar",
+  "マップバーを畳む",
+  "Свернуть карты",
+  "Masquer le bandeau des cartes"
+ ],
+ "收起道具栏": [
+  "Collapse utility bar",
+  "投擲物バーを畳む",
+  "Свернуть гранаты",
+  "Masquer le bandeau des grenades"
+ ],
+ "展开地图栏和道具栏": [
+  "Expand map and utility bars",
+  "マップと投擲物のバーを展開",
+  "Развернуть панели карт и гранат",
+  "Afficher les bandeaux des cartes et des grenades"
+ ],
+ "地图背景": [
+  "Map background",
+  "マップ背景",
+  "Фон карты",
+  "Fond de carte"
+ ],
+ "HUD 画布": [
+  "HUD canvas",
+  "HUD キャンバス",
+  "Холст HUD",
+  "Canevas du HUD"
+ ],
+ "· 编辑字体": [
+  "· Edit font",
+  "· フォントを編集",
+  "· Настроить шрифт",
+  "· Modifier la police"
+ ],
+ "· 拖动定位": [
+  "· Drag to position",
+  "· ドラッグで移動",
+  "· Перетащите для перемещения",
+  "· Glisser pour déplacer"
+ ],
+ "拖动缩放": [
+  "Drag to resize",
+  "ドラッグで拡縮",
+  "Потяните для изменения размера",
+  "Glisser pour redimensionner"
+ ],
+ "输出预览": [
+  "Output preview",
+  "出力プレビュー",
+  "Просмотр вывода",
+  "Aperçu de sortie"
+ ],
+ "滚轮缩放 · 空格拖动 · 点击复位": [
+  "Scroll to zoom · Space + drag to pan · Click to reset",
+  "ホイールで拡縮 · スペース＋ドラッグで移動 · クリックでリセット",
+  "Колесо — масштаб · Пробел + мышь — сдвиг · Щелчок — сброс",
+  "Molette pour zoomer · Espace + glisser pour déplacer · Cliquer pour réinitialiser"
+ ],
+ "重置画布视图": [
+  "Reset canvas view",
+  "キャンバス表示をリセット",
+  "Сбросить вид холста",
+  "Réinitialiser la vue"
+ ],
+ "可视区域": [
+  "Visible area",
+  "表示範囲",
+  "Видимая область",
+  "Zone visible"
+ ],
+ "场景仅用于预览": [
+  "Preview only",
+  "プレビュー専用",
+  "Только для просмотра",
+  "Aperçu uniquement"
+ ],
+ "仅放大预览": [
+  "Zoom affects preview only",
+  "プレビューのみ拡大",
+  "Масштаб только для просмотра",
+  "Zoom limité à l’aperçu"
+ ],
+ "点选组件调整字体": [
+  "Select a component to edit its font",
+  "パーツを選んでフォントを調整",
+  "Выберите элемент для настройки шрифта",
+  "Sélectionnez un élément pour régler sa police"
+ ],
+ "拖动组合 · Esc 取消多选": [
+  "Drag group · Esc to deselect",
+  "グループを移動 · Esc で選択解除",
+  "Тяните группу · Esc для отмены выбора",
+  "Glisser le groupe · Échap pour désélectionner"
+ ],
+ "Ctrl 多选 · 双击编辑 · 滚轮缩放": [
+  "Ctrl to select multiple · Double-click to edit · Scroll to zoom",
+  "Ctrl で複数選択 · ダブルクリックで編集 · ホイールで拡縮",
+  "Ctrl — выбор нескольких · Двойной щелчок — правка · Колесо — масштаб",
+  "Ctrl pour sélectionner · Double-clic pour modifier · Molette pour zoomer"
+ ],
+ "模拟场景": [
+  "Simulate scene",
+  "シーンを試す",
+  "Сценарий",
+  "Simulation"
+ ],
+ "布局": [
+  "Layout",
+  "配置",
+  "Макет",
+  "Disposition"
+ ],
+ "字体": [
+  "Fonts",
+  "フォント",
+  "Шрифты",
+  "Polices"
+ ],
+ "选择 HUD 组件": [
+  "Select HUD components",
+  "HUD パーツを選択",
+  "Выбрать элементы HUD",
+  "Sélectionner les éléments du HUD"
+ ],
+ "% · Ctrl 多选": [
+  "% · Ctrl to select multiple",
+  "% · Ctrl で複数選択",
+  "% · Ctrl для множественного выбора",
+  "% · Ctrl pour la sélection multiple"
+ ],
+ "不透明度为 0%": [
+  "Opacity is 0%",
+  "不透明度 0%",
+  "Непрозрачность 0%",
+  "Opacité à 0 %"
+ ],
+ "备用布局": [
+  "Alternate layout",
+  "予備レイアウト",
+  "Запасной макет",
+  "Disposition secondaire"
+ ],
+ "已关闭": [
+  "Off",
+  "オフ",
+  "Выкл.",
+  "Désactivé"
+ ],
+ "项": [
+  "items",
+  "件",
+  "шт.",
+  "éléments"
+ ],
+ "取消多选": [
+  "Clear selection",
+  "複数選択を解除",
+  "Снять выделение",
+  "Annuler la sélection"
+ ],
+ "组合对齐": [
+  "Align group",
+  "グループ整列",
+  "Выровнять группу",
+  "Aligner le groupe"
+ ],
+ "水平等距": [
+  "Space across",
+  "横に等間隔",
+  "По ширине",
+  "Écart horiz."
+ ],
+ "垂直等距": [
+  "Space down",
+  "縦に等間隔",
+  "По высоте",
+  "Écart vert."
+ ],
+ "再选一项可等距分布": [
+  "Select one more to space evenly",
+  "あと 1 つ選ぶと等間隔にできます",
+  "Для равных интервалов выберите ещё один элемент",
+  "Ajoutez un élément pour répartir les espaces"
+ ],
+ "拖动任一选中组件可整体移动": [
+  "Drag any selected item to move the group",
+  "選択したパーツをドラッグしてまとめて移動",
+  "Тяните любой выбранный элемент для перемещения группы",
+  "Glissez un élément sélectionné pour déplacer le groupe"
+ ],
+ "重置选中组件": [
+  "Reset selected component",
+  "選択したパーツを初期化",
+  "Сбросить выбранный элемент",
+  "Réinitialiser l’élément sélectionné"
+ ],
+ "切换中卡样式后显示": [
+  "Switch center card style to show",
+  "中央カードの種類を切り替えると表示されます",
+  "Смените стиль центральной карточки для показа",
+  "Changez de carte centrale pour l’afficher"
+ ],
+ "已在音乐页关闭": [
+  "Off in Music",
+  "音楽ページでオフになっています",
+  "Отключено в разделе музыки",
+  "Désactivé dans Musique"
+ ],
+ "已在显示设置中关闭": [
+  "Off in display settings",
+  "表示設定でオフになっています",
+  "Отключено в настройках отображения",
+  "Désactivé dans les réglages d’affichage"
+ ],
+ "左右镜像": [
+  "Mirror",
+  "左右反転",
+  "Зеркало",
+  "Miroir"
+ ],
+ "相对 HUD 整体比例": [
+  "Relative to HUD scale",
+  "HUD 全体の倍率に対する比率",
+  "Относительно масштаба HUD",
+  "Par rapport à l’échelle du HUD"
+ ],
+ "缩放": [
+  "Scale",
+  "倍率",
+  "Масштаб",
+  "Échelle"
+ ],
+ "缩放比例": [
+  "Scale factor",
+  "拡大率",
+  "Коэффициент масштаба",
+  "Facteur d’échelle"
+ ],
+ "缩小 1%": [
+  "Shrink by 1%",
+  "1% 縮小",
+  "Уменьшить на 1%",
+  "Réduire de 1 %"
+ ],
+ "组件缩放": [
+  "Component scale",
+  "パーツの倍率",
+  "Масштаб элемента",
+  "Échelle de l’élément"
+ ],
+ "放大 1%": [
+  "Enlarge by 1%",
+  "1% 拡大",
+  "Увеличить на 1%",
+  "Agrandir de 1 %"
+ ],
+ "间距": [
+  "Gap",
+  "間隔",
+  "Интервал",
+  "Écart"
+ ],
+ "侧卡间距": [
+  "Side card gap",
+  "サイドカードの間隔",
+  "Интервал между боковыми карточками",
+  "Espacement des cartes latérales"
+ ],
+ "间距像素": [
+  "Gap in pixels",
+  "間隔（px）",
+  "Интервал в пикселях",
+  "Écart en pixels"
+ ],
+ "位置偏移": [
+  "Offset",
+  "位置調整",
+  "Смещение",
+  "Décalage"
+ ],
+ "水平偏移": [
+  "Horizontal offset",
+  "左右のずれ",
+  "Смещение по X",
+  "Décalage horizontal"
+ ],
+ "垂直偏移": [
+  "Vertical offset",
+  "上下のずれ",
+  "Смещение по Y",
+  "Décalage vertical"
+ ],
+ "画面对齐": [
+  "Align to canvas",
+  "キャンバスに揃える",
+  "Выровнять по холсту",
+  "Aligner sur le canevas"
+ ],
+ "移回画面": [
+  "Bring into view",
+  "画面内に戻す",
+  "Вернуть в кадр",
+  "Replacer dans le cadre"
+ ],
+ "离开布局编辑？": [
+  "Leave the layout editor?",
+  "レイアウト編集を終了しますか？",
+  "Выйти из редактора макета?",
+  "Quitter l’éditeur de disposition ?"
+ ],
+ "布局尚未保存。": [
+  "The layout has unsaved changes.",
+  "レイアウトに未保存の変更があります。",
+  "Изменения макета не сохранены.",
+  "La disposition n’est pas enregistrée."
+ ],
+ "经典横版": [
+  "Classic",
+  "クラシック横型",
+  "Классика",
+  "Classique"
+ ],
+ "HUD 显示": [
+  "HUD display",
+  "HUD 表示",
+  "Вид HUD",
+  "Affichage HUD"
+ ],
+ "侧卡布局": [
+  "Side card layout",
+  "サイドカード配置",
+  "Макет боковых карточек",
+  "Disposition des cartes latérales"
+ ],
+ "HUD 不透明度": [
+  "HUD opacity",
+  "HUD 不透明度",
+  "Непрозрачность HUD",
+  "Opacité du HUD"
+ ],
+ "显示雷达地图": [
+  "Show radar",
+  "レーダーを表示",
+  "Показывать радар",
+  "Afficher le radar"
+ ],
+ "显示顶部计分板": [
+  "Show top scorebar",
+  "上部のスコアバーを表示",
+  "Показывать счёт сверху",
+  "Afficher le score en haut"
+ ],
+ "显示击杀信息": [
+  "Show kill feed",
+  "キルログを表示",
+  "Показывать ленту убийств",
+  "Afficher le fil des éliminations"
+ ],
+ "雷达玩家标记": [
+  "Radar markers",
+  "レーダーの選手表示",
+  "Метки игроков на радаре",
+  "Repères des joueurs sur le radar"
+ ],
+ "准备阶段放大出生点": [
+  "Zoom in on spawns during freeze time",
+  "フリーズタイム中に初期位置を拡大",
+  "Приближать спавны до начала раунда",
+  "Zoom sur les spawns pendant le freeze time"
+ ],
+ "简单中卡模式": [
+  "Simple center card",
+  "簡易中央カード",
+  "Упрощённая центральная карточка",
+  "Carte centrale simplifiée"
+ ],
+ "自动收起地图栏和道具栏": [
+  "Auto-hide map and utility bars",
+  "マップと投擲物のバーを自動で畳む",
+  "Автоскрытие панелей карт и гранат",
+  "Masquer automatiquement les bandeaux des cartes et des grenades"
+ ],
+ "自动收起队名": [
+  "Auto-hide team names",
+  "チーム名を自動で畳む",
+  "Автоскрытие названий команд",
+  "Masquer automatiquement les noms d’équipe"
+ ],
+ "GSI 配置文件": [
+  "GSI config file",
+  "GSI 設定ファイル",
+  "Файл конфигурации GSI",
+  "Fichier de configuration GSI"
+ ],
+ "战队与换边": [
+  "Teams & sides",
+  "チームと陣営",
+  "Команды",
+  "Équipes"
+ ],
+ "HUD 战队配色": [
+  "HUD team colors",
+  "HUD チームカラー",
+  "Цвета команд в HUD",
+  "Couleurs d’équipe du HUD"
+ ],
+ "固定战队左右位置": [
+  "Keep teams on fixed sides",
+  "チームの左右を固定",
+  "Закрепить команды слева и справа",
+  "Fixer les équipes à gauche et à droite"
+ ],
+ "手动交换战队名": [
+  "Swap team names manually",
+  "チーム名を手動で入れ替え",
+  "Менять названия команд вручную",
+  "Inverser manuellement les noms d’équipe"
+ ],
+ "OBS 镜头": [
+  "OBS cameras",
+  "OBS カメラ",
+  "Камеры OBS",
+  "Caméras OBS"
+ ],
+ "跟随观察选手切换 OBS": [
+  "Switch OBS camera with observer",
+  "観戦対象に合わせて OBS カメラを切り替え",
+  "Переключать камеру OBS вслед за игроком",
+  "Suivre le joueur observé dans OBS"
+ ],
+ "OBS WebSocket 主机": [
+  "OBS WebSocket host",
+  "OBS WebSocket ホスト",
+  "Хост OBS WebSocket",
+  "Hôte WebSocket OBS"
+ ],
+ "OBS WebSocket 端口": [
+  "OBS WebSocket port",
+  "OBS WebSocket ポート",
+  "Порт OBS WebSocket",
+  "Port WebSocket OBS"
+ ],
+ "OBS 场景名称": [
+  "OBS scene name",
+  "OBS シーン名",
+  "Название сцены OBS",
+  "Nom de scène OBS"
+ ],
+ "OBS WebSocket 密码": [
+  "OBS WebSocket password",
+  "OBS WebSocket パスワード",
+  "Пароль OBS WebSocket",
+  "Mot de passe WebSocket OBS"
+ ],
+ "快捷键": [
+  "Shortcuts",
+  "ショートカット",
+  "Горячие клавиши",
+  "Raccourcis"
+ ],
+ "HUD 开关": [
+  "Toggle HUD",
+  "HUD の表示切替",
+  "Вкл./выкл. HUD",
+  "Basculer le HUD"
+ ],
+ "显示战绩板": [
+  "Show stats board",
+  "戦績表を表示",
+  "Показать статистику",
+  "Afficher les statistiques"
+ ],
+ "交换战队名": [
+  "Swap team names",
+  "チーム名を入れ替え",
+  "Поменять названия команд",
+  "Inverser les noms d’équipe"
+ ],
+ "发送已选 Tips": [
+  "Send selected Tips",
+  "選択した Tips を送出",
+  "Показать выбранные Tips",
+  "Diffuser les Tips sélectionnés"
+ ],
+ "主题与背景": [
+  "Appearance",
+  "テーマと背景",
+  "Оформление",
+  "Apparence"
+ ],
+ "选择背景": [
+  "Choose background",
+  "背景を選択",
+  "Выбрать фон",
+  "Choisir un fond"
+ ],
+ "毛玻璃模式": [
+  "Frosted glass",
+  "すりガラス",
+  "Матовое стекло",
+  "Verre dépoli"
+ ],
+ "跟随背景取色": [
+  "Use background colors",
+  "背景から配色",
+  "Подбирать цвета по фону",
+  "Couleurs du fond"
+ ],
+ "动态配色风格": [
+  "Dynamic color style",
+  "ダイナミックカラー",
+  "Стиль динамической палитры",
+  "Style de palette dynamique"
+ ],
+ "界面明暗": [
+  "Appearance",
+  "明暗設定",
+  "Режим темы",
+  "Luminosité de l’interface"
+ ],
+ "背景可见度": [
+  "Background visibility",
+  "背景の表示濃度",
+  "Видимость фона",
+  "Visibilité du fond"
+ ],
+ "背景模糊强度": [
+  "Background blur",
+  "背景のぼかし",
+  "Размытие фона",
+  "Flou du fond"
+ ],
+ "应用行为": [
+  "App behavior",
+  "アプリの動作",
+  "Приложение",
+  "Application"
+ ],
+ "关闭主窗口时": [
+  "When closing the main window",
+  "メインウィンドウを閉じたとき",
+  "При закрытии главного окна",
+  "À la fermeture de la fenêtre"
+ ],
+ "启动时自动打开 HUD": [
+  "Start HUD on launch",
+  "起動時に HUD を自動表示",
+  "Запускать HUD при старте",
+  "Lancer le HUD au démarrage"
+ ],
+ "HUD 运行状态": [
+  "HUD status",
+  "HUD の状態",
+  "Состояние HUD",
+  "État du HUD"
+ ],
+ "哔哩哔哩": [
+  "Bilibili",
+  "Bilibili",
+  "Bilibili",
+  "Bilibili"
+ ],
+ "当前环境不支持桌面设置写入": [
+  "Desktop settings can’t be saved here",
+  "この環境ではデスクトップ設定を保存できません",
+  "В этой среде нельзя сохранять настройки приложения",
+  "Impossible d’enregistrer les réglages de bureau ici"
+ ],
+ "设置保存失败": [
+  "Couldn’t save settings",
+  "設定を保存できません",
+  "Не удалось сохранить настройки",
+  "Échec de l’enregistrement des réglages"
+ ],
+ "已重做显示设置": [
+  "Display change redone",
+  "表示設定の変更をやり直しました",
+  "Изменение вида повторено",
+  "Modification d’affichage rétablie"
+ ],
+ "已撤销显示设置": [
+  "Display change undone",
+  "表示設定の変更を取り消しました",
+  "Изменение вида отменено",
+  "Modification d’affichage annulée"
+ ],
+ "重新加载 HUD 后应用新布局": [
+  "Reload HUD to apply the new layout",
+  "HUD を再読み込みして新しい配置を反映",
+  "Перезагрузите HUD для применения макета",
+  "Rechargez le HUD pour appliquer la disposition"
+ ],
+ "立即重新加载": [
+  "Reload now",
+  "今すぐ再読み込み",
+  "Перезагрузить",
+  "Recharger"
+ ],
+ "无法读取设置": [
+  "Couldn’t read settings",
+  "設定を読み込めません",
+  "Не удалось прочитать настройки",
+  "Lecture des réglages impossible"
+ ],
+ "无法读取所选背景图": [
+  "Couldn’t read selected background",
+  "選択した背景を読み込めません",
+  "Не удалось открыть выбранный фон",
+  "Impossible de lire le fond choisi"
+ ],
+ "背景图已更新": [
+  "Background updated",
+  "背景を更新しました",
+  "Фон обновлён",
+  "Fond mis à jour"
+ ],
+ "背景图已移除": [
+  "Background removed",
+  "背景を削除しました",
+  "Фон удалён",
+  "Fond supprimé"
+ ],
+ "已启用的快捷键不能重复": [
+  "Enabled shortcuts must be unique",
+  "有効なショートカットに同じキーは設定できません",
+  "Активные сочетания клавиш не должны совпадать",
+  "Chaque raccourci actif doit être unique"
+ ],
+ "启动项设置失败": [
+  "Couldn’t update startup settings",
+  "起動設定を変更できません",
+  "Не удалось изменить автозапуск",
+  "Impossible de modifier le démarrage"
+ ],
+ "GSI 配置已安装": [
+  "GSI config installed",
+  "GSI 設定をインストールしました",
+  "Конфигурация GSI установлена",
+  "Configuration GSI installée"
+ ],
+ "GSI 配置安装失败": [
+  "Couldn’t install GSI config",
+  "GSI 設定をインストールできません",
+  "Не удалось установить конфигурацию GSI",
+  "Échec de l’installation GSI"
+ ],
+ "请输入有效的 OBS 主机名或 IP 地址": [
+  "Enter a valid OBS hostname or IP address",
+  "有効な OBS ホスト名または IP アドレスを入力してください",
+  "Укажите корректное имя хоста или IP-адрес OBS",
+  "Saisissez un nom d’hôte ou une adresse IP OBS valide"
+ ],
+ "OBS 端口必须是 1 到 65535 的整数": [
+  "OBS port must be an integer from 1 to 65535",
+  "OBS ポートは 1～65535 の整数で指定してください",
+  "Порт OBS должен быть целым числом от 1 до 65535",
+  "Le port OBS doit être un entier de 1 à 65535"
+ ],
+ "队标随队名一起交换": [
+  "Logos swap with team names",
+  "チーム名とロゴを同時に入れ替えます",
+  "Логотипы меняются вместе с названиями",
+  "Les logos suivent les noms d’équipe"
+ ],
+ "按播单顺序发送勾选的稿件，最多 6 条": [
+  "Send up to 6 selected Tips in playlist order",
+  "選択した Tips をリスト順に最大 6 件送出します",
+  "Показать до 6 выбранных Tips по порядку списка",
+  "Diffuser jusqu’à 6 Tips sélectionnés dans l’ordre de la liste"
+ ],
+ "收起后小地图上移": [
+  "Radar moves up when collapsed",
+  "畳むとレーダーが上に移動します",
+  "При сворачивании радар сдвигается вверх",
+  "Le radar remonte quand le bandeau se replie"
+ ],
+ "侧卡": [
+  "Side cards",
+  "サイドカード",
+  "Боковые карточки",
+  "Cartes latérales"
+ ],
+ "固定左右": [
+  "Fixed sides",
+  "左右固定",
+  "Стороны заданы",
+  "Positions fixes"
+ ],
+ "手动交换": [
+  "Manual swap",
+  "手動切替",
+  "Вручную",
+  "Inversion manuelle"
+ ],
+ "随阵营换边": [
+  "Follow sides",
+  "陣営に合わせる",
+  "По сторонам CT/T",
+  "Suivre les camps"
+ ],
+ "联动关闭": [
+  "Sync off",
+  "連動オフ",
+  "Связь выкл.",
+  "Synchro désactivée"
+ ],
+ "已启用": [
+  "enabled",
+  "有効",
+  "включено",
+  "actifs"
+ ],
+ "HUD 明暗模式": [
+  "HUD appearance",
+  "HUD の明暗",
+  "Оформление HUD",
+  "Apparence du HUD"
+ ],
+ "暗色": [
+  "Dark",
+  "ダーク",
+  "Тёмная",
+  "Sombre"
+ ],
+ "浅色": [
+  "Light",
+  "ライト",
+  "Светлая",
+  "Clair"
+ ],
+ "深色": [
+  "Dark",
+  "ダーク",
+  "Тёмная",
+  "Sombre"
+ ],
+ "关闭时收至托盘": [
+  "Minimize to tray",
+  "トレイに格納",
+  "Свернуть в трей",
+  "Réduire à la fermeture"
+ ],
+ "关闭时退出": [
+  "Quit on close",
+  "閉じると終了",
+  "Выход при закрытии",
+  "Quitter à la fermeture"
+ ],
+ "设置类别": [
+  "Settings categories",
+  "設定カテゴリ",
+  "Разделы настроек",
+  "Catégories des réglages"
+ ],
+ "查找设置": [
+  "Find settings",
+  "設定を検索",
+  "Поиск",
+  "Rechercher"
+ ],
+ "未找到设置": [
+  "No settings found",
+  "設定が見つかりません",
+  "Настройки не найдены",
+  "Aucun réglage trouvé"
+ ],
+ "自动保存": [
+  "Auto-save",
+  "自動保存",
+  "Автосохранение",
+  "Enreg. auto"
+ ],
+ "自定义背景": [
+  "Custom background",
+  "カスタム背景",
+  "Свой фон",
+  "Fond personnalisé"
+ ],
+ "桌面取色": [
+  "Wallpaper colors",
+  "壁紙から配色",
+  "Цвета обоев",
+  "Couleurs du bureau"
+ ],
+ "默认背景": [
+  "Default background",
+  "標準背景",
+  "Стандартный фон",
+  "Fond par défaut"
+ ],
+ "移除背景": [
+  "Remove background",
+  "背景を削除",
+  "Удалить фон",
+  "Supprimer le fond"
+ ],
+ "磨砂强度": [
+  "Frost intensity",
+  "すりガラスの強さ",
+  "Степень матовости",
+  "Effet dépoli"
+ ],
+ "未设背景时，使用桌面壁纸取色": [
+  "Use wallpaper colors when no background is set",
+  "背景が未設定のときは壁紙から色を取得します",
+  "Если фон не задан, используются цвета обоев",
+  "Sans fond personnalisé, les couleurs proviennent du papier peint"
+ ],
+ "当前来源色": [
+  "Current source colors",
+  "現在の抽出色",
+  "Исходные цвета",
+  "Couleurs sources actuelles"
+ ],
+ "主色": [
+  "Primary",
+  "メイン",
+  "Основной",
+  "Principale"
+ ],
+ "辅助色": [
+  "Secondary",
+  "サブ",
+  "Дополнительный",
+  "Secondaire"
+ ],
+ "轻量侧卡": [
+  "Lightweight cards",
+  "軽量サイドカード",
+  "Лёгкие карточки",
+  "Cartes allégées"
+ ],
+ "侧卡纹理": [
+  "Side card texture",
+  "サイドカードの質感",
+  "Текстура боковых карточек",
+  "Texture des cartes latérales"
+ ],
+ "画面布局": [
+  "Screen layout",
+  "画面レイアウト",
+  "Расположение элементов",
+  "Disposition à l’écran"
+ ],
+ "位置、缩放与字体": [
+  "Position, scale & fonts",
+  "位置、倍率、フォント",
+  "Позиция, масштаб и шрифты",
+  "Position, taille et polices"
+ ],
+ "画面内容": [
+  "On-screen elements",
+  "表示項目",
+  "Элементы экрана",
+  "Éléments à l’écran"
+ ],
+ "数字编号": [
+  "Slot numbers",
+  "選手番号",
+  "Номера",
+  "Numéros"
+ ],
+ "选手头像": [
+  "Player photos",
+  "選手写真",
+  "Фото игроков",
+  "Photos"
+ ],
+ "小地图分屏显示双方出生身位，准备结束前恢复全图": [
+  "Split the radar to show both teams’ spawns. Restore the full map before freeze time ends.",
+  "両チームの初期位置を分割表示し、フリーズタイム終了前に全体図に戻します",
+  "Показывать спавны обеих команд на разделённом радаре и возвращать полную карту до старта раунда",
+  "Le radar affiche les deux spawns côte à côte, puis revient à la carte complète avant la fin du freeze time."
+ ],
+ "保留选手照片，使用 OBS 中卡布局": [
+  "Use the OBS center card layout with the player photo",
+  "選手写真を残したまま OBS 用の中央カード配置を使用します",
+  "Макет центральной карточки OBS с фото игрока",
+  "Conserver la photo du joueur dans la carte centrale OBS"
+ ],
+ "准备阶段完整显示，开局后依次收起地图栏和道具栏": [
+  "Show both bars during freeze time, then hide the map bar followed by the utility bar.",
+  "フリーズタイム中は両方を表示し、開幕後にマップ、投擲物の順で畳みます",
+  "До старта видны обе панели. Затем скрывается панель карт, а за ней — гранат.",
+  "Afficher les deux bandeaux pendant le freeze time, puis masquer les cartes et ensuite les grenades."
+ ],
+ "开局后收起长队名，为顶部计分板留出空间": [
+  "Hide long team names after round start to free up the scorebar",
+  "開幕後に長いチーム名を畳んでスコアバーに余白を確保します",
+  "После старта раунда скрывать длинные названия команд, чтобы освободить место на панели счёта",
+  "Masquer les noms longs en début de manche pour dégager le bandeau de score"
+ ],
+ "对局数据": [
+  "Match data",
+  "試合データ",
+  "Данные матча",
+  "Données du match"
+ ],
+ "安装到 CS2 的 cfg 目录": [
+  "Install in the CS2 cfg folder",
+  "CS2 の cfg フォルダーにインストール",
+  "Установить в папку cfg игры CS2",
+  "Installer dans le dossier cfg de CS2"
+ ],
+ "安装到 CS2": [
+  "Install in CS2",
+  "CS2 に導入",
+  "Установить в CS2",
+  "Installer dans CS2"
+ ],
+ "默认阵营色": [
+  "Side colors",
+  "陣営カラー",
+  "Цвета сторон",
+  "Couleurs des camps"
+ ],
+ "CT 蓝，T 红": [
+  "CT blue, T red",
+  "CT は青、T は赤",
+  "CT — синий, T — красный",
+  "CT en bleu, T en rouge"
+ ],
+ "战队代表色": [
+  "Team colors",
+  "チームカラー",
+  "Цвета команд",
+  "Couleurs d’équipe"
+ ],
+ "从战队档案或队标取色": [
+  "From team profile or logo",
+  "チーム設定やロゴから抽出",
+  "Из профиля или логотипа",
+  "Selon le profil ou le logo"
+ ],
+ "自定义": [
+  "Custom",
+  "カスタム",
+  "Свои цвета",
+  "Personnalisé"
+ ],
+ "分别设置两队颜色": [
+  "Set each side’s color",
+  "両陣営の色を個別に指定",
+  "Свой цвет для каждой стороны",
+  "Une couleur par camp"
+ ],
+ "CT 颜色": [
+  "CT color",
+  "CT カラー",
+  "Цвет CT",
+  "Couleur CT"
+ ],
+ "T 颜色": [
+  "T color",
+  "T カラー",
+  "Цвет T",
+  "Couleur T"
+ ],
+ "换边时队伍不动，阵营色和雷包进度随之切换": [
+  "Teams stay in place at halftime. Side colors and bomb progress swap.",
+  "陣営交代時もチームの位置は固定し、陣営色と爆弾ゲージを入れ替えます",
+  "При смене сторон команды остаются на месте, а цвета и индикатор бомбы меняются местами",
+  "Au changement de camp, les équipes restent en place. Les couleurs et la jauge de bombe s’inversent."
+ ],
+ "未绑定战队时，用快捷键交换队名和队标": [
+  "Use the shortcut to swap names and logos when no teams are linked",
+  "チーム未設定時はショートカットでチーム名とロゴを入れ替えられます",
+  "Если команды не привязаны, меняйте названия и логотипы горячей клавишей",
+  "Si aucune équipe n’est associée, utilisez le raccourci pour inverser les noms et logos"
+ ],
+ "OBS 选手摄像机": [
+  "OBS player cameras",
+  "OBS 選手カメラ",
+  "Камеры игроков в OBS",
+  "Caméras des joueurs dans OBS"
+ ],
+ "切换观战视角时，显示对应选手的摄像头": [
+  "Show the camera of the player being spectated",
+  "観戦対象が変わるとその選手のカメラを表示します",
+  "При смене вида показывать камеру наблюдаемого игрока",
+  "Afficher la caméra du joueur observé à chaque changement de vue"
+ ],
+ "启用摄像机联动时必填": [
+  "Required for camera sync",
+  "カメラ連動時は必須",
+  "Обязательно для синхронизации камер",
+  "Requis pour synchroniser les caméras"
+ ],
+ "启动 HUD 后自动连接 OBS。镜头联动和简单中卡只能开启一项。": [
+  "HUD connects to OBS on startup. Use either camera sync or the simple center card.",
+  "HUD 起動時に OBS に接続します。カメラ連動と簡易中央カードは併用できません。",
+  "HUD подключается к OBS при запуске. Синхронизация камер и упрощённая карточка несовместимы.",
+  "Le HUD se connecte à OBS au démarrage. Choisissez entre la synchronisation des caméras et la carte centrale simplifiée."
+ ],
+ "全局快捷键": [
+  "Global shortcuts",
+  "グローバルショートカット",
+  "Глобальные горячие клавиши",
+  "Raccourcis globaux"
+ ],
+ "启用{0}快捷键": [
+  "Enable shortcut for {0}",
+  "「{0}」のショートカットを有効にする",
+  "Включить сочетание для «{0}»",
+  "Activer le raccourci « {0} »"
+ ],
+ "{0}快捷键": [
+  "{0} shortcut",
+  "「{0}」のショートカット",
+  "Сочетание для «{0}»",
+  "Raccourci « {0} »"
+ ],
+ "按下组合键": [
+  "Press a key combination",
+  "キーを同時に押す",
+  "Нажмите сочетание клавиш",
+  "Appuyez sur une combinaison"
+ ],
+ "最小化到托盘": [
+  "Minimize to tray",
+  "トレイに格納",
+  "Свернуть в трей",
+  "Réduire dans la barre"
+ ],
+ "退出应用": [
+  "Quit app",
+  "アプリを終了",
+  "Выйти",
+  "Quitter"
+ ],
+ "重新加载 HUD": [
+  "Reload HUD",
+  "HUD を再読み込み",
+  "Перезагрузить HUD",
+  "Recharger le HUD"
+ ],
+ "计分板": [
+  "Scorebar",
+  "スコア",
+  "Счёт",
+  "Score"
+ ],
+ "小地图": [
+  "Radar",
+  "レーダー",
+  "Радар",
+  "Radar"
+ ],
+ "左侧卡": [
+  "Left cards",
+  "左カード",
+  "Слева",
+  "Gauche"
+ ],
+ "右侧卡": [
+  "Right cards",
+  "右カード",
+  "Справа",
+  "Droite"
+ ],
+ "标准中卡": [
+  "Center",
+  "中央標準",
+  "Центр",
+  "Centre"
+ ],
+ "简单 / OBS": [
+  "Simple / OBS",
+  "簡易 / OBS",
+  "OBS",
+  "OBS"
+ ],
+ "回合开始": [
+  "Round start",
+  "ラウンド開始",
+  "Начало раунда",
+  "Début de manche"
+ ],
+ "新回合进入待机状态": [
+  "Idle at the start of a new round",
+  "新ラウンドで待機状態に戻る",
+  "Переход в режим ожидания в новом раунде",
+  "Retour en veille en début de manche"
+ ],
+ "回合胜利": [
+  "Round won",
+  "ラウンド勝利",
+  "Раунд выигран",
+  "Manche gagnée"
+ ],
+ "当前队伍赢下回合": [
+  "Current team wins the round",
+  "現在のチームがラウンドを獲得",
+  "Текущая команда выиграла раунд",
+  "L’équipe suivie gagne la manche"
+ ],
+ "回合失败": [
+  "Round lost",
+  "ラウンド敗北",
+  "Раунд проигран",
+  "Manche perdue"
+ ],
+ "当前队伍输掉回合": [
+  "Current team loses the round",
+  "現在のチームがラウンドを落とす",
+  "Текущая команда проиграла раунд",
+  "L’équipe suivie perd la manche"
+ ],
+ "完成击杀": [
+  "Kill",
+  "キル",
+  "Убийство",
+  "Élimination"
+ ],
+ "观察选手获得击杀": [
+  "Spectated player gets a kill",
+  "観戦中の選手がキルを獲得",
+  "Наблюдаемый игрок совершает убийство",
+  "Le joueur observé élimine un adversaire"
+ ],
+ "连续击杀": [
+  "Multikill",
+  "マルチキル",
+  "Мультикилл",
+  "Multi-kill"
+ ],
+ "短时间内完成多次击杀": [
+  "Multiple kills in quick succession",
+  "短時間に複数キルを獲得",
+  "Несколько убийств подряд за короткое время",
+  "Plusieurs éliminations en succession rapide"
+ ],
+ "受到重伤": [
+  "Heavy damage",
+  "大ダメージ",
+  "Сильный урон",
+  "Dégâts importants"
+ ],
+ "生命值大幅下降": [
+  "HP drops sharply",
+  "HP が大きく減少",
+  "Резкое падение здоровья",
+  "Les PV chutent brutalement"
+ ],
+ "进入低血量": [
+  "Low HP",
+  "低 HP",
+  "Мало здоровья",
+  "PV faibles"
+ ],
+ "生命值低于 35": [
+  "HP falls below 35",
+  "HP が 35 未満になる",
+  "Здоровье падает ниже 35",
+  "Les PV passent sous 35"
+ ],
+ "被击杀": [
+  "Killed",
+  "死亡",
+  "Смерть",
+  "Mort"
+ ],
+ "观察选手死亡": [
+  "Spectated player dies",
+  "観戦中の選手が死亡",
+  "Наблюдаемый игрок погибает",
+  "Le joueur observé meurt"
+ ],
+ "开始下包": [
+  "Plant started",
+  "設置開始",
+  "Начало установки",
+  "Début de pose"
+ ],
+ "炸弹安装动作开始": [
+  "Bomb plant begins",
+  "爆弾の設置を開始",
+  "Игрок начинает установку бомбы",
+  "La pose de la bombe commence"
+ ],
+ "下包完成": [
+  "Plant complete",
+  "設置完了",
+  "Установка завершена",
+  "Pose terminée"
+ ],
+ "炸弹已安装": [
+  "Bomb planted",
+  "爆弾設置済み",
+  "Бомба установлена",
+  "Bombe posée"
+ ],
+ "开始拆包": [
+  "Defuse started",
+  "解除開始",
+  "Начало обезвреживания",
+  "Début du désamorçage"
+ ],
+ "拆包动作开始": [
+  "Bomb defuse begins",
+  "爆弾の解除を開始",
+  "Игрок начинает обезвреживать бомбу",
+  "Le désamorçage commence"
+ ],
+ "拆包中断": [
+  "Defuse interrupted",
+  "解除中断",
+  "Прерванное обезвреживание",
+  "Désamorçage interrompu"
+ ],
+ "拆包动作被打断": [
+  "Bomb defuse is interrupted",
+  "爆弾の解除が中断される",
+  "Обезвреживание бомбы прервано",
+  "Le désamorçage de la bombe est interrompu"
+ ],
+ "炸弹爆炸": [
+  "Bomb explosion",
+  "爆弾爆発",
+  "Взрыв бомбы",
+  "Explosion de la bombe"
+ ],
+ "炸弹倒计时结束": [
+  "Bomb timer expires",
+  "爆弾タイマーがゼロになる",
+  "Таймер бомбы истёк",
+  "Le compte à rebours de la bombe est terminé"
+ ],
+ "残局状态": [
+  "Clutch situation",
+  "クラッチ状態",
+  "Клатч",
+  "Situation de clutch"
+ ],
+ "成为队伍最后存活者": [
+  "Last player alive on the team",
+  "チーム最後の生存者になる",
+  "Игрок остаётся последним в команде",
+  "Dernier joueur en vie dans l’équipe"
+ ],
+ "启用 OBS 摄像机前必须填写有效场景名称": [
+  "Enter a valid scene name before enabling OBS cameras",
+  "OBS カメラの有効化には正しいシーン名が必要です",
+  "Укажите корректное название сцены перед включением камер OBS",
+  "Saisissez un nom de scène valide avant d’activer les caméras OBS"
+ ],
+ "转播": [
+  "Broadcast",
+  "配信",
+  "Эфир",
+  "Diffusion"
+ ],
+ "全局字体": [
+  "Global font",
+  "全体フォント",
+  "Общий шрифт",
+  "Police globale"
+ ],
+ "Aa  01  中": [
+  "Aa  01  Zz",
+  "Aa  01  あ",
+  "Aa  01  Я",
+  "Aa  01  É"
+ ],
+ "比分": [
+  "Score",
+  "スコア",
+  "Счёт",
+  "Score"
+ ],
+ "计时": [
+  "Timer",
+  "タイマー",
+  "Таймер",
+  "Chrono"
+ ],
+ "回合与面板": [
+  "Round & panels",
+  "ラウンド・パネル",
+  "Раунд и панели",
+  "Manche et panneaux"
+ ],
+ "血量与伤害": [
+  "HP & damage",
+  "HP・ダメージ",
+  "HP и урон",
+  "PV et dégâts"
+ ],
+ "选手序号": [
+  "Player slot",
+  "選手番号",
+  "Номер игрока",
+  "Nº du joueur"
+ ],
+ "经济": [
+  "Economy",
+  "経済",
+  "Экономика",
+  "Économie"
+ ],
+ "战绩与弹药": [
+  "Stats & ammo",
+  "戦績・弾薬",
+  "Статистика и патроны",
+  "Stats et munitions"
+ ],
+ "地图栏与标记": [
+  "Maps & markers",
+  "マップ・マーカー",
+  "Карты и метки",
+  "Cartes et repères"
+ ],
+ "Tips 与赛事": [
+  "Tips & events",
+  "Tips・大会",
+  "Tips и турниры",
+  "Tips et tournois"
+ ],
+ "首杀  4 次": [
+  "4 opening kills",
+  "先制キル  4 回",
+  "4 первых убийства",
+  "4 kills d’ouverture"
+ ],
+ "霞鹜 975 SC": [
+  "LXGW 975 SC",
+  "LXGW 975 SC",
+  "LXGW 975 SC",
+  "LXGW 975 SC"
+ ]
+}

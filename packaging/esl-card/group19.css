@@ -1,0 +1,380 @@
+@font-face {
+  font-family: 'Quicksand';
+  src: url('fonts/Quicksand-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Dosis';
+  src: url('fonts/Dosis-Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nabla';
+  src: url('fonts/Nabla-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Figma Group 19 (294:3). Values are relative to the 279 × 91 plate. */
+:root {
+  --card-w: 279px;
+  --card-h: 91px;
+  /* Keep the death-state plate compact while preserving room for its markers. */
+  --dead-base-width: 199px;
+}
+
+.workspace {
+  width: min(1080px, calc(100vw - 32px));
+  justify-content: space-between;
+  gap: 40px;
+}
+.workspace .scaler {
+  /* Reserve the full scaled card + the two-column external badge.  The card is
+     absolutely positioned, so this flex item otherwise collapses and pushes
+     the badge beyond the preview viewport. */
+  width: 690px;
+  flex: 0 0 690px;
+  height: calc(var(--card-h) * var(--scale));
+}
+
+.card {
+  --inner-top-radius: 14px;
+  --inner-bottom-radius: 14px;
+  --plate-gradient: rgb(44 77 186);
+  --dead-card-surface: color-mix(in srgb, var(--lineup-color) 14%, var(--card-base));
+  width: var(--card-w);
+  height: var(--card-h);
+}
+.card[data-lineup="t"] { --plate-gradient: rgb(181 44 80); --dead-card-surface: #3A2025; }
+
+.card-visual {
+  width: var(--card-w);
+  height: var(--card-h);
+  clip-path: inset(-2px round 14px var(--inner-top-radius) var(--inner-bottom-radius) 14px);
+}
+.card.right-side .card-visual {
+  clip-path: inset(-2px round var(--inner-top-radius) 14px 14px var(--inner-bottom-radius));
+}
+.card.dead .card-visual,
+.card.dead-dissolving .card-visual,
+.card.dead-dissolved .card-visual {
+  clip-path: inset(0 calc(100% - var(--dead-base-width, 205px)) 0 0 round 14px var(--inner-top-radius) var(--inner-bottom-radius) 14px) !important;
+}
+.card.right-side.dead .card-visual,
+.card.right-side.dead-dissolving .card-visual,
+.card.right-side.dead-dissolved .card-visual {
+  clip-path: inset(0 0 0 calc(100% - var(--dead-base-width, 205px)) round var(--inner-top-radius) 14px 14px var(--inner-bottom-radius)) !important;
+}
+
+.card .base {
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 14px var(--inner-top-radius) var(--inner-bottom-radius) 14px;
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--plate-gradient) 40%, transparent) 0, transparent 61px),
+    var(--card-base);
+  transition: width 500ms cubic-bezier(.2, 0, 0, 1), background 500ms cubic-bezier(.2, 0, 0, 1), border-radius 300ms cubic-bezier(.2, 0, 0, 1);
+}
+.card.right-side .base {
+  left: auto;
+  right: 0;
+  border-radius: var(--inner-top-radius) 14px 14px var(--inner-bottom-radius);
+}
+.card.dead .base,
+.card.dead-dissolving .base,
+.card.dead-dissolved .base { border-radius: 14px var(--inner-top-radius) var(--inner-bottom-radius) 14px; }
+.card.right-side.dead .base,
+.card.right-side.dead-dissolving .base,
+.card.right-side.dead-dissolved .base { border-radius: var(--inner-top-radius) 14px 14px var(--inner-bottom-radius); }
+.card::after { border-radius: 16px calc(var(--inner-top-radius) + 2px) calc(var(--inner-bottom-radius) + 2px) 16px; }
+.card.right-side::after { border-radius: calc(var(--inner-top-radius) + 2px) 16px 16px calc(var(--inner-bottom-radius) + 2px); }
+
+.card .big2,
+.card .character-clip,
+.card .character-dissolve {
+  width: var(--card-w);
+  height: var(--card-h);
+}
+.card .big2 span { left: 172px; top: -1px; font-size: 100px; line-height: 125px; opacity: .55; }
+.card.right-side .big2 span { left: auto; right: 172px; }
+
+.card .hp-bg,
+.card .hp-fill,
+.card .hp-damage,
+.card .hp-bars,
+.card .hp-group { width: var(--card-w); }
+.card .hp-bg,
+.card .hp-bars,
+.card .hp-group { border-radius: 14px var(--inner-top-radius) 0 0; }
+.card.right-side .hp-bg,
+.card.right-side .hp-bars,
+.card.right-side .hp-group { border-radius: var(--inner-top-radius) 14px 0 0; }
+
+.card .hp-num { left: 198px; top: -7px; }
+.card .armor { left: 186px; }
+.card .hp-group[data-digits="2"] .armor { left: 202px; }
+.card .hp-group[data-digits="1"] .armor { left: 220px; }
+.card.right-side .hp-num { left: auto; right: 198px; text-align: left; }
+.card.right-side .armor { left: auto; right: 186px; }
+.card.right-side .hp-group[data-digits="2"] .armor { left: auto; right: 202px; }
+.card.right-side .hp-group[data-digits="1"] .armor { left: auto; right: 220px; }
+
+.card .name { left: 11px; top: 1px; font-size: 22px; line-height: 28px; }
+.card .score-row { left: 9px; top: 34px; }
+.card .money-row { left: 12px; top: 58px; }
+.card .money { color: rgb(53 191 108); }
+.card .weapon { left: 196px; top: 38px; width: 74px; height: 22px; object-fit: contain; }
+.card .grenades { left: 205px; top: 64px; width: 67px; height: 22px; gap: 1px; }
+.card .grenades img { width: 16px; height: 19px; flex-basis: 16px; }
+.card .grenades .group19-grenade {
+  width: 16px;
+  height: 19px;
+  flex: 0 0 16px;
+  display: block;
+  background: #fff;
+  filter: var(--asset-filter);
+  opacity: .74;
+  transition: opacity 180ms cubic-bezier(.2, 0, 0, 1), background 180ms cubic-bezier(.2, 0, 0, 1);
+  /* Fixed visual canvas: source SVG aspect ratios must not change perceived size. */
+  -webkit-mask: var(--group19-equip-icon) center / 15px 17px no-repeat;
+  mask: var(--group19-equip-icon) center / 15px 17px no-repeat;
+}
+.card .grenades .group19-grenade.is-active { opacity: 1; }
+.card .grenades .group19-grenades-fallback {
+  width: 67px;
+  height: 22px;
+  flex: 0 0 67px;
+  object-fit: contain;
+  opacity: .74;
+}
+.card .defuser { left: 178px; top: 65px; width: 22px; height: 20px; }
+.card .character { left: 100px; top: -7px; width: 93px; height: 131px; }
+.card .character-clip { --photo-center: 146.5px; border-radius: 14px var(--inner-top-radius) var(--inner-bottom-radius) 14px; }
+
+/* The right card has its own composition; no transform or whole-card mirroring. */
+.card.right-side .name { left: auto; right: 11px; text-align: right; }
+/* Keep the right-side K/D group intact, but give it a little more edge weight. */
+.card.right-side .score-row { left: auto; right: 1px; }
+.card.right-side .money-row { left: auto; right: 12px; }
+.card.right-side .weapon { left: 9px; right: auto; }
+.card.right-side .grenades { left: 7px; right: auto; justify-content: flex-start; }
+.card.right-side .defuser { left: 79px; right: auto; }
+.card.right-side .character { left: auto; right: 100px; transform: none; }
+.card.right-side .character-clip { --photo-center: 132.5px; left: auto; right: 0; border-radius: var(--inner-top-radius) 14px 14px var(--inner-bottom-radius); }
+.card.dead .character-clip,
+.card.dead-dissolving .character-clip,
+.card.dead-dissolved .character-clip { border-radius: 14px var(--inner-top-radius) var(--inner-bottom-radius) 14px; }
+.card.right-side.dead .character-clip,
+.card.right-side.dead-dissolving .character-clip,
+.card.right-side.dead-dissolved .character-clip { border-radius: var(--inner-top-radius) 14px 14px var(--inner-bottom-radius); }
+
+/* Normal round-kill marker: 34 × 49 outer glyph over a 22 × 30 tonal tile. */
+.card .round-kills {
+  left: 276px;
+  top: -5px;
+  width: 34px;
+  height: 49px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--lineup-color);
+  font: 400 24px/39.432px 'Nabla', sans-serif;
+  /* Nabla is a chromatic font; monochrome makes its glyph inherit the
+     lineup-specific CT/T color instead of the font's default palette. */
+  font-palette: monochrome;
+  isolation: isolate;
+  transition: left 520ms cubic-bezier(.2, 0, 0, 1), right 520ms cubic-bezier(.2, 0, 0, 1), opacity 300ms ease, transform 420ms cubic-bezier(.16, 1, .3, 1);
+}
+.card .round-kills.round-kills-pop {
+  animation: group19-round-kill-in 460ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.card .round-kills.is-exiting {
+  pointer-events: none;
+  animation: group19-round-kill-out 240ms cubic-bezier(.3, 0, 1, 1) both;
+}
+@keyframes group19-round-kill-in {
+  0% { opacity: 0; transform: translateY(7px) scale(.72); }
+  58% { opacity: 1; transform: translateY(-2px) scale(1.1); }
+  82% { transform: translateY(0) scale(.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes group19-round-kill-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(.78); }
+}
+.card .round-kills > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+  /* Lift only the glyph; the 34 × 49 indicator container stays fixed. */
+  transform: translateY(-5px);
+  /* Chromium keeps Nabla's built-in color palette. Tint only the glyph so
+     the tonal tile remains untouched while CT/T still follow lineup color. */
+  filter: hue-rotate(190deg) saturate(.7) brightness(1.12);
+}
+.card[data-lineup="t"] .round-kills > span {
+  filter: hue-rotate(310deg) saturate(.8) brightness(1.08);
+}
+.card.dead .round-kills,
+.card.dead-dissolving .round-kills,
+.card.dead-dissolved .round-kills {
+  /* The outer 34×49 glyph box stays transparent; only the inner 22×30
+     tonal tile receives the death surface color, matching Figma's anatomy. */
+  background: transparent !important;
+  border-radius: 0 !important;
+  color: var(--lineup-color) !important;
+}
+.card.dead .round-kills::before,
+.card.dead-dissolving .round-kills::before,
+.card.dead-dissolved .round-kills::before {
+  background: var(--dead-card-surface);
+}
+.card.dead .round-kills > span,
+.card.dead-dissolving .round-kills > span,
+.card.dead-dissolved .round-kills > span {
+  color: #f5f6ff;
+  filter: grayscale(1) brightness(1.35);
+}
+.card .round-kills::before {
+  position: absolute;
+  z-index: -1;
+  left: 6px;
+  top: 5px;
+  width: 22px;
+  height: 30px;
+  border-radius: 4px;
+  background: var(--card-base);
+  content: '';
+  transition: background-color 500ms cubic-bezier(.2, 0, 0, 1), filter 500ms cubic-bezier(.2, 0, 0, 1);
+}
+.card.dead .round-kills::before,
+.card.dead-dissolving .round-kills::before,
+.card.dead-dissolved .round-kills::before {
+  background: var(--dead-card-surface) !important;
+  filter: none;
+}
+.card.right-side .round-kills { left: auto; right: 276px; top: -5px; }
+.card.dead .round-kills,
+.card.dead-dissolving .round-kills,
+.card.dead-dissolved .round-kills { left: calc(var(--dead-base-width, 205px) - 3px); }
+.card.right-side.dead .round-kills,
+.card.right-side.dead-dissolving .round-kills,
+.card.right-side.dead-dissolved .round-kills { left: auto; right: calc(var(--dead-base-width, 205px) - 3px); }
+
+.round-victims {
+  position: absolute;
+  left: 281px;
+  top: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, 29px);
+  grid-auto-columns: 30px;
+  gap: 2px;
+  z-index: 60;
+  transition: left 520ms cubic-bezier(.2, 0, 0, 1), right 520ms cubic-bezier(.2, 0, 0, 1), top 520ms cubic-bezier(.2, 0, 0, 1);
+}
+.card.right-side .round-victims { left: auto; right: 281px; }
+.card.right-side .round-victims { direction: rtl; }
+.card.dead .round-victims,
+.card.dead-dissolving .round-victims,
+.card.dead-dissolved .round-victims { left: calc(var(--dead-base-width, 205px) + 2px); }
+.card.right-side.dead .round-victims,
+.card.right-side.dead-dissolving .round-victims,
+.card.right-side.dead-dissolved .round-victims { left: auto; right: calc(var(--dead-base-width, 205px) + 2px); }
+.round-victims[hidden] { display: none; }
+.round-victim {
+  position: relative;
+  width: 30px;
+  height: 29px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--lineup-color) 34%, var(--card-base));
+  animation: group19-victim-in 420ms cubic-bezier(.16, 1, .3, 1) both;
+  transition: filter 500ms cubic-bezier(.2, 0, 0, 1),
+              background-color 500ms cubic-bezier(.2, 0, 0, 1);
+}
+.round-victim.is-exiting {
+  pointer-events: none;
+  animation: group19-victim-out 240ms cubic-bezier(.3, 0, 1, 1) both;
+}
+.round-victim__crop {
+  position: absolute;
+  inset: 0;
+  width: 30px;
+  height: 29px;
+  overflow: hidden;
+}
+.round-victim:nth-child(2) { animation-delay: 35ms; }
+.round-victim:nth-child(3) { animation-delay: 70ms; }
+.round-victim:nth-child(4) { animation-delay: 105ms; }
+.round-victim:nth-child(5) { animation-delay: 140ms; }
+@keyframes group19-victim-in {
+  from { opacity: 0; transform: translateY(-8px) scale(.78); }
+  70% { opacity: 1; transform: translateY(1px) scale(1.04); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes group19-victim-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(.78); }
+}
+.round-victim img {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  max-width: none;
+  max-height: none;
+  /* Crop geometry is scaled from the minimap reference viewport to 30×29. */
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: auto;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  transform-origin: 0 0;
+  /* Special-kill portraits are always monochrome; death only desaturates the tile. */
+  filter: grayscale(1);
+}
+.card.dead .round-victim,
+.card.dead-dissolving .round-victim,
+.card.dead-dissolved .round-victim {
+  background: var(--dead-card-surface);
+  filter: grayscale(1);
+}
+
+/* Keep damage feedback in its own outer lane while the special-kill grid
+   occupies the card edge. The fixed offset avoids distracting lateral jumps
+   as the portrait count changes. */
+.card.has-round-victims .damage-float,
+.card:has(.round-victim:not(.is-exiting)) .damage-float { left: calc(100% + 78px); }
+.card.right-side.has-round-victims .damage-float,
+.card.right-side:has(.round-victim:not(.is-exiting)) .damage-float { left: auto; right: calc(100% + 78px); }
+
+.round-mode-control { display: grid; gap: 8px; }
+.round-mode-control select {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #565d75;
+  border-radius: 12px;
+  outline: none;
+  background: #25293a;
+  color: #dfe2f4;
+  font: 700 12px 'Quicksand', sans-serif;
+}
+.round-mode-control select:focus-visible { border-color: #c2c9ff; }
+.round-mode-control input { width: 100%; accent-color: #aeb9ff; }
+
+html.embed-mode .workspace .scaler { width: 345px; height: 91px; flex: none; }
+html.embed-mode .workspace .card.right-side { left: 147px; right: auto; }
+/* The flash belongs to the full character image, including the lower body
+   that intentionally extends below the 91px plate. */
+.card .flash-overlay { clip-path: inset(0) !important; }
+@media (prefers-reduced-motion: reduce) { .card *, .card::after { animation: none !important; transition: none !important; } }
